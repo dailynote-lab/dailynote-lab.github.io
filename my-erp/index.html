@@ -1308,6 +1308,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   (function(){
     try{ var raw = localStorage.getItem(UI_KEY); if(raw){ var o = JSON.parse(raw); if(o && o.space && SPACE_TABS[o.space]) ui.space = o.space; } }catch(e){}
   })();
+  var adminSpace = ui.space;   /* 관리자 모드에서 마지막으로 고른 공간 */
   function saveUi(){ try{ localStorage.setItem(UI_KEY, JSON.stringify({ space: ui.space })); }catch(e){} }
 
   function taskInSpace(t){
@@ -1320,7 +1321,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   function setSpace(space){
     if(!SPACE_TABS[space]) return;
     if(role !== "admin"){ toast("이 역할에서는 공간이 고정되어 있어요"); return; }
-    ui.space = space; saveUi(); ui.cat = "all"; ui.scope = "all"; ui.q = "";
+    ui.space = space; adminSpace = space; saveUi(); ui.cat = "all"; ui.scope = "all"; ui.q = "";
     var s = $("#taskSearch"); if(s) s.value = "";
     render();
     toast(space==="all" ? "전체 보기" : SPACE_LABEL[space]+" 모드로 봅니다");
@@ -1696,7 +1697,8 @@ body.locked .wrap,body.locked footer{visibility:hidden}
 
   function setRole(r){
     role = (ROLE_TABS[r] !== undefined) ? r : "admin";
-    if(ROLE_SPACE[role]) ui.space = ROLE_SPACE[role];
+    if(role === "admin") ui.space = adminSpace;
+    else if(ROLE_SPACE[role]) ui.space = ROLE_SPACE[role];
     syncLockUI();
   }
   function roleAllowsTab(t){
