@@ -213,11 +213,11 @@ input[type=checkbox]{accent-color:var(--sage);width:15px;height:15px;cursor:poin
 .grp-head .grp-del{background:none;border:0;color:var(--faint);cursor:pointer;font-size:11.5px;padding:1px 4px;border-radius:4px}
 .grp-head .grp-del:hover{color:var(--danger)}
 .checks{display:flex;flex-direction:column;gap:2px}
-.check{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:8px;font-size:13px;cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:8px;font-size:13px}
 .check:hover{background:var(--panel-2)}
-.check span{flex:1;min-width:0;word-break:keep-all}
-.check.done span{text-decoration:line-through;color:var(--faint)}
-.check button{background:none;border:0;color:var(--faint);cursor:pointer;font-size:11px;padding:1px 4px;border-radius:4px;opacity:0}
+.check label{flex:1;min-width:0;word-break:keep-all;cursor:pointer}
+.check.done label{text-decoration:line-through;color:var(--faint)}
+.check button{background:none;border:0;color:var(--faint);cursor:pointer;font-size:11px;padding:1px 4px;border-radius:4px;opacity:.35}
 .check:hover button{opacity:1}
 .check button:hover{color:var(--danger)}
 
@@ -961,8 +961,9 @@ body.modal-open{overflow:hidden}
         '<span class="pct">'+done+'/'+items.length+'</span>'+
         '<button class="grp-del" data-act="del-group" data-group="'+esc(g)+'" title="그룹 삭제">✕</button></div>'+
         '<div class="checks">'+items.map(function(k){
-          return '<label class="check'+(k.done?" done":"")+'"><input type="checkbox" data-chg="chk" data-kind="checklist" data-id="'+k.id+'" '+(k.done?"checked":"")+'>'+
-            '<span>'+esc(k.text)+'</span><button type="button" data-act="del" data-kind="checklist" data-id="'+k.id+'" title="삭제">✕</button></label>';
+          var cid = "chk_"+k.id;
+          return '<div class="check'+(k.done?" done":"")+'"><input type="checkbox" id="'+cid+'" data-chg="chk" data-kind="checklist" data-id="'+k.id+'" '+(k.done?"checked":"")+'>'+
+            '<label for="'+cid+'">'+esc(k.text)+'</label><button type="button" data-act="del" data-kind="checklist" data-id="'+k.id+'" title="삭제" aria-label="삭제">✕</button></div>';
         }).join("")+'</div></div>';
     }).join("") : '<div class="empty">그룹을 만들고 준비물을 체크해 보세요</div>';
 
