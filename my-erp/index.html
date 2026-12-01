@@ -123,9 +123,9 @@ a{color:var(--sage-d)}
 .card .memo{font-size:11.5px;color:var(--sub);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .card-foot{display:flex;align-items:center;gap:5px;margin-top:7px}
 .card-foot .tag{margin-right:auto}
-.mini{display:flex;gap:2px;opacity:.55;transition:opacity .15s}
+.mini{display:flex;gap:2px;opacity:.8;transition:opacity .15s}
 .card:hover .mini{opacity:1}
-.mini button{background:none;border:1px solid transparent;border-radius:6px;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;font-size:13px;color:var(--sub);line-height:1}
+.mini button{background:none;border:1px solid transparent;border-radius:6px;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;font-size:15px;color:var(--sub);line-height:1}
 .mini button:hover{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .chip.high{background:var(--clay-soft);color:var(--clay)}
@@ -860,7 +860,7 @@ body.modal-open{overflow:hidden}
 
   /* ---------- work ---------- */
   function statusSelect(kind, item){
-    var map = ST[kind], name = KIND2ST[kind];
+    var map = ST[KIND2ST[kind]] || ST[kind] || {};
     var opts = Object.keys(map).map(function(v){
       return '<option value="'+v+'"'+(item.status===v?" selected":"")+'>'+map[v]+'</option>';
     }).join("");
