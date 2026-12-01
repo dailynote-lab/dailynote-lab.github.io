@@ -358,6 +358,26 @@ body.locked .wrap,body.locked footer{visibility:hidden}
 @media (max-width:420px){
   .col{flex:0 0 86%}
 }
+
+/* ---------- 클라우드 공유 (Supabase) ---------- */
+.role-chip.cloud{background:var(--sage-soft);color:var(--sage-d);cursor:pointer}
+.cloud-scope{display:flex;flex-direction:column;gap:5px}
+.scope-row{display:flex;align-items:center;gap:8px;font-size:12px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--panel-2)}
+.scope-row b{font-weight:700}
+.scope-row .scope-who{margin-left:auto;color:var(--sub);font-size:11.5px;text-align:right}
+.scope-row.off{opacity:.55}
+.cloud-sec{border-top:1px solid var(--line);padding-top:11px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
+.cloud-sec h4{font-size:13px;font-weight:700}
+.cloud-add{display:flex;flex-direction:column;gap:6px}
+.cm-row{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--panel)}
+.cm-who{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.cm-who b{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-who span{font-size:11px;color:var(--faint)}
+.cm-row select{max-width:104px}
+.cloud-adv summary{cursor:pointer;font-size:12px;color:var(--sage-d);font-weight:600}
+.cloud-adv[open] summary{margin-bottom:6px}
+.cloud-adv .f{margin-bottom:6px}
+.cloud-busy{font-size:12px;color:var(--sage-d);font-weight:600}
 </style>
 </head>
 <body>
@@ -387,6 +407,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
       </div>
     </div>
     <div class="top-actions">
+      <span class="role-chip cloud" id="cloudChip" data-act="open-cloud" role="button" tabindex="0" title="클라우드 공유 상태" hidden></span>
       <span class="role-chip" id="roleChip" hidden></span>
       <button class="btn icon" id="lockBtn" data-act="lock-now" hidden aria-label="잠그기" title="지금 잠그기">🔒</button>
       <button class="btn ghost keep" data-act="export">내보내기</button>
@@ -400,8 +421,9 @@ body.locked .wrap,body.locked footer{visibility:hidden}
           <div class="menu-note" style="border-top:0;padding-top:0">폰 홈 화면 설치 — 안드로이드 크롬은 위 버튼(또는 메뉴 → 앱 설치), 아이폰 사파리는 공유 → '홈 화면에 추가'.</div>
           <button data-act="open-lock" id="menuLock">잠금 설정</button>
           <button data-act="lock-now" id="menuLockNow" hidden>지금 잠그기</button>
+          <button data-act="open-cloud" id="menuCloud">☁ 클라우드 공유 (가족·회사)</button>
           <button data-act="reset" class="danger">전체 비우기</button>
-          <div class="menu-note">서버 없이 이 브라우저에만 저장됩니다. PC↔폰은 내보내기/가져오기로 옮기세요.</div>
+          <div class="menu-note">기본은 서버 없이 이 브라우저에만 저장됩니다. 클라우드 공유를 켜면 계정끼리 실시간으로 같은 내용을 봅니다.</div>
         </div>
       </div>
       <input type="file" id="fileImport" accept="application/json,.json" hidden>
@@ -594,7 +616,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   </main>
 </div>
 <footer>
-  이 페이지는 서버로 아무것도 보내지 않습니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되고, <b>내보내기</b>로 만든 JSON으로 백업·이동할 수 있어요.
+  기본은 이 브라우저(localStorage)에만 저장되고 서버로 아무것도 보내지 않습니다. <b>☁ 클라우드 공유</b>를 켜면 같은 계정으로 들어온 사람끼리 Supabase 서버로 동기화되고, 접근 범위는 서버(RLS)에서 역할별로 나뉩니다. 백업·이동은 <b>내보내기</b> JSON으로 하세요.
 </footer>
 
 <div class="overlay" id="overlay" hidden>
@@ -621,6 +643,16 @@ body.locked .wrap,body.locked footer{visibility:hidden}
       <button class="btn icon" data-act="close-lock-sheet" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body" id="lockSheetBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="cloudSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cloudSheetTitle">
+    <div class="sheet-head">
+      <h3 id="cloudSheetTitle">클라우드 공유</h3>
+      <button class="btn icon" data-act="close-cloud-sheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="cloudSheetBody"></div>
   </div>
 </div>
 
@@ -1044,18 +1076,23 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   }
 
   var saveTimer = null;
-  function save(){
+  function saveLocal(quiet){
     state.updatedAt = new Date().toISOString();
     try{
       localStorage.setItem(LS, JSON.stringify(state));
-      markSaved();
+      if(!quiet) markSaved();
     }catch(e){
       toast("저장하지 못했어요 — 브라우저 저장 공간을 확인해 주세요");
     }
   }
+  function save(){
+    saveLocal();
+    cloudTouch();            /* 클라우드 공유 중이면 바뀈 항목만 올립니다 */
+  }
   function markSaved(){
     var d=new Date();
-    $("#saveStatus").textContent = "저장됨 · "+pad(d.getHours())+":"+pad(d.getMinutes())+" · 이 브라우저에만";
+    var tail = (typeof cloud !== "undefined" && cloud && cloud.on && cloud.role) ? " · ☁ 동기화" : " · 이 브라우저에만";
+    $("#saveStatus").textContent = "저장됨 · "+pad(d.getHours())+":"+pad(d.getMinutes())+tail;
   }
   function commit(msg){
     save();
@@ -1878,6 +1915,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
       render();
       var h0 = String(location.hash||"").replace("#","");
       if(h0 && roleAllowsTab(h0)) switchTab(h0);
+      cloudBoot();
       return;
     }
     appStarted = true;
@@ -1885,11 +1923,688 @@ body.locked .wrap,body.locked footer{visibility:hidden}
     render();
     var h = String(location.hash||"").replace("#","");
     if(h && roleAllowsTab(h)) switchTab(h);
+    cloudBoot();
+  }
+
+  /* ---------- 클라우드 공유 (Supabase · 역할별 RLS) ---------- */
+  /* 기본 동작은 지금까지와 같습니다(이 기기 localStorage). 아래 모드를 켜면 같은
+     Supabase 프로젝트에 계정으로 들어온 사람끼리 같은 내용을 실시간으로 봅니다.
+     접근 범위는 화면이 아니라 DB(RLS)가 정합니다 — 가족 계정은 현장 자료를 요청해도
+     서버가 돌려주지 않습니다. 서버 준비는 supabase_erp_schema.sql 참고. */
+  var SUPABASE_CONFIG = {
+    url: "https://xxdhvxkbtkeehwxhdkge.supabase.co",
+    anonKey: "sb_publishable_GN23zagMU-4tRZbPCV4qeQ_ldO1Mrc5"
+  };
+  var SUPABASE_LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+  var CLOUD_KEY = "myerp.cloud.v1";
+  var CLOUD_BACKUP = "myerp.backup.";
+  var BUCKETS = {
+    work:    { table:"erp_work_data",    label:"현장·서류",   who:"회사·관리자", roles:["admin","work"] },
+    family:  { table:"erp_family_data",  label:"가계부·일정", who:"가족·관리자", roles:["admin","family"] },
+    private: { table:"erp_private_data", label:"부업·개인",   who:"관리자만",    roles:["admin"] }
+  };
+  var BUCKET_ORDER = ["work","family","private"];
+  var CLOUD_ROLE_LABEL = { admin:"관리자", family:"가족", work:"회사" };
+  var WORK_CATS = ["현장","세무","업무","공사","안전"];
+  var PRIV_CATS = ["부업","콘텐츠"];
+  var cloud = {
+    cfg:null, client:null, user:null, role:null, on:false,
+    last:{}, status:"off", msg:"", busy:"", members:null, membersLoading:false,
+    pulledAt:0, remoteCount:0, booted:false, channel:null, polling:null, blockPush:false,
+    libPromise:null, clientPromise:null, pushTimer:null, pullTimer:null, retryTimer:null, applying:0
+  };
+
+  function cloudHost(url){ try{ return String(url).replace(/^https?:\/\//,"").split("/")[0]; }catch(e){ return String(url||""); } }
+  function cloudCfgLoad(){
+    var base = { url: SUPABASE_CONFIG.url, anonKey: SUPABASE_CONFIG.anonKey };
+    try{
+      var raw = localStorage.getItem(CLOUD_KEY);
+      if(raw){
+        var o = JSON.parse(raw) || {};
+        if(o.url) base.url = String(o.url).trim().replace(/\/+$/,"");
+        if(o.anonKey) base.anonKey = String(o.anonKey).trim();
+      }
+    }catch(e){}
+    return base;
+  }
+  function cloudCfgSave(url, key){
+    try{ localStorage.setItem(CLOUD_KEY, JSON.stringify({ url:url, anonKey:key })); }catch(e){}
+    cloud.cfg = { url:url, anonKey:key };
+    cloud.client = null; cloud.clientPromise = null; cloud.libPromise = null;
+  }
+
+  /* 항목 → 공유 구역 */
+  function bucketForTask(t){
+    var c = String((t && t.category) || "").trim();
+    if(WORK_CATS.indexOf(c) >= 0) return "work";
+    if(PRIV_CATS.indexOf(c) >= 0) return "private";
+    return "family";
+  }
+  function bucketForPin(p){
+    if(p && p.space === "work") return "work";
+    if(p && p.space === "private") return "private";
+    return "family";
+  }
+  function cloudAllow(bucket){ return !!(cloud.role && BUCKETS[bucket] && BUCKETS[bucket].roles.indexOf(cloud.role) >= 0); }
+  function cloudTables(){ return BUCKET_ORDER.filter(cloudAllow).map(function(b){ return BUCKETS[b].table; }); }
+
+  function cloudArray(kind){
+    switch(kind){
+      case "tasks": return state.tasks;
+      case "pins": return state.pins;
+      case "docs": return state.site.docs;
+      case "replies": return state.site.replies;
+      case "invoices": return state.site.invoices;
+      case "dailies": return state.site.dailies;
+      case "channels": return state.content.channels;
+      case "reviews": return state.content.reviews;
+      case "events": return state.schedule.events;
+      case "checklist": return state.schedule.checklist;
+      case "expenses": return state.schedule.expenses;
+      case "ledger": return state.ledger.entries;
+    }
+    return null;
+  }
+  function cloudSetArray(kind, list){
+    switch(kind){
+      case "tasks": state.tasks = list; break;
+      case "pins": state.pins = list; break;
+      case "docs": state.site.docs = list; break;
+      case "replies": state.site.replies = list; break;
+      case "invoices": state.site.invoices = list; break;
+      case "dailies": state.site.dailies = list; break;
+      case "channels": state.content.channels = list; break;
+      case "reviews": state.content.reviews = list; break;
+      case "events": state.schedule.events = list; break;
+      case "checklist": state.schedule.checklist = list; break;
+      case "expenses": state.schedule.expenses = list; break;
+      case "ledger": state.ledger.entries = list; break;
+    }
+  }
+
+  function cloudRefs(){
+    var out = [];
+    function add(bucket, kind, item){
+      if(!item || !item.id) return;
+      out.push({ bucket:bucket, kind:kind, id:String(item.id), key:bucket+"|"+kind+"|"+item.id, data:item });
+    }
+    state.tasks.forEach(function(t){ add(bucketForTask(t), "tasks", t); });
+    state.pins.forEach(function(p){ add(bucketForPin(p), "pins", p); });
+    state.site.docs.forEach(function(x){ add("work", "docs", x); });
+    state.site.replies.forEach(function(x){ add("work", "replies", x); });
+    state.site.invoices.forEach(function(x){ add("work", "invoices", x); });
+    state.site.dailies.forEach(function(x){ add("work", "dailies", x); });
+    state.content.channels.forEach(function(x){ add("private", "channels", x); });
+    state.content.reviews.forEach(function(x){ add("private", "reviews", x); });
+    state.schedule.events.forEach(function(x){ add("family", "events", x); });
+    state.schedule.checklist.forEach(function(x){ add("family", "checklist", x); });
+    state.schedule.expenses.forEach(function(x){ add("family", "expenses", x); });
+    state.ledger.entries.forEach(function(x){ add("family", "ledger", x); });
+    if(state.ledger.budget !== null && state.ledger.budget !== undefined){
+      out.push({ bucket:"family", kind:"meta", id:"budget", key:"family|meta|budget", data:{ value: state.ledger.budget } });
+    }
+    return out;
+  }
+  function cloudSnap(){
+    var m = {};
+    cloudRefs().forEach(function(r){ if(cloudAllow(r.bucket)) m[r.key] = r; });
+    return m;
+  }
+  /* 키 순서에 흔들리지 않는 비교 (jsonb 는 키를 정렬해 돌려줍니다) */
+  function stableStr(v){
+    if(v === null || v === undefined) return "null";
+    if(typeof v !== "object") return JSON.stringify(v);
+    if(Object.prototype.toString.call(v) === "[object Array]") return "[" + v.map(stableStr).join(",") + "]";
+    var ks = Object.keys(v).sort();
+    return "{" + ks.map(function(k){ return JSON.stringify(k) + ":" + stableStr(v[k]); }).join(",") + "}";
+  }
+  function cloudBucketOfTable(table){
+    for(var i=0;i<BUCKET_ORDER.length;i++){ if(BUCKETS[BUCKET_ORDER[i]].table === table) return BUCKET_ORDER[i]; }
+    return null;
+  }
+  function cloudLastFromRows(rows){
+    var m = {};
+    rows.forEach(function(r){
+      if(r.deleted) return;
+      var bucket = cloudBucketOfTable(r.__table);
+      if(!bucket || !cloudAllow(bucket)) return;
+      var data = clone(r.payload || {});
+      if(r.kind !== "meta") data.id = r.item_id;
+      m[bucket + "|" + r.kind + "|" + r.item_id] = { bucket:bucket, kind:r.kind, id:String(r.item_id), key:bucket + "|" + r.kind + "|" + r.item_id, data:data };
+    });
+    return m;
+  }
+  function cloudLocalCount(){
+    var n = 0;
+    ["tasks","pins","docs","replies","invoices","dailies","channels","reviews","events","checklist","expenses","ledger"].forEach(function(k){
+      var a = cloudArray(k); if(a) n += a.length;
+    });
+    return n;
+  }
+
+  /* ---- 상태 표시 ---- */
+  function cloudStatusText(){
+    if(!cloud.on) return "이 기기에만 저장";
+    if(cloud.busy) return cloud.busy;
+    if(cloud.status === "pending") return "권한 대기";
+    if(cloud.status === "saving") return "저장 중…";
+    if(cloud.status === "error") return "오류 — "+(cloud.msg||"연결을 확인해 주세요");
+    if(cloud.status === "empty") return "클라우드 비어 있음";
+    if(cloud.pulledAt){ var d = new Date(cloud.pulledAt); return "마지막 동기화 "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+    return "연결됨";
+  }
+  function cloudRenderChip(){
+    var el = $("#cloudChip"); if(!el) return;
+    if(!cloud.on){ el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    var t = cloud.role ? ("☁ " + CLOUD_ROLE_LABEL[cloud.role]) : "☁ 권한 대기";
+    if(cloud.status === "saving") t += " · 저장 중";
+    if(cloud.status === "error") t += " · 오류";
+    el.textContent = t;
+  }
+  function cloudBusy(msg){ cloud.busy = msg || ""; var el = $("#cloudBusy"); if(el) el.textContent = cloud.busy; }
+
+  function cloudErrMsg(err){
+    if(!err) return "알 수 없는 오류";
+    var m = String(err.message || err);
+    if(/Invalid login credentials/i.test(m)) return "이메일 또는 비밀번호가 맞지 않아요";
+    if(/Email not confirmed/i.test(m)) return "메일 확인이 필요해요 — 받은편지함의 확인 링크를 먼저 눌러 주세요";
+    if(/already registered|already been registered/i.test(m)) return "이미 가입된 이메일이에요 — 위의 로그인을 써 주세요";
+    if(/Password should be at least|password.*6 characters/i.test(m)) return "비밀번호가 너무 짧아요 (6자 이상)";
+    if(/duplicate key/i.test(m)) return "이미 등록된 이메일이에요";
+    if(/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(m)) return "서버에 닿지 못했어요 — 인터넷 연결을 확인해 주세요";
+    if(/does not exist|Could not find the table/i.test(m)) return "서버에 표가 없어요 — supabase_erp_schema.sql 을 먼저 실행해 주세요";
+    if(/permission denied|row-level security|new row violates/i.test(m)) return "권한이 없어요 — 관리자가 이 이메일을 멤버로 등록했는지 확인해 주세요";
+    if(/Invalid API key|JWT|apikey/i.test(m)) return "서버 주소·키가 맞지 않아요 (고급에서 확인)";
+    return m.slice(0,160);
+  }
+
+  /* ---- 라이브러리 · 클라이언트 ---- */
+  function cloudLoadLib(){
+    if(cloud.libPromise) return cloud.libPromise;
+    cloud.libPromise = new Promise(function(resolve, reject){
+      if(window.supabase && typeof window.supabase.createClient === "function"){ resolve(window.supabase); return; }
+      var s = document.createElement("script");
+      s.src = SUPABASE_LIB; s.async = true;
+      s.onload = function(){
+        if(window.supabase && typeof window.supabase.createClient === "function") resolve(window.supabase);
+        else reject(new Error("Supabase 라이브러리를 찾지 못했어요"));
+      };
+      s.onerror = function(){ cloud.libPromise = null; reject(new Error("Supabase 라이브러리를 불러오지 못했어요 — 인터넷 연결을 확인해 주세요")); };
+      document.head.appendChild(s);
+    });
+    return cloud.libPromise;
+  }
+  function cloudClient(){
+    if(cloud.clientPromise) return cloud.clientPromise;
+    cloud.cfg = cloud.cfg || cloudCfgLoad();
+    var cfg = cloud.cfg;
+    if(!cfg.url || !cfg.anonKey) return Promise.reject(new Error("서버 주소와 키를 먼저 넣어 주세요"));
+    cloud.clientPromise = cloudLoadLib().then(function(sb){
+      cloud.client = sb.createClient(cfg.url, cfg.anonKey, {
+        auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:false, storageKey:"myerp.auth.v1" }
+      });
+      return cloud.client;
+    }, function(err){ cloud.clientPromise = null; throw err; });
+    return cloud.clientPromise;
+  }
+
+  /* ---- 로그인 · 역할 ---- */
+  function cloudAfterAuth(){
+    return cloudClient().then(function(c){
+      return c.auth.getSession().then(function(res){
+        cloud.user = (res && res.data && res.data.session && res.data.session.user) || null;
+        if(!cloud.user) throw new Error("로그인 상태를 확인하지 못했어요");
+        return c.rpc("erp_me");
+      });
+    }).then(function(res){
+      if(res.error) throw res.error;
+      var row = (res.data && res.data[0]) || null;
+      var keepLocal = (cloud.role === null && cloudLocalCount() > 0);
+      cloud.on = true;
+      cloud.last = {};
+      cloud.blockPush = false;
+      if(!row){
+        cloud.role = null; cloud.status = "pending"; cloud.msg = "";
+        cloudBusy(""); cloudRenderAll();
+        return;
+      }
+      cloud.role = row.member_role;
+      cloud.status = "on"; cloud.msg = "";
+      if(keepLocal) cloudBackupLocal();
+      setRole(cloud.role);
+      cloudBusy(""); cloudRenderAll();
+      cloudSubscribe();
+      return cloudPull({ }).then(function(){
+        if(cloud.role === "admin") cloudFetchMembers();
+        if(keepLocal && cloud.role !== "admin") toast("이 기기 내용은 백업해 두고, 서버 자료로 바꿨어요");
+      });
+    });
+  }
+  function cloudBackupLocal(){
+    try{
+      var k = CLOUD_BACKUP + Date.now();
+      localStorage.setItem(k, JSON.stringify(state));
+      return k;
+    }catch(e){ return null; }
+  }
+  function cloudSignIn(){
+    var email = String(valOf("#cloudEmail")).trim().toLowerCase();
+    var pw = String(valOf("#cloudPw"));
+    if(email.indexOf("@") < 0){ toast("이메일을 확인해 주세요"); return; }
+    if(pw.length < 6){ toast("비밀번호를 입력해 주세요 (6자 이상)"); return; }
+    cloudBusy("로그인 중…"); cloudRenderBody();
+    cloudClient().then(function(c){ return c.auth.signInWithPassword({ email:email, password:pw }); })
+      .then(function(res){
+        if(res.error) throw res.error;
+        return cloudAfterAuth();
+      })
+      .then(function(){ cloudBusy(""); toast("클라우드 공유를 켰어요"); })
+      .catch(function(err){ cloudBusy(""); toast(cloudErrMsg(err)); cloudRenderBody(); });
+  }
+  function cloudJoin(){
+    var email = String(valOf("#cloudEmail")).trim().toLowerCase();
+    var pw = String(valOf("#cloudPw"));
+    if(email.indexOf("@") < 0){ toast("이메일을 확인해 주세요"); return; }
+    if(pw.length < 6){ toast("비밀번호는 6자 이상으로 정해 주세요"); return; }
+    cloudBusy("가입 중…"); cloudRenderBody();
+    cloudClient().then(function(c){ return c.auth.signUp({ email:email, password:pw }); })
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(!res.data || !res.data.session){
+          cloudBusy("");
+          toast("가입했어요 — 받은편지함의 확인 링크를 누른 뒤 로그인해 주세요");
+          cloudRenderBody();
+          return null;
+        }
+        return cloudAfterAuth();
+      })
+      .then(function(r){ if(r !== null){ cloudBusy(""); toast("가입하고 클라우드 공유를 켰어요"); } })
+      .catch(function(err){ cloudBusy(""); toast(cloudErrMsg(err)); cloudRenderBody(); });
+  }
+  function cloudSignOut(){
+    if(!confirm("로그아웃할까요? 이 기기 화면의 내용은 그대로 남습니다.")) return;
+    var c = cloud.client;
+    cloudTeardown();
+    if(c && c.auth) c.auth.signOut().catch(function(){});
+    cloudCloseSheet();
+    toast("로그아웃했어요 — 이 기기에만 저장합니다");
+    cloudRenderAll();
+    if(lockCfg.on) engageLock();
+    else { setRole("admin"); render(); }
+  }
+  function cloudTeardown(){
+    if(cloud.channel && cloud.client){ try{ cloud.client.removeChannel(cloud.channel); }catch(e){} }
+    if(cloud.polling){ clearInterval(cloud.polling); cloud.polling = null; }
+    clearTimeout(cloud.pushTimer); clearTimeout(cloud.pullTimer); clearTimeout(cloud.retryTimer);
+    cloud.channel = null; cloud.on = false; cloud.role = null; cloud.user = null;
+    cloud.last = {}; cloud.status = "off"; cloud.msg = ""; cloud.members = null;
+    cloud.pulledAt = 0; cloud.remoteCount = 0; cloud.blockPush = false;
+  }
+
+  /* ---- 올리기 / 내려받기 ---- */
+  function cloudTouch(){
+    if(!cloud.on || !cloud.role || cloud.applying || cloud.blockPush) return;
+    clearTimeout(cloud.pushTimer);
+    cloud.pushTimer = setTimeout(function(){ cloudPush(); }, 450);
+  }
+  function cloudPush(){
+    if(!cloud.on || !cloud.client || !cloud.role || cloud.blockPush) return Promise.resolve();
+    var now = cloudSnap(), prev = cloud.last || {};
+    var byBucket = {}, any = false;
+    BUCKET_ORDER.forEach(function(b){ byBucket[b] = []; });
+    Object.keys(now).forEach(function(k){
+      var r = now[k], old = prev[k];
+      if(old && stableStr(old.data) === stableStr(r.data)) return;
+      byBucket[r.bucket].push({ kind:r.kind, item_id:r.id, payload:r.data, deleted:false });
+      any = true;
+    });
+    Object.keys(prev).forEach(function(k){
+      if(now[k]) return;
+      var r = prev[k];
+      byBucket[r.bucket].push({ kind:r.kind, item_id:r.id, payload:{}, deleted:true });
+      any = true;
+    });
+    if(!any) { cloud.last = now; return Promise.resolve(); }
+    var jobs = [];
+    BUCKET_ORDER.forEach(function(b){
+      var rows = byBucket[b];
+      if(!rows.length || !cloudAllow(b)) return;
+      jobs.push(cloud.client.from(BUCKETS[b].table).upsert(rows, { onConflict:"kind,item_id" }));
+    });
+    if(!jobs.length) return Promise.resolve();
+    cloud.status = "saving"; cloudRenderChip();
+    var c = cloud.client;
+    return Promise.all(jobs).then(function(res){
+      var err = null;
+      res.forEach(function(r){ if(r && r.error) err = r.error; });
+      if(err) throw err;
+      cloud.last = now;
+      cloud.status = "on"; cloud.msg = "";
+      cloudRenderChip(); cloudRenderBody();
+      markSaved();
+    }).catch(function(err){
+      cloud.status = "error"; cloud.msg = cloudErrMsg(err);
+      cloudRenderChip(); cloudRenderBody(); renderBanner();
+      clearTimeout(cloud.retryTimer);
+      cloud.retryTimer = setTimeout(function(){ if(cloud.on && cloud.role) cloudPush(); }, 15000);
+    });
+  }
+  function cloudPull(opts){
+    opts = opts || {};
+    if(!cloud.on || !cloud.client || !cloud.role) return Promise.resolve();
+    var tables = cloudTables();
+    if(!tables.length) return Promise.resolve();
+    cloud.applying++;
+    var c = cloud.client;
+    return Promise.all(tables.map(function(t){
+      return c.from(t).select("kind,item_id,payload,deleted,updated_at").order("updated_at", { ascending:true });
+    })).then(function(res){
+      var rows = [], err = null;
+      res.forEach(function(r, idx){
+        if(r.error){ err = r.error; return; }
+        (r.data || []).forEach(function(row){ row.__table = tables[idx]; rows.push(row); });
+      });
+      if(err) throw err;
+      var live = rows.filter(function(r){ return !r.deleted; }).length;
+      cloud.remoteCount = live;
+      if(!opts.merge && !live && cloudLocalCount()){
+        cloud.status = "empty";
+        cloud.msg = "";
+        cloud.blockPush = true;
+        cloud.applying--;
+        cloudRenderAll(); renderBanner();
+        return;
+      }
+      if(opts.merge){
+        cloudApplyRows(rows, false);
+      } else {
+        var keepMeta = clone(state.meta || {});
+        state = emptyData();
+        state.meta = Object.assign(state.meta, keepMeta);
+        cloudApplyRows(rows, false);
+      }
+      state = normalize(state);
+      saveLocal(true);
+      render();
+      cloud.last = opts.merge ? cloudLastFromRows(rows) : cloudSnap();
+      cloud.pulledAt = Date.now();
+      cloud.status = "on"; cloud.msg = "";
+      cloud.applying--;
+      cloudRenderChip(); cloudRenderBody(); renderBanner();
+    }).catch(function(err){
+      cloud.applying--;
+      cloud.status = "error"; cloud.msg = cloudErrMsg(err);
+      cloudRenderChip(); cloudRenderBody(); renderBanner();
+    });
+  }
+  function cloudApplyRows(rows, replace){
+    var kinds = ["tasks","pins","docs","replies","invoices","dailies","channels","reviews","events","checklist","expenses","ledger"];
+    var byKind = {};
+    rows.forEach(function(r){ (byKind[r.kind] = byKind[r.kind] || []).push(r); });
+    kinds.forEach(function(kind){
+      var add = byKind[kind] || [];
+      if(!add.length && !replace) return;
+      var list = replace ? [] : cloudArray(kind).slice();
+      add.forEach(function(r){
+        var i = -1;
+        for(var j=0;j<list.length;j++){ if(String(list[j].id) === String(r.item_id)){ i = j; break; } }
+        if(r.deleted){ if(i >= 0) list.splice(i,1); return; }
+        var item = clone(r.payload || {});
+        item.id = r.item_id;
+        if(i >= 0) list[i] = item; else list.push(item);
+      });
+      cloudSetArray(kind, list);
+    });
+    var metaRows = byKind["meta"] || [];
+    if(metaRows.length || replace){
+      if(replace) state.ledger.budget = null;
+      metaRows.forEach(function(r){
+        if(r.deleted){ state.ledger.budget = null; return; }
+        if(r.payload && r.payload.value !== undefined) state.ledger.budget = r.payload.value;
+      });
+    }
+  }
+  function cloudQueuePull(){
+    if(!cloud.on || !cloud.role) return;
+    clearTimeout(cloud.pullTimer);
+    cloud.pullTimer = setTimeout(function(){ cloudPull({ merge:true }); }, 700);
+  }
+  function cloudSubscribe(){
+    if(!cloud.client || !cloud.role) return;
+    if(cloud.channel){ try{ cloud.client.removeChannel(cloud.channel); }catch(e){} cloud.channel = null; }
+    var ch = cloud.client.channel("erp-sync-" + Math.random().toString(36).slice(2,7));
+    cloudTables().forEach(function(t){
+      ch = ch.on("postgres_changes", { event:"*", schema:"public", table:t }, function(){ cloudQueuePull(); });
+    });
+    cloud.channel = ch.subscribe();
+    if(cloud.polling) clearInterval(cloud.polling);
+    /* Realtime 이 막혀 있어도 30초마다 한 번은 맞춰 둡니다. */
+    cloud.polling = setInterval(function(){
+      if(!cloud.on || !cloud.role) return;
+      if(document.visibilityState === "hidden") return;
+      cloudPull({ merge:true });
+    }, 30000);
+  }
+  function cloudUploadLocal(){
+    if(!cloud.client || !cloud.role) return;
+    var n = cloudLocalCount();
+    if(!n){ toast("올릴 항목이 없어요"); return; }
+    if(!confirm("이 기기의 항목 "+n+"개를 클라우드에 올릴까요?\n같은 항목이 이미 있으면 이 기기 내용으로 덮어씁니다(내 역할 범위만).")) return;
+    cloud.last = {};
+    cloud.blockPush = false;
+    cloudPush().then(function(){
+      toast("클라우드에 올렸어요 — 다른 기기에서 새로고침하면 보입니다");
+      cloudPull({ merge:true });
+    });
+  }
+
+  /* ---- 멤버 관리 (관리자) ---- */
+  function cloudFetchMembers(){
+    if(!cloud.client || cloud.role !== "admin"){ cloud.members = null; return Promise.resolve(); }
+    cloud.membersLoading = true; cloudRenderBody();
+    return cloud.client.from("erp_members").select("id,email,role,display_name,created_at").order("created_at", { ascending:true })
+      .then(function(res){
+        cloud.membersLoading = false;
+        if(res.error){ cloud.members = null; cloud.msg = cloudErrMsg(res.error); }
+        else cloud.members = res.data || [];
+        cloudRenderBody();
+      });
+  }
+  function cloudMemberRows(){
+    if(cloud.membersLoading) return '<div class="empty">불러오는 중…</div>';
+    if(!cloud.members) return '<div class="empty">멤버 목록을 불러오지 못했어요 — SQL을 실행했는지 확인해 주세요</div>';
+    if(!cloud.members.length) return '<div class="empty">아직 멤버가 없어요</div>';
+    var me = String((cloud.user && cloud.user.email) || "").toLowerCase();
+    return cloud.members.map(function(m){
+      var mine = String(m.email).toLowerCase() === me;
+      return '<div class="cm-row">'+
+        '<div class="cm-who"><b>'+esc(m.email)+'</b>'+(m.display_name ? '<span>'+esc(m.display_name)+'</span>' : '')+(mine ? '<span class="tag">나</span>' : '')+'</div>'+
+        '<select class="input slim" data-cm-role="'+esc(m.id)+'"'+(mine ? ' disabled' : '')+' aria-label="역할">'+
+          ["admin","family","work"].map(function(r){ return '<option value="'+r+'"'+(m.role === r ? ' selected' : '')+'>'+CLOUD_ROLE_LABEL[r]+'</option>'; }).join("")+
+        '</select>'+
+        (mine ? '' : '<button class="btn tiny ghost" data-cm-del="'+esc(m.id)+'">삭제</button>')+
+      '</div>';
+    }).join("");
+  }
+  function cloudAddMember(){
+    var email = String(valOf("#cmEmail")).trim().toLowerCase();
+    var role = String(valOf("#cmRole") || "family");
+    var name = String(valOf("#cmName")).trim();
+    if(email.indexOf("@") < 0){ toast("이메일을 확인해 주세요"); return; }
+    if(["admin","family","work"].indexOf(role) < 0) role = "family";
+    cloudClient().then(function(c){
+      return c.from("erp_members").insert({ email:email, role:role, display_name:(name || null) });
+    }).then(function(res){
+      if(res.error) throw res.error;
+      toast(email+" 을 "+CLOUD_ROLE_LABEL[role]+"로 추가했어요 — 그 계정으로 로그인하면 이 범위만 보입니다");
+      var e = $("#cmEmail"); if(e) e.value = "";
+      var n = $("#cmName"); if(n) n.value = "";
+      cloudFetchMembers();
+    }).catch(function(err){ toast("추가하지 못했어요: "+cloudErrMsg(err)); });
+  }
+  function cloudSetMemberRole(id, role){
+    if(["admin","family","work"].indexOf(role) < 0) return;
+    cloudClient().then(function(c){
+      return c.from("erp_members").update({ role:role }).eq("id", id);
+    }).then(function(res){
+      if(res.error) throw res.error;
+      toast("역할을 "+CLOUD_ROLE_LABEL[role]+"로 바꿨어요");
+      cloudFetchMembers();
+    }).catch(function(err){ toast("바꾸지 못했어요: "+cloudErrMsg(err)); cloudFetchMembers(); });
+  }
+  function cloudDeleteMember(id){
+    if(!confirm("이 멤버를 목록에서 지울까요? 그 계정은 더 이상 공유 자료를 볼 수 없습니다.")) return;
+    cloudClient().then(function(c){
+      return c.from("erp_members").delete().eq("id", id);
+    }).then(function(res){
+      if(res.error) throw res.error;
+      toast("멤버에서 지웠어요");
+      cloudFetchMembers();
+    }).catch(function(err){ toast("지우지 못했어요: "+cloudErrMsg(err)); });
+  }
+
+  /* ---- 화면 ---- */
+  function cloudOpenSheet(){
+    var el = $("#cloudSheet"); if(!el) return;
+    cloud.cfg = cloud.cfg || cloudCfgLoad();
+    el.hidden = false; document.body.classList.add("modal-open");
+    cloudRenderBody();
+    if(cloud.on && cloud.role === "admin") cloudFetchMembers();
+  }
+  function cloudCloseSheet(){
+    var el = $("#cloudSheet"); if(!el) return;
+    el.hidden = true; document.body.classList.remove("modal-open");
+  }
+  function cloudRenderBody(force){
+    var b = $("#cloudSheetBody"); if(!b) return;
+    if(!force && b.querySelector("input:focus, select:focus, textarea:focus")) return;
+    b.innerHTML = cloudBodyHTML();
+    cloudBindBody();
+  }
+  function cloudRenderAll(){ cloudRenderChip(); if($("#cloudSheet") && !$("#cloudSheet").hidden) cloudRenderBody(); }
+  function cloudBodyHTML(){
+    var cfg = cloud.cfg || cloudCfgLoad();
+    var h = "";
+    if(!cloud.on){
+      h += '<div class="sheet-note"><b>지금은 이 기기에만 저장 중</b>입니다. 계정으로 들어가면 켜지고, 같은 서버에 들어온 사람끼리 같은 내용을 실시간으로 봅니다.</div>';
+      h += '<div class="lock-row">서버<b>'+esc(cloudHost(cfg.url))+'</b></div>';
+      h += cloudScopeHTML();
+      h += '<label class="f"><span>이메일</span><input id="cloudEmail" type="email" autocomplete="username" inputmode="email" placeholder="me@example.com"></label>';
+      h += '<label class="f"><span>비밀번호</span><input id="cloudPw" type="password" autocomplete="current-password" placeholder="6자 이상"></label>';
+      h += '<div class="cloud-busy" id="cloudBusy">'+esc(cloud.busy)+"</div>";
+      h += '<div class="sheet-foot"><button type="button" class="btn" id="cloudJoin">회원가입</button><button type="button" class="btn primary" id="cloudSignIn">로그인</button></div>';
+      h += '<details class="cloud-adv"><summary>서버 주소 바꾸기 (고급)</summary>'+
+           '<label class="f"><span>Supabase URL</span><input id="cloudUrl" type="url" value="'+esc(cfg.url)+'"></label>'+
+           '<label class="f"><span>anon / publishable 키</span><input id="cloudKey" type="text" value="'+esc(cfg.anonKey)+'"></label>'+
+           '<button type="button" class="btn" id="cloudSaveCfg">주소 저장</button>'+
+           '<div class="sheet-note">다른 Supabase 프로젝트를 쓸 때만 바꾸세요. 이 키는 공개(publishable) 키이고, 자료 보호는 서버의 RLS가 합니다.</div></details>';
+      h += '<div class="sheet-note">로그인 정보는 이 기기 브라우저에만 남습니다. 로그아웃하면 지워집니다.</div>';
+      return h;
+    }
+    if(!cloud.role){
+      h += '<div class="lock-row">로그인<b>'+esc((cloud.user && cloud.user.email) || "")+'</b></div>';
+      h += '<div class="sheet-note" style="color:var(--clay)"><b>아직 공유 권한이 없어요.</b><br>관리자가 <b>공유 멤버</b>에 이 이메일을 추가해야 내용이 보입니다. 추가했는데도 그대로면 아래 [다시 확인]을 눌러 주세요.</div>';
+      h += '<div class="sheet-foot"><button type="button" class="btn" id="cloudSignOut">로그아웃</button><button type="button" class="btn primary" id="cloudRecheck">다시 확인</button></div>';
+      return h;
+    }
+    h += '<div class="lock-row">'+esc((cloud.user && cloud.user.email) || "")+'<b>'+CLOUD_ROLE_LABEL[cloud.role]+'</b></div>';
+    h += '<div class="lock-row">동기화<b>'+esc(cloudStatusText())+'</b></div>';
+    h += cloudScopeHTML();
+    h += '<div class="cloud-busy" id="cloudBusy">'+esc(cloud.busy)+"</div>";
+    if(cloud.role === "admin" && !cloud.remoteCount){
+      h += '<div class="sheet-note">서버에 아직 자료가 없습니다. 아래 [이 기기 데이터 올리기]를 눌러 시작하세요.</div>';
+    }
+    h += '<div class="sheet-foot"><button type="button" class="btn" id="cloudSyncNow">지금 동기화</button><button type="button" class="btn" id="cloudSignOut">로그아웃</button></div>';
+    if(cloud.role === "admin"){
+      h += '<button type="button" class="btn" id="cloudUpload">이 기기 데이터 올리기 ('+cloudLocalCount()+'개)</button>';
+      h += '<div class="sheet-note">처음 켔다면 위 버튼으로 이 기기 내용을 올리세요. 두 번째 기기부터는 자동으로 맞춰서 받습니다.</div>';
+      h += '<div class="cloud-sec"><h4>공유 멤버 — 누가 무엇을 보나</h4>'+
+           '<div class="cloud-add">'+
+             '<input class="input" id="cmEmail" type="email" inputmode="email" placeholder="이메일 (예: wife@example.com)">'+
+             '<select class="input" id="cmRole" aria-label="역할"><option value="family">가족 — 가계부·일정·가족 할 일</option><option value="work">회사 — 현장·서류·출력일보·업무 할 일</option><option value="admin">관리자 — 전부</option></select>'+
+             '<input class="input" id="cmName" type="text" maxlength="20" placeholder="이름 (선택)">'+
+             '<button type="button" class="btn primary" id="cmAdd">멤버 추가</button>'+
+           '</div>'+
+           '<div class="cloud-members" style="display:flex;flex-direction:column;gap:6px">'+cloudMemberRows()+'</div>'+
+           '<div class="sheet-note">추가한 이메일로 그 사람이 앱에서 회원가입(또는 로그인)하면 바로 자기 몫만 보입니다. 내 계정은 여기서 지우거나 강등할 수 없게 서버에서 막아 두었습니다.</div>'+
+           '</div>';
+    } else {
+      h += '<div class="sheet-note">'+(cloud.role === "family" ? "가족 범위로 들어왔습니다 — 가계부·일정·체크·지출·가족 할 일을 함께 고칩니다. 현장·서류와 부업 자료는 서버가 보내지 않습니다." : "회사 범위로 들어왔습니다 — 현장·서류·출력일보·회신·거래명세·업무 할 일을 함께 고칩니다. 가계부·개인 자료는 서버가 보내지 않습니다.")+'</div>';
+    }
+    return h;
+  }
+  function cloudScopeHTML(){
+    return '<div class="cloud-scope">' + BUCKET_ORDER.map(function(b){
+      var m = BUCKETS[b], ok = cloud.role ? cloudAllow(b) : true;
+      return '<div class="scope-row'+(ok ? '' : ' off')+'"><b>'+m.label+'</b><span class="scope-who">'+esc((cloud.role && !ok) ? '이 역할은 볼 수 없음' : m.who)+'</span></div>';
+    }).join("") + '</div>';
+  }
+  function cloudBindBody(){
+    var b = $("#cloudSheetBody"); if(!b) return;
+    function on(id, ev, fn){ var el = b.querySelector("#"+id); if(el) el.addEventListener(ev, fn); }
+    on("cloudSignIn", "click", cloudSignIn);
+    on("cloudJoin", "click", cloudJoin);
+    on("cloudSignOut", "click", cloudSignOut);
+    on("cloudRecheck", "click", function(){
+      cloudBusy("확인 중…"); cloudRenderBody();
+      cloudAfterAuth().then(function(){ cloudBusy(""); cloudRenderBody(); })
+        .catch(function(err){ cloudBusy(""); toast(cloudErrMsg(err)); cloudRenderBody(); });
+    });
+    on("cloudSyncNow", "click", function(){
+      cloudBusy("동기화 중…"); cloudRenderBody(true);
+      cloudPull({ merge:true }).then(function(){ cloudBusy(""); cloudRenderBody(true); });
+    });
+    on("cloudUpload", "click", cloudUploadLocal);
+    on("cmAdd", "click", cloudAddMember);
+    on("cloudSaveCfg", "click", function(){
+      var url = String(valOf("#cloudUrl")).trim().replace(/\/+$/,"");
+      var key = String(valOf("#cloudKey")).trim();
+      if(!/^https:\/\//.test(url) || !key){ toast("https:// 주소와 키를 넣어 주세요"); return; }
+      cloudCfgSave(url, key);
+      toast("서버 주소를 저장했어요");
+      cloudRenderBody();
+    });
+    on("cloudPw", "keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); cloudSignIn(); } });
+    on("cloudEmail", "keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); var p = b.querySelector("#cloudPw"); if(p) p.focus(); } });
+    b.querySelectorAll("[data-cm-role]").forEach(function(sel){
+      sel.addEventListener("change", function(){ cloudSetMemberRole(sel.getAttribute("data-cm-role"), sel.value); });
+    });
+    b.querySelectorAll("[data-cm-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){ cloudDeleteMember(btn.getAttribute("data-cm-del")); });
+    });
+  }
+
+  /* 부팅: 저장된 로그인 세션이 있으면 조용히 이어 받습니다 */
+  function cloudBoot(){
+    if(lockOn) return;                 /* 잠금 화면 뒤에서는 세션을 꺼내지 않음 */
+    if(cloud.booted) return;
+    cloud.booted = true;
+    cloud.cfg = cloudCfgLoad();
+    if(!cloud.cfg.url || !cloud.cfg.anonKey) return;
+    cloudClient().then(function(c){ return c.auth.getSession(); }).then(function(res){
+      var s = res && res.data && res.data.session;
+      if(!s) return;
+      return cloudAfterAuth();
+    }).catch(function(){});
   }
 
   /* ---------- render ---------- */
   function renderBanner(){
     var html = "";
+    if(typeof cloud !== "undefined" && cloud && cloud.on){
+      if(!cloud.role){
+        html += '<div class="banner"><div><b>아직 공유 권한이 없어요.</b><br>'+esc((cloud.user&&cloud.user.email)||"이 계정")+' 을 관리자가 공유 멤버에 추가해야 내용이 보입니다.</div>'+
+          '<button class="btn" data-act="open-cloud">확인</button></div>';
+      } else if(cloud.status === "empty"){
+        html += '<div class="banner"><div><b>클라우드가 비어 있어요.</b><br>'+
+          (cloud.role==="admin" ? "지금 이 기기 데이터를 올리면 다른 사람 폰에서도 같은 내용이 보입니다." : "관리자가 데이터를 올리면 여기에 나타납니다.")+'</div>'+
+          '<button class="btn" data-act="open-cloud">열기</button></div>';
+      } else if(cloud.status === "error"){
+        html += '<div class="banner"><div><b>클라우드 동기화가 멈췄어요.</b><br>'+esc(cloud.msg||"연결을 확인해 주세요")+'</div>'+
+          '<button class="btn" data-act="open-cloud">자세히</button></div>';
+      }
+    }
     if(role === "admin" && !lockCfg.on){
       html += '<div class="banner"><div><b>이 기기 잠금이 꺼져 있어요.</b><br>PIN을 정해 두면 폰을 잠깐 빌려줄 때도 내 ERP를 열 수 없습니다.</div>'+
         '<button class="btn" data-act="open-lock">잠금 설정</button></div>';
@@ -2156,6 +2871,8 @@ body.locked .wrap,body.locked footer{visibility:hidden}
       case "pin-add": editPin(null); break;
       case "pin-edit": editPin(state.pins.filter(function(x){ return x.id===el.dataset.id; })[0]); break;
       case "open-lock": $("#menuMore").hidden = true; openLockSheet("admin"); break;
+      case "open-cloud": $("#menuMore").hidden = true; cloudOpenSheet(); break;
+      case "close-cloud-sheet": cloudCloseSheet(); break;
       case "close-lock-sheet": closeLockSheet(); break;
       case "lock-now": $("#menuMore").hidden = true; engageLock(); toast("잠갔어요"); break;
       case "lock-forgot": lockForgot(); break;
@@ -2329,6 +3046,9 @@ body.locked .wrap,body.locked footer{visibility:hidden}
     else if(e.key === "Enter"){ pinSubmit(); e.preventDefault(); }
   });
   $("#lockSheet").addEventListener("click", function(e){ if(e.target === this) closeLockSheet(); });
+  var cloudSheetEl = $("#cloudSheet");
+  if(cloudSheetEl) cloudSheetEl.addEventListener("click", function(e){ if(e.target === this) cloudCloseSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("#lockSheet").hidden && !$("#cloudSheet").hidden) cloudCloseSheet(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("#lockSheet").hidden) closeLockSheet(); });
 
   /* 백그라운드에 있다가 돌아오면 자동 잠금 */
