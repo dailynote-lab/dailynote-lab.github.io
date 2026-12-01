@@ -1585,6 +1585,71 @@ body.locked .wrap,body.locked footer{visibility:hidden}
 
   /* ---------- 잠금 (기기 PIN) ---------- */
   /* 인증 계층: 지금은 이 기기 로컬 SHA-256. 서버 인증(Supabase Auth 등)으로 옮길 때는 Auth만 교체하면 화면은 그대로 씁니다. */
+  function sha256Hex(input){
+    function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+    if(!sha256Hex._k){
+      var kb = [], hb = [], n = 0, cand = 2, comp = {};
+      while(n < 64){
+        if(!comp[cand]){
+          for(var q = cand*cand; q < 313; q += cand) comp[q] = 1;
+          hb[n] = (Math.pow(cand, 0.5) * 4294967296) | 0;
+          kb[n] = (Math.pow(cand, 1/3) * 4294967296) | 0;
+          n++;
+        }
+        cand++;
+      }
+      sha256Hex._k = kb; sha256Hex._h = hb;
+    }
+    var K = sha256Hex._k, msg = String(input), bytes = [];
+    for(var i=0;i<msg.length;i++){
+      var c = msg.charCodeAt(i);
+      if(c < 128) bytes.push(c);
+      else if(c < 2048){ bytes.push(192|(c>>6), 128|(c&63)); }
+      else { bytes.push(224|(c>>12), 128|((c>>6)&63), 128|(c&63)); }
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while(bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0,0,0,0);
+    bytes.push((bitLen>>>24)&255, (bitLen>>>16)&255, (bitLen>>>8)&255, bitLen&255);
+    var hash = sha256Hex._h.slice(0,8), w = new Array(64);
+    for(var off=0; off<bytes.length; off+=64){
+      for(var t=0;t<16;t++) w[t] = (bytes[off+t*4]<<24)|(bytes[off+t*4+1]<<16)|(bytes[off+t*4+2]<<8)|bytes[off+t*4+3];
+      for(t=16;t<64;t++){
+        var s0 = rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+        var s1 = rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+        w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+      }
+      var a=hash[0], b=hash[1], c2=hash[2], d=hash[3], e=hash[4], f=hash[5], g=hash[6], h=hash[7];
+      for(t=0;t<64;t++){
+        var S1 = rr(e,6)^rr(e,11)^rr(e,25);
+        var ch = (e&f)^((~e)&g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rr(a,2)^rr(a,13)^rr(a,22);
+        var maj = (a&b)^(a&c2)^(b&c2);
+        var t2 = (S0 + maj) | 0;
+        h=g; g=f; f=e; e=(d+t1)|0; d=c2; c2=b; b=a; a=(t1+t2)|0;
+      }
+      hash[0]=(hash[0]+a)|0; hash[1]=(hash[1]+b)|0; hash[2]=(hash[2]+c2)|0; hash[3]=(hash[3]+d)|0;
+      hash[4]=(hash[4]+e)|0; hash[5]=(hash[5]+f)|0; hash[6]=(hash[6]+g)|0; hash[7]=(hash[7]+h)|0;
+    }
+    return hash.map(function(x){ return ("00000000"+(x>>>0).toString(16)).slice(-8); }).join("");
+  }
+
+  var Auth = {
+    provider: "local",   /* "local" | "supabase"(예정) */
+    isValidPin: function(p){ return /^[0-9]{4,6}$/.test(String(p||"")); },
+    salt: function(){
+      var a = new Uint8Array(16);
+      if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+      else for(var i=0;i<16;i++) a[i] = Math.floor(Math.random()*256);
+      return Array.prototype.map.call(a, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    },
+    hash: function(pin, salt){ return sha256Hex("myerp|"+salt+"|"+pin); },
+    /* 교체 지점: 서버 인증(Supabase Auth 등)으로 옮길 때 이 verify만 바꾸면 화면은 그대로 씁니다. */
+    verify: function(pin, cfg){ return !!(cfg && cfg.on && cfg.salt && cfg.hash && this.hash(pin, cfg.salt) === cfg.hash); }
+  };
+
   var LOCK_KEY = "myerp.lock.v1";
   var LOCK_ROLES = [["admin","관리자 · 전체"],["family","가족용"],["work","회사용"]];
   var ROLE_LABEL = { admin:"관리자", family:"가족", work:"회사" };
