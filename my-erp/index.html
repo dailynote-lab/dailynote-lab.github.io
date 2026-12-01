@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F3EC">
+<meta name="theme-color" content="#EFEBE3">
 <meta name="color-scheme" content="light">
 <title>내 ERP</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E7872'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' font-weight='700' fill='%23F7F3EC' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E7872'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F3EC' text-anchor='middle'%3E%EB%82%B4%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="내 ERP">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="내 ERP">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{
   --bg:#F7F3EC; --bg-2:#F0EAE0; --panel:#FFFCF7; --panel-2:#FBF7F0;
@@ -64,6 +72,7 @@ a{color:var(--sage-d)}
 .stat:active{transform:translateY(1px)}
 .stat .lab{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.02em}
 .stat .num{display:block;font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.stat .num.small{font-size:19px;letter-spacing:-.01em}
 .stat .sub{display:block;font-size:11.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat.is-alert .num{color:var(--clay)}
 .stat .dot{position:absolute;right:12px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--line-2)}
@@ -224,6 +233,7 @@ input[type=checkbox]{accent-color:var(--sage);width:15px;height:15px;cursor:poin
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--sage-soft);border:1px solid #D8E0D9;color:var(--sage-d);border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;margin:0 0 12px}
 .banner b{font-weight:700}
 .banner button{margin-left:auto;background:none;border:0;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;flex:none}
+.banner .btn{margin-left:auto;flex:none;background:var(--panel);border:1px solid #D8E0D9;color:var(--sage-d);font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;line-height:1.3}
 footer{max-width:1180px;margin:0 auto;padding:6px 20px 30px;font-size:11.5px;color:var(--faint);line-height:1.6}
 
 /* modal */
@@ -245,6 +255,83 @@ footer{max-width:1180px;margin:0 auto;padding:6px 20px 30px;font-size:11.5px;col
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#FAF6EF;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;z-index:200;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);max-width:calc(100% - 32px);text-align:center}
 body.modal-open{overflow:hidden}
 
+/* ---------- space switch / pins ---------- */
+.spacebar{display:flex;gap:5px;margin:2px 0 10px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.space{flex:1;appearance:none;background:none;border:0;border-radius:9px;padding:8px 6px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.space:hover{color:var(--ink)}
+.space.active{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(60,50,40,.14)}
+.pins{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;align-items:center;min-height:32px}
+.pins::-webkit-scrollbar{display:none}
+.pin{flex:none;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 3px 4px 11px;font-size:12.5px;color:var(--ink-2);max-width:62vw}
+.pin a{color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+.pin button{background:none;border:0;color:var(--faint);font-size:11px;cursor:pointer;padding:2px 5px;border-radius:6px;line-height:1}
+.pin button:hover{color:var(--ink);background:var(--bg-2)}
+.pin-add{flex:none;background:none;font-weight:700;cursor:pointer;border:1px dashed var(--line-2);border-radius:999px;font-size:12.5px;color:var(--sage-d);padding:5px 11px}
+.pin-add:hover{background:var(--panel);border-color:var(--sage)}
+.role-chip{display:inline-flex;align-items:center;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.lk-tabs{display:flex;gap:5px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.lk-tab{flex:1;appearance:none;background:none;border:0;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.lk-tab.active{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(60,50,40,.12)}
+
+/* ---------- ledger ---------- */
+.led-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.month-nav{display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line-2);border-radius:11px;padding:3px}
+.month-nav button{appearance:none;background:none;border:0;font-size:16px;line-height:1;color:var(--sub);width:28px;height:28px;border-radius:8px;cursor:pointer}
+.month-nav button:hover{background:var(--bg-2);color:var(--ink)}
+.month-nav input[type=month]{border:0;background:transparent;font-family:var(--font);font-size:13.5px;font-weight:700;color:var(--ink);padding:4px 2px}
+.led-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.lstat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.lstat .lab{font-size:12px;color:var(--sub);font-weight:600}
+.lstat .num{display:block;font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.lstat .sub{display:block;font-size:11.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lstat.income .num{color:var(--sage-d)}
+.lstat.expense .num{color:var(--clay)}
+.lstat.balance.neg .num{color:var(--danger)}
+.catbar{display:flex;height:13px;border-radius:999px;overflow:hidden;background:#EDE8DE;gap:2px}
+.catbar i{display:block;height:100%;min-width:3px}
+.catlegend{display:flex;flex-direction:column;gap:3px;margin-top:11px}
+.catlegend .cl{display:grid;grid-template-columns:10px 1fr auto auto;gap:8px;align-items:center;font-size:12.5px;padding:3px 2px}
+.catlegend .cl .dot{width:9px;height:9px;border-radius:3px}
+.catlegend .cl .nm{color:var(--ink-2);font-weight:600}
+.catlegend .cl .am{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.catlegend .cl .pc{color:var(--faint);font-variant-numeric:tabular-nums;width:40px;text-align:right}
+tr.led-row{cursor:pointer}
+tr.led-row:hover td{background:var(--panel-2)}
+.amt.in{color:var(--sage-d);font-weight:700}
+.amt.out{color:var(--clay);font-weight:700}
+.pill.income{background:var(--sage-soft);color:var(--sage-d)}
+.pill.fixed{background:#EAE5DA;color:#7A7264}
+.pill.variable{background:var(--gold-soft);color:var(--gold)}
+.empty-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+
+/* ---------- daily report ---------- */
+.daily-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.daily-tools input[type=month]{border:1px solid var(--line-2);background:var(--panel-2);border-radius:8px;padding:4px 6px;font:inherit;font-size:12.5px;font-weight:600}
+
+/* ---------- lock ---------- */
+body.locked .wrap,body.locked footer{visibility:hidden}
+.lock{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,#F3EEE5,#E9E2D6);display:grid;place-items:center;padding:26px 18px calc(26px + env(safe-area-inset-bottom));overflow-y:auto}
+.lock-card{width:min(330px,100%);text-align:center}
+.lock-card .logo{width:54px;height:54px;border-radius:16px;font-size:23px;margin:0 auto 14px}
+.lock-card h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.lock-card .sub{font-size:12.5px;color:var(--sub);margin-top:5px}
+.pin-dots{display:flex;justify-content:center;gap:9px;margin:20px 0 2px;height:12px}
+.pin-dots i{width:11px;height:11px;border-radius:50%;background:#DAD1C2;transition:background .12s,transform .12s}
+.pin-dots i.on{background:var(--sage);transform:scale(1.1)}
+.pin-err{min-height:19px;font-size:12px;color:var(--danger);margin:9px 0 3px;font-weight:600}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.keypad button{appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 0;font-size:19px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(60,50,40,.05)}
+.keypad button:active{background:var(--bg-2);transform:translateY(1px)}
+.keypad button.fn{font-size:13px;color:var(--sub);font-weight:700}
+.keypad button.ok{background:var(--sage);border-color:var(--sage);color:#FBF8F2;font-size:15px}
+.keypad button:disabled{opacity:.45;cursor:default}
+.lock-foot{margin-top:16px;font-size:11.5px;color:var(--faint);line-height:1.65}
+.lock-foot a{color:var(--sage-d);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sheet-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.sheet-note{font-size:11.5px;color:var(--sub);line-height:1.6;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.lock-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:13px;color:var(--ink-2)}
+.lock-row b{margin-left:auto;font-size:12px;color:var(--sage-d)}
+
 @media (max-width:900px){
   .two-col{grid-template-columns:1fr}
   .kanban{grid-template-columns:repeat(2,1fr)}
@@ -263,6 +350,10 @@ body.modal-open{overflow:hidden}
   table{min-width:560px}
   .sec-head .push .btn{padding:6px 10px;font-size:12.5px}
   .event .date{width:42px}
+  .led-sum{grid-template-columns:1fr 1fr}
+  .led-sum .balance{grid-column:1/-1}
+  .space{font-size:12px;padding:8px 3px}
+  .lstat .num{font-size:20px}
 }
 @media (max-width:420px){
   .col{flex:0 0 86%}
@@ -270,6 +361,22 @@ body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="lock" id="lockScreen" hidden aria-hidden="true">
+  <div class="lock-card">
+    <div class="logo">내</div>
+    <h2 id="lockTitle">내 ERP 잠금</h2>
+    <p class="sub" id="lockSub">PIN 4~6자리를 입력하세요</p>
+    <div class="pin-dots" id="pinDots"></div>
+    <p class="pin-err" id="pinErr"></p>
+    <div class="keypad" id="keypad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" class="fn" data-k="del">지우기</button><button type="button" data-k="0">0</button><button type="button" class="ok" data-k="ok">열기</button>
+    </div>
+    <p class="lock-foot">PIN은 이 기기에만 SHA-256 해시로 저장되고 어디로도 전송되지 않습니다.<br><a data-act="lock-forgot">PIN을 잊으셨나요?</a></p>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -280,6 +387,8 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
     <div class="top-actions">
+      <span class="role-chip" id="roleChip" hidden></span>
+      <button class="btn icon" id="lockBtn" data-act="lock-now" hidden aria-label="잠그기" title="지금 잠그기">🔒</button>
       <button class="btn ghost keep" data-act="export">내보내기</button>
       <button class="btn ghost keep" data-act="import">가져오기</button>
       <div class="menu-wrap">
@@ -287,6 +396,10 @@ body.modal-open{overflow:hidden}
         <div class="menu" id="menuMore" hidden>
           <button data-act="seed" id="seedBtn">초기 데이터 불러오기</button>
           <button data-act="paste">JSON 붙여넣기로 가져오기</button>
+                    <button data-act="install" id="installBtn" hidden>홈 화면에 앱으로 설치</button>
+          <div class="menu-note" style="border-top:0;padding-top:0">폰 홈 화면 설치 — 안드로이드 크롬은 위 버튼(또는 메뉴 → 앱 설치), 아이폰 사파리는 공유 → '홈 화면에 추가'.</div>
+          <button data-act="open-lock" id="menuLock">잠금 설정</button>
+          <button data-act="lock-now" id="menuLockNow" hidden>지금 잠그기</button>
           <button data-act="reset" class="danger">전체 비우기</button>
           <div class="menu-note">서버 없이 이 브라우저에만 저장됩니다. PC↔폰은 내보내기/가져오기로 옮기세요.</div>
         </div>
@@ -294,6 +407,13 @@ body.modal-open{overflow:hidden}
       <input type="file" id="fileImport" accept="application/json,.json" hidden>
     </div>
   </header>
+
+  <div class="spacebar" id="spaceBar" role="group" aria-label="공간 선택">
+    <button class="space active" data-space="all">전체</button>
+    <button class="space" data-space="work">🏗️ 현장</button>
+    <button class="space" data-space="home">🏠 내 공간</button>
+  </div>
+  <div class="pins" id="pins" aria-label="자주 찾는 링크"></div>
 
   <section class="summary" id="summary" aria-label="요약"></section>
   <section class="upcoming" id="upcoming" aria-label="다가오는 일정"></section>
@@ -303,6 +423,7 @@ body.modal-open{overflow:hidden}
     <button class="tab" data-tab="work" role="tab">현장·서류</button>
     <button class="tab" data-tab="content" role="tab">부업·콘텐츠</button>
     <button class="tab" data-tab="schedule" role="tab">일정·체크</button>
+    <button class="tab" data-tab="ledger" role="tab">가계부</button>
   </nav>
 
   <main>
@@ -324,6 +445,24 @@ body.modal-open{overflow:hidden}
     </section>
 
     <section class="panel" id="panel-work" role="tabpanel">
+      <div class="card-block">
+        <div class="sec-head">
+          <h2>출력일보</h2><span class="cnt" id="dailiesCnt">0</span>
+          <span class="push daily-tools">
+            <input type="month" id="dailyMonth" aria-label="출력일보 월">
+            <button class="btn tiny" data-act="add-daily">+ 출력일보</button>
+          </span>
+        </div>
+        <div class="totals" id="dailySummary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>날짜·현장</th><th>작업내용</th><th class="num">인원</th><th>장비</th><th></th></tr></thead>
+            <tbody id="dailiesBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">[복사]를 누르면 단톡방·보고용 텍스트로 바로 복사됩니다. 인원은 ‘철근공 4 / 형틀목공 3’처럼 적으면 합계가 자동 계산됩니다.</p>
+      </div>
+
       <div class="card-block">
         <div class="sec-head">
           <h2>공문·안전서류</h2><span class="cnt" id="docsCnt">0</span>
@@ -417,6 +556,41 @@ body.modal-open{overflow:hidden}
         <div class="totals" id="expenseTotal"></div>
       </div>
     </section>
+
+    <section class="panel" id="panel-ledger" role="tabpanel">
+      <div class="led-bar">
+        <div class="month-nav">
+          <button data-act="led-prev" aria-label="이전 달">‹</button>
+          <input type="month" id="ledMonth" aria-label="가계부 월 선택">
+          <button data-act="led-next" aria-label="다음 달">›</button>
+        </div>
+        <button class="btn tiny" data-act="led-this">이번 달</button>
+        <button class="btn primary" data-act="add-ledger" style="margin-left:auto">+ 기록</button>
+      </div>
+
+      <form class="quick" id="ledQuick">
+        <input class="input" id="ledQuickInput" placeholder="빠른 기록 — 예) 커피 4500 / 월급 3200000" aria-label="가계부 빠른 입력">
+        <button class="btn" type="submit">추가</button>
+      </form>
+
+      <div class="led-sum" id="ledgerSummary"></div>
+
+      <div class="card-block">
+        <div class="sec-head"><h2>분류별 비중</h2><span class="cnt" id="ledgerCatCnt">0</span></div>
+        <div id="ledgerCats"></div>
+      </div>
+
+      <div class="card-block">
+        <div class="sec-head"><h2 id="ledgerListTitle">이번 달 기록</h2><span class="cnt" id="ledgerCnt">0</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>날짜</th><th>구분</th><th>분류</th><th>항목</th><th>결제</th><th class="num">금액</th><th></th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+        <div class="totals" id="ledgerTotal"></div>
+      </div>
+    </section>
   </main>
 </div>
 <footer>
@@ -440,6 +614,16 @@ body.modal-open{overflow:hidden}
 </div>
 <div class="toast" id="toast" hidden></div>
 
+<div class="overlay" id="lockSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lockSheetTitle">
+    <div class="sheet-head">
+      <h3 id="lockSheetTitle">잠금 설정</h3>
+      <button class="btn icon" data-act="close-lock-sheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="lockSheetBody"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -451,6 +635,36 @@ body.modal-open{overflow:hidden}
   "seeded": false,
   "note": "샘플 데이터입니다."
  },
+ "pins": [
+  {
+   "id": "s-p1",
+   "label": "회사 메일",
+   "url": "https://mail.google.com",
+   "space": "work",
+   "memo": "업무용"
+  },
+  {
+   "id": "s-p2",
+   "label": "안전서류 양식",
+   "url": "",
+   "space": "work",
+   "memo": "현장 제출 서식 모음"
+  },
+  {
+   "id": "s-p3",
+   "label": "내 블로그",
+   "url": "https://example.com",
+   "space": "home",
+   "memo": ""
+  },
+  {
+   "id": "s-p4",
+   "label": "가계부 규칙",
+   "url": "",
+   "space": "home",
+   "memo": "고정비는 1일에 몰아서"
+  }
+ ],
  "tasks": [
   {
    "id": "s-t1",
@@ -458,7 +672,7 @@ body.modal-open{overflow:hidden}
    "status": "waiting",
    "priority": "high",
    "due": "2026-12-02",
-   "category": "업무",
+   "category": "현장",
    "memo": "자료 발송 후 회신 대기 중."
   },
   {
@@ -467,7 +681,7 @@ body.modal-open{overflow:hidden}
    "status": "doing",
    "priority": "normal",
    "due": "2026-12-03",
-   "category": "업무",
+   "category": "현장",
    "memo": ""
   },
   {
@@ -494,7 +708,7 @@ body.modal-open{overflow:hidden}
    "status": "done",
    "priority": "normal",
    "due": "2026-11-29",
-   "category": "업무",
+   "category": "세무",
    "memo": ""
   }
  ],
@@ -540,6 +754,28 @@ body.modal-open{overflow:hidden}
     "issuedAt": "2026-11-28",
     "status": "wait",
     "memo": ""
+   }
+  ],
+  "dailies": [
+   {
+    "id": "s-w1",
+    "date": "2026-12-01",
+    "area": "A구간 옹벽",
+    "work": "철근 조립·거푸집 설치",
+    "crew": "철근공 4 / 형틀목공 3",
+    "people": 7,
+    "equip": "펌프카 1대",
+    "memo": "소방도로 통제 구간 — 자재 반입은 오전까지."
+   },
+   {
+    "id": "s-w2",
+    "date": "2026-11-30",
+    "area": "B구간 배수로",
+    "work": "터파기 및 버림콘크리트",
+    "crew": "보통인부 5",
+    "people": 5,
+    "equip": "굴착기 1대",
+    "memo": "우천 대비 배수 정비."
    }
   ]
  },
@@ -643,6 +879,71 @@ body.modal-open{overflow:hidden}
     "memo": ""
    }
   ]
+ },
+ "ledger": {
+  "budget": null,
+  "entries": [
+   {
+    "id": "s-l1",
+    "date": "2026-11-29",
+    "kind": "income",
+    "category": "급여",
+    "item": "월급",
+    "amount": 3200000,
+    "method": "이체",
+    "memo": ""
+   },
+   {
+    "id": "s-l2",
+    "date": "2026-11-29",
+    "kind": "fixed",
+    "category": "주거",
+    "item": "월세",
+    "amount": 600000,
+    "method": "이체",
+    "memo": ""
+   },
+   {
+    "id": "s-l3",
+    "date": "2026-11-30",
+    "kind": "fixed",
+    "category": "통신",
+    "item": "휴대폰 요금",
+    "amount": 55000,
+    "method": "카드",
+    "memo": ""
+   },
+   {
+    "id": "s-l4",
+    "date": "2026-12-01",
+    "kind": "variable",
+    "category": "식비",
+    "item": "장보기",
+    "amount": 42000,
+    "method": "카드",
+    "memo": ""
+   },
+   {
+    "id": "s-l5",
+    "date": "2026-12-01",
+    "kind": "variable",
+    "category": "교통",
+    "item": "주유",
+    "amount": 70000,
+    "method": "카드",
+    "memo": ""
+   },
+   {
+    "id": "s-l6",
+    "date": "2026-12-01",
+    "kind": "variable",
+    "category": "여행",
+    "item": "공항 주차 예약",
+    "amount": 54000,
+    "method": "카드",
+    "memo": ""
+   }
+  ]
  }
 };
   var SEED_LABEL = "샘플 데이터 불러오기";
@@ -664,11 +965,12 @@ body.modal-open{overflow:hidden}
   var COLL = {
     tasks:"tasks", docs:"site.docs", replies:"site.replies", invoices:"site.invoices",
     channels:"content.channels", reviews:"content.reviews",
-    events:"schedule.events", checklist:"schedule.checklist", expenses:"schedule.expenses"
+    events:"schedule.events", checklist:"schedule.checklist", expenses:"schedule.expenses",
+    dailies:"site.dailies", ledger:"ledger.entries"
   };
   var KIND2ST = { docs:"doc", replies:"reply", invoices:"invoice", channels:"channel", reviews:"review" };
 
-  var ui = { q:"", cat:"all", scope:"all", tab:"tasks" };
+  var ui = { q:"", cat:"all", scope:"all", tab:"tasks", space:"all", ledMonth:"", reportMonth:"" };
 
   /* ---------- helpers ---------- */
   function $(s){ return document.querySelector(s); }
@@ -701,10 +1003,11 @@ body.modal-open{overflow:hidden}
 
   /* ---------- state ---------- */
   function emptyData(){
-    return { version:1, updatedAt:"", meta:{seeded:false}, tasks:[],
-      site:{ docs:[], replies:[], invoices:[] },
+    return { version:1, updatedAt:"", meta:{seeded:false}, tasks:[], pins:[],
+      site:{ docs:[], replies:[], invoices:[], dailies:[] },
       content:{ channels:[], reviews:[] },
-      schedule:{ events:[], checklist:[], expenses:[] } };
+      schedule:{ events:[], checklist:[], expenses:[] },
+      ledger:{ entries:[], budget:null } };
   }
   function normalize(d){
     var base = emptyData();
@@ -717,6 +1020,13 @@ body.modal-open{overflow:hidden}
       }
     });
     base.tasks.forEach(function(t){ if(!t.id) t.id=uid(); });
+    if(Array.isArray(d.pins)) base.pins = d.pins;
+    base.pins.forEach(function(p){ if(!p.id) p.id=uid(); if(!p.space) p.space="all"; });
+    if(d.ledger && typeof d.ledger==="object"){
+      if(Array.isArray(d.ledger.entries)) base.ledger.entries = d.ledger.entries;
+      if(d.ledger.budget!==undefined) base.ledger.budget = d.ledger.budget;
+    }
+    base.ledger.entries.forEach(function(x){ if(!x.id) x.id=uid(); if(!x.kind) x.kind="variable"; });
     ["site","content","schedule"].forEach(function(g){
       Object.keys(base[g]).forEach(function(k){ base[g][k].forEach(function(x){ if(!x.id) x.id=uid(); }); });
     });
@@ -756,7 +1066,7 @@ body.modal-open{overflow:hidden}
   /* ---------- summary ---------- */
   function renderSummary(){
     var T=today(), W=weekEnd();
-    var tasks = state.tasks;
+    var tasks = state.tasks.filter(taskInSpace);
     var todayTasks = tasks.filter(function(t){ return t.status!=="done" && t.due===T; });
     var overdue = tasks.filter(function(t){ return t.status!=="done" && t.due && t.due<T; });
     var pendReplies = state.site.replies.filter(function(r){ return r.status!=="done"; });
@@ -770,15 +1080,20 @@ body.modal-open{overflow:hidden}
     var doneCnt = tasks.filter(function(t){ return t.status==="done"; }).length;
 
     var cards = [
-      { lab:"오늘 할 일", num:todayTasks.length, sub:(overdue.length? "지연 "+overdue.length+"건 포함" : "오늘 마감"), act:"today", alert:overdue.length>0 },
-      { lab:"회신 대기", num:pendReplies.length, sub:(oldest? "가장 오래 "+oldest+"일" : "대기 없음"), act:"replies", alert:oldest>=7 },
-      { lab:"이번 주 마감", num:weekItems.length, sub:fmtDate(T)+"~"+fmtDate(W), act:"week", alert:false },
-      { lab:"진행 중", num:doing, sub:"완료 "+doneCnt+"건", act:"doing", alert:false }
+      { lab:"오늘 할 일", num:todayTasks.length, sub:(overdue.length? "지연 "+overdue.length+"건 포함" : "오늘 마감"), act:"today", alert:overdue.length>0 }
     ];
+    if(ui.space==="home"){
+      var lt = ledTotals(ledList());
+      cards.push({ lab:Number(ledMonth().slice(5))+"월 잔액", num:fmtMan(lt.balance), sub:(lt.balance<0? "지출이 더 많아요" : "수입 "+fmtMan(lt.income)+" − 지출 "+fmtMan(lt.expense)), act:"ledger", alert:lt.balance<0, small:true });
+    } else {
+      cards.push({ lab:"회신 대기", num:pendReplies.length, sub:(oldest? "가장 오래 "+oldest+"일" : "대기 없음"), act:"replies", alert:oldest>=7 });
+    }
+    cards.push({ lab:"이번 주 마감", num:weekItems.length, sub:fmtDate(T)+"~"+fmtDate(W), act:"week", alert:false });
+    cards.push({ lab:"진행 중", num:doing, sub:"완료 "+doneCnt+"건", act:"doing", alert:false });
     $("#summary").innerHTML = cards.map(function(c){
       return '<button class="stat'+(c.alert?" is-alert":"")+'" data-act="go" data-go="'+c.act+'">'+
         '<span class="dot"></span><span class="lab">'+c.lab+'</span>'+
-        '<strong class="num">'+c.num+'</strong><span class="sub">'+esc(c.sub)+'</span></button>';
+        '<strong class="num'+(c.small?" small":"")+'">'+c.num+'</strong><span class="sub">'+esc(c.sub)+'</span></button>';
     }).join("");
 
     var ups = state.schedule.events.filter(function(e){ return !e.done && e.date && dday(e.date)>=0; })
@@ -794,7 +1109,7 @@ body.modal-open{overflow:hidden}
   var PRIO_ORDER = { high:0, normal:1, low:2 };
 
   function filteredTasks(){
-    var list = state.tasks.slice();
+    var list = state.tasks.filter(taskInSpace);
     var q = ui.q.trim().toLowerCase();
     if(q){
       list = list.filter(function(t){
@@ -815,7 +1130,7 @@ body.modal-open{overflow:hidden}
 
   function renderCatOptions(){
     var cats = {};
-    state.tasks.forEach(function(t){ if(t.category) cats[t.category]=1; });
+    state.tasks.forEach(function(t){ if(t.category && taskInSpace(t)) cats[t.category]=1; });
     var sel = $("#taskCat");
     var cur = ui.cat;
     var opts = '<option value="all">전체 카테고리</option>';
@@ -868,6 +1183,7 @@ body.modal-open{overflow:hidden}
   }
 
   function renderWork(){
+    renderDailies();
     var docs = state.site.docs.slice().sort(function(a,b){ return (a.due||"9999")<(b.due||"9999")?-1:1; });
     $("#docsCnt").textContent = docs.length;
     $("#docsBody").innerHTML = docs.length ? docs.map(function(d){
@@ -982,23 +1298,552 @@ body.modal-open{overflow:hidden}
     $("#expenseTotal").innerHTML = '<span>합계 <b>'+fmtWon(total)+'</b></span><span style="margin-left:auto">'+chips+'</span>';
   }
 
+  /* ---------- 공간 분리 (현장 / 내 공간) ---------- */
+  var UI_KEY = "myerp.ui.v1";
+  var SPACE_LABEL = { all:"전체", work:"현장", home:"내 공간" };
+  var SPACE_CATS = { work:["현장","세무","업무","공사","안전"], home:["부업","결혼","여행","개인","가계부"] };
+  var SPACE_TABS = { all:["tasks","work","content","schedule","ledger"], work:["tasks","work"], home:["tasks","content","schedule","ledger"] };
+  var SPACE_DEF_CAT = { all:"기타", work:"현장", home:"개인" };
+
+  (function(){
+    try{ var raw = localStorage.getItem(UI_KEY); if(raw){ var o = JSON.parse(raw); if(o && o.space && SPACE_TABS[o.space]) ui.space = o.space; } }catch(e){}
+  })();
+  function saveUi(){ try{ localStorage.setItem(UI_KEY, JSON.stringify({ space: ui.space })); }catch(e){} }
+
+  function taskInSpace(t){
+    if(ui.space==="all") return true;
+    var mine = SPACE_CATS[ui.space] || [], other = SPACE_CATS[ui.space==="work"?"home":"work"] || [];
+    var c = String((t && t.category) || "").trim();
+    if(mine.indexOf(c)>=0) return true;
+    return other.indexOf(c)<0;   /* 분류가 애매한 항목은 어느 공간에서도 숨기지 않음 */
+  }
+  function setSpace(space){
+    if(!SPACE_TABS[space]) return;
+    if(role !== "admin"){ toast("이 역할에서는 공간이 고정되어 있어요"); return; }
+    ui.space = space; saveUi(); ui.cat = "all"; ui.scope = "all"; ui.q = "";
+    var s = $("#taskSearch"); if(s) s.value = "";
+    render();
+    toast(space==="all" ? "전체 보기" : SPACE_LABEL[space]+" 모드로 봅니다");
+  }
+  function spaceAllowsTab(t){ return roleAllowsTab(t); }
+  function renderSpaceUI(){
+    document.querySelectorAll(".space").forEach(function(b){ b.classList.toggle("active", b.dataset.space===ui.space); });
+    document.querySelectorAll(".tab").forEach(function(b){ b.hidden = !roleAllowsTab(b.dataset.tab); });
+    if(!roleAllowsTab(ui.tab)) switchTab("tasks");
+    var bar = $("#spaceBar"); if(bar) bar.hidden = (role !== "admin");
+  }
+
+  /* ---------- 자주 찾는 링크·메모 고정 ---------- */
+  function pinInSpace(p){ return ui.space==="all" || !p.space || p.space==="all" || p.space===ui.space; }
+  function renderPins(){
+    var list = state.pins.filter(pinInSpace);
+    var html = list.map(function(p){
+      var label = esc(p.label || p.url || "링크");
+      var main = p.url
+        ? '<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+        : '<a data-act="pin-edit" data-id="'+p.id+'" style="cursor:pointer">'+label+'</a>';
+      return '<div class="pin" title="'+esc(p.memo||p.url||"")+'">'+main+'<button data-act="pin-edit" data-id="'+p.id+'" aria-label="고정 항목 수정">✎</button></div>';
+    }).join("");
+    html += '<button class="pin-add" data-act="pin-add">＋ 고정</button>';
+    $("#pins").innerHTML = html;
+  }
+  function editPin(p){
+    openEditor({ title:p?"고정 항목 수정":"고정 링크·메모 추가", fields:[
+      {k:"label",label:"이름",type:"text",placeholder:"예) 홈택스 / 단톡방 공지"},
+      {k:"url",label:"링크 (선택)",type:"text",placeholder:"https://"},
+      {k:"space",label:"공간",type:"select",options:[['all','전체'],['work','현장'],['home','내 공간']]},
+      {k:"memo",label:"메모 (선택)",type:"text"}
+    ], values: p || {space:(ui.space==="all"?"all":ui.space)},
+      onSave:function(v){
+        if(!String(v.label||"").trim() && !String(v.url||"").trim()){ toast("이름이나 링크를 넣어 주세요"); return false; }
+        if(v.url && !/^https?:\/\//i.test(v.url)) v.url = "https://"+v.url;
+        if(p){ Object.assign(p,v); commit("수정했어요"); }
+        else { v.id = uid(); state.pins.push(v); commit("고정했어요"); }
+      },
+      onDelete: p ? function(){ state.pins = state.pins.filter(function(x){return x!==p;}); commit("삭제했어요"); } : null });
+  }
+
+  /* ---------- 가계부 ---------- */
+  var LK = { income:"수입", fixed:"고정지출", variable:"변동지출" };
+  var LCATS = ["식비","교통","주거","통신","결혼","여행","급여","부수입","기타"];
+  var LMETHODS = ["카드","현금","이체"];
+  var LCAT_COLOR = { "식비":"#B4694A", "교통":"#6E7872", "주거":"#A98344", "통신":"#5F7C90", "결혼":"#C08A9B", "여행":"#8FA98C", "급여":"#7FA08A", "부수입":"#8D9AA8", "기타":"#B9B0A2" };
+  var LED_KW = [
+    [["커피","밥","식사","점심","저녁","마트","편의점","배달","치킨","장보기"],"식비"],
+    [["버스","지하철","택시","주유","기름","주차","톨게이트","KTX","기차"],"교통"],
+    [["월세","관리비","전기","가스","수도"],"주거"],
+    [["폰","핸드폰","인터넷","통신","요금제"],"통신"],
+    [["예식","청첩장","웨딩","신혼","결혼"],"결혼"],
+    [["항공","숙소","호텔","리조트","투어","여행","환전"],"여행"],
+    [["월급","급여","상여"],"급여"],
+    [["부수입","블로그","광고","체험단","수익"],"부수입"]
+  ];
+
+  function ledMonth(){ if(!ui.ledMonth) ui.ledMonth = today().slice(0,7); return ui.ledMonth; }
+  function ledList(){
+    var m = ledMonth();
+    return state.ledger.entries.filter(function(e){ return String(e.date||"").slice(0,7)===m; })
+      .sort(function(a,b){ return (a.date||"")<(b.date||"")?1:((a.date||"")>(b.date||"")?-1:0); });
+  }
+  function ledTotals(list){
+    var t = { income:0, fixed:0, variable:0 };
+    list.forEach(function(e){ var a = Number(e.amount)||0; if(e.kind==="income") t.income += a; else if(e.kind==="fixed") t.fixed += a; else t.variable += a; });
+    t.expense = t.fixed + t.variable; t.balance = t.income - t.expense; return t;
+  }
+  function fmtMan(n){ var v=Number(n)||0, a=Math.abs(v); if(a>=100000000) return (v/100000000).toFixed(1)+"억"; if(a>=10000) return Math.round(v/10000).toLocaleString("ko-KR")+"만"; return v.toLocaleString("ko-KR"); }
+  function guessCategory(text, kind){
+    var s = String(text||"");
+    for(var i=0;i<LED_KW.length;i++){ var kws = LED_KW[i][0]; for(var j=0;j<kws.length;j++){ if(s.indexOf(kws[j])>=0) return LED_KW[i][1]; } }
+    return kind==="income" ? "부수입" : "기타";
+  }
+
+  function renderLedger(){
+    var inp = $("#ledMonth"); if(inp && inp.value !== ledMonth()) inp.value = ledMonth();
+    var list = ledList(), t = ledTotals(list), mm = Number(ledMonth().slice(5));
+    var used = t.income>0 ? Math.round(t.expense/t.income*100) : null;
+    $("#ledgerSummary").innerHTML =
+      '<div class="lstat income"><span class="lab">'+mm+'월 수입</span><strong class="num">'+fmtWon(t.income)+'</strong>'+
+        '<span class="sub">기록 '+list.filter(function(e){return e.kind==="income";}).length+'건</span></div>'+
+      '<div class="lstat expense"><span class="lab">'+mm+'월 지출</span><strong class="num">'+fmtWon(t.expense)+'</strong>'+
+        '<span class="sub">고정 '+fmtMan(t.fixed)+' · 변동 '+fmtMan(t.variable)+'</span></div>'+
+      '<div class="lstat balance'+(t.balance<0?" neg":"")+' balance"><span class="lab">남은 잔액</span><strong class="num">'+fmtWon(t.balance)+'</strong>'+
+        '<span class="sub">'+(used===null?"수입 기록이 없어요":"수입의 "+used+'% 사용')+'</span></div>';
+
+    var byCat = {};
+    list.forEach(function(e){ if(e.kind==="income") return; var c = e.category||"기타"; byCat[c] = (byCat[c]||0) + (Number(e.amount)||0); });
+    var cats = Object.keys(byCat).filter(function(c){ return byCat[c] > 0; }).sort(function(a,b){ return byCat[b]-byCat[a]; });
+    $("#ledgerCatCnt").textContent = cats.length+"분류";
+    if(!cats.length){
+      $("#ledgerCats").innerHTML = '<div class="empty">이 달에는 지출 기록이 없습니다</div>';
+    } else {
+      var bar = cats.map(function(c){ return '<i style="width:'+(byCat[c]/t.expense*100).toFixed(2)+'%;background:'+(LCAT_COLOR[c]||"#B9B0A2")+'"></i>'; }).join("");
+      var leg = cats.map(function(c){
+        return '<div class="cl"><span class="dot" style="background:'+(LCAT_COLOR[c]||"#B9B0A2")+'"></span><span class="nm">'+esc(c)+'</span>'+
+          '<span class="am">'+fmtWon(byCat[c])+'</span><span class="pc">'+Math.round(byCat[c]/t.expense*100)+'%</span></div>';
+      }).join("");
+      $("#ledgerCats").innerHTML = '<div class="catbar">'+bar+'</div><div class="catlegend">'+leg+'</div>';
+    }
+
+    $("#ledgerListTitle").textContent = mm+"월 기록";
+    $("#ledgerCnt").textContent = list.length+"건";
+    $("#ledgerBody").innerHTML = list.length ? list.map(function(e){
+      var amt = Number(e.amount)||0, isIn = e.kind==="income";
+      return '<tr class="led-row" data-act="led-edit" data-id="'+e.id+'">'+
+        '<td>'+(e.date?fmtDate(e.date):"—")+'</td>'+
+        '<td><span class="pill '+(LK[e.kind]?e.kind:"variable")+'">'+(LK[e.kind]||"지출")+'</span></td>'+
+        '<td><span class="tag">'+esc(e.category||"기타")+'</span></td>'+
+        '<td><div class="t-main">'+esc(e.item||"—")+'</div>'+(e.memo?'<div class="t-sub">'+esc(e.memo)+'</div>':'')+'</td>'+
+        '<td>'+esc(e.method||"—")+'</td>'+
+        '<td class="num"><span class="amt '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+fmtWon(amt)+'</span></td>'+
+        '<td class="t-actions"><button class="btn tiny ghost" data-act="del" data-kind="ledger" data-id="'+e.id+'">삭제</button></td></tr>';
+    }).join("") : '<tr><td colspan="7"><div class="empty">'+mm+'월 기록이 없습니다<div class="empty-actions">'+
+      '<button class="btn primary" data-act="add-ledger">+ 첫 기록</button>'+
+      '<button class="btn" data-act="led-migrate">기존 지출 내역 가져오기</button></div></div></td></tr>';
+    $("#ledgerTotal").innerHTML = '<span>수입 <b>'+fmtWon(t.income)+'</b></span><span>·</span><span>지출 <b>'+fmtWon(t.expense)+'</b></span>'+
+      '<span style="margin-left:auto">고정 '+list.filter(function(e){return e.kind==="fixed";}).length+'건 · 변동 '+list.filter(function(e){return e.kind==="variable";}).length+'건</span>';
+  }
+
+  function editLedger(e){
+    openEditor({ title:e?"가계부 기록 수정":"가계부 기록 추가", fields:[
+      {k:"date",label:"날짜",type:"date"},
+      {k:"kind",label:"구분",type:"select",options:[['variable','변동지출'],['fixed','고정지출'],['income','수입']]},
+      {k:"category",label:"분류",type:"select",options:LCATS.map(function(c){return [c,c];})},
+      {k:"item",label:"항목명",type:"text",placeholder:"예) 이마트 장보기"},
+      {k:"amount",label:"금액(원)",type:"number",placeholder:"예) 32000"},
+      {k:"method",label:"결제수단",type:"select",options:LMETHODS.map(function(m){return [m,m];})},
+      {k:"memo",label:"메모",type:"textarea"}
+    ], values: e || {date:today(), kind:"variable", category:"식비", item:"", amount:"", method:"카드", memo:""},
+      onSave:function(v){
+        if(!String(v.item||"").trim()){ toast("항목명을 입력해 주세요"); return false; }
+        if(!v.amount || Number(v.amount)<=0){ toast("금액을 입력해 주세요"); return false; }
+        v.amount = Number(v.amount);
+        if(!v.date) v.date = today();
+        if(e){ Object.assign(e,v); commit("수정했어요"); }
+        else { v.id = uid(); state.ledger.entries.push(v); commit("기록을 추가했어요"); }
+        var m = String(v.date).slice(0,7); if(m !== ui.ledMonth){ ui.ledMonth = m; renderLedger(); }
+      },
+      onDelete: e ? function(){ state.ledger.entries = state.ledger.entries.filter(function(x){return x!==e;}); commit("삭제했어요"); } : null });
+  }
+
+  function ledShift(n){
+    var p = ledMonth().split("-");
+    var d2 = new Date(Number(p[0]), Number(p[1])-1+n, 1, 12);
+    ui.ledMonth = d2.getFullYear()+"-"+pad(d2.getMonth()+1); renderLedger();
+  }
+
+  function ledQuickAdd(raw){
+    var text = String(raw||"").trim();
+    if(!text) return;
+    var m = text.match(/([\d,]+)\s*(만원|천원|원)?\s*$/);
+    if(!m){ toast("금액을 함께 적어 주세요 — 예) 커피 4500"); return; }
+    var amount = Number(m[1].replace(/,/g,""));
+    if(m[2]==="만원") amount *= 10000; else if(m[2]==="천원") amount *= 1000;
+    if(!amount){ toast("금액을 함께 적어 주세요 — 예) 커피 4500"); return; }
+    var item = text.slice(0, m.index).trim() || "지출";
+    var kind = /급여|월급|수입|상여/.test(text) ? "income" : (/고정|월세|관리비|구독/.test(text) ? "fixed" : "variable");
+    var d = today();
+    state.ledger.entries.push({ id:uid(), date:d, kind:kind, category:guessCategory(text, kind), item:item, amount:amount, method:"카드", memo:"" });
+    ui.ledMonth = d.slice(0,7);
+    commit(item+" "+amount.toLocaleString("ko-KR")+"원 기록했어요");
+  }
+
+  function ledMigrate(){
+    var exps = state.schedule.expenses || [];
+    var done = {}; state.ledger.entries.forEach(function(e){ if(e.srcId) done[e.srcId] = 1; });
+    var targets = exps.filter(function(x){ return !done[x.id]; });
+    if(!targets.length){ toast(exps.length ? "이미 모두 옮겼어요" : "옮길 지출 내역이 없어요"); return; }
+    if(!confirm(targets.length+"건을 가계부로 옮길까요? 기존 '지출 내역'은 그대로 둡니다.")) return;
+    targets.forEach(function(x){
+      state.ledger.entries.push({ id:uid(), srcId:x.id, date:x.date||today(), kind:"variable",
+        category:(LCATS.indexOf(x.category)>=0 ? x.category : "기타"), item:x.item||"지출",
+        amount:Number(x.amount)||0, method:"카드", memo:(x.memo?x.memo+" · ":"")+"지출 내역에서 옮김"+(x.date?"":" (날짜 확인 필요)") });
+    });
+    ui.ledMonth = today().slice(0,7);
+    commit(targets.length+"건을 가계부로 옮겼어요");
+  }
+
+  /* ---------- 출력일보 ---------- */
+  function reportMonth(){ if(!ui.reportMonth) ui.reportMonth = today().slice(0,7); return ui.reportMonth; }
+  function parseCrewTotal(text){
+    var nums = String(text||"").match(/\d+/g); if(!nums) return 0;
+    return Math.min(nums.reduce(function(a,b){ return a+Number(b); },0), 999);
+  }
+  function crewTotal(r){
+    if(r.people!==null && r.people!==undefined && r.people!=="") return Number(r.people)||0;
+    return parseCrewTotal(r.crew);
+  }
+  function dailyList(){
+    var m = reportMonth();
+    return state.site.dailies.filter(function(r){ return String(r.date||"").slice(0,7)===m; })
+      .sort(function(a,b){ return (a.date||"")<(b.date||"")?1:-1; });
+  }
+  function renderDailies(){
+    var inp = $("#dailyMonth"); if(inp && inp.value !== reportMonth()) inp.value = reportMonth();
+    var list = dailyList();
+    var people = list.reduce(function(a,r){ return a+crewTotal(r); },0);
+    $("#dailiesCnt").textContent = list.length+"일";
+    $("#dailySummary").innerHTML = '<span>'+Number(reportMonth().slice(5))+'월 작성 <b>'+list.length+'일</b></span><span>·</span>'+
+      '<span>누적 연인원 <b>'+people.toLocaleString("ko-KR")+'명</b></span>';
+    $("#dailiesBody").innerHTML = list.length ? list.map(function(r){
+      return '<tr class="led-row" data-act="daily-edit" data-id="'+r.id+'">'+
+        '<td><div class="t-main">'+esc(r.area||"—")+'</div><div class="t-sub">'+fmtDate(r.date)+'</div></td>'+
+        '<td><div class="t-main">'+esc(r.work||"—")+'</div></td>'+
+        '<td class="num">'+crewTotal(r)+'명'+(r.crew?'<div class="t-sub">'+esc(r.crew)+'</div>':'')+'</td>'+
+        '<td>'+esc(r.equip||"—")+'</td>'+
+        '<td class="t-actions"><button class="btn tiny" data-act="daily-copy" data-id="'+r.id+'">복사</button> '+
+        '<button class="btn tiny ghost" data-act="del" data-kind="dailies" data-id="'+r.id+'">삭제</button></td></tr>';
+    }).join("") : '<tr><td colspan="5"><div class="empty">출력일보를 추가해 보세요</div></td></tr>';
+  }
+  function editDaily(r){
+    openEditor({ title:r?"출력일보 수정":"출력일보 작성", fields:[
+      {k:"date",label:"날짜",type:"date"},
+      {k:"area",label:"현장·구간",type:"text",placeholder:"예) A구간 옹벽"},
+      {k:"work",label:"공종·작업내용",type:"text",placeholder:"예) 철근 조립·거푸집 설치"},
+      {k:"crew",label:"투입 인원 (직종별)",type:"text",placeholder:"예) 철근공 4 / 형틀목공 3"},
+      {k:"people",label:"총 인원 (비우면 자동 합계)",type:"number"},
+      {k:"equip",label:"투입 장비",type:"text",placeholder:"예) 펌프카 1대, 굴착기 1대"},
+      {k:"memo",label:"안전·특이사항",type:"textarea"}
+    ], values: r || {date:today()},
+      onSave:function(v){
+        if(!String(v.work||"").trim()){ toast("작업내용을 입력해 주세요"); return false; }
+        if(!v.date) v.date = today();
+        v.people = (v.people===null || v.people===undefined || v.people==="") ? null : Number(v.people);
+        if(r){ Object.assign(r,v); commit("수정했어요"); }
+        else { v.id = uid(); state.site.dailies.push(v); commit("출력일보를 저장했어요"); }
+        var m = String(v.date).slice(0,7); if(m !== ui.reportMonth){ ui.reportMonth = m; renderDailies(); }
+      },
+      onDelete: r ? function(){ state.site.dailies = state.site.dailies.filter(function(x){return x!==r;}); commit("삭제했어요"); } : null });
+  }
+  function dailyText(r){
+    var d = parseISO(r.date);
+    var head = "["+(d ? (d.getMonth()+1)+"/"+pad(d.getDate()) : (r.date||"")) + " 출력일보]" + (r.area ? " "+r.area : "");
+    var lines = [head];
+    if(r.work) lines.push("· 작업내용: "+r.work);
+    lines.push("· 인원: "+crewTotal(r)+"명"+(r.crew ? " ("+r.crew+")" : ""));
+    if(r.equip) lines.push("· 장비: "+r.equip);
+    if(r.memo) lines.push("· 안전/특이: "+r.memo);
+    return lines.join("\n");
+  }
+  function copyText(txt){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+      ta.remove();
+      toast(ok ? "복사했어요 — 단톡방에 붙여넣으세요" : "복사가 안 되면 아래 내용을 길게 눌러 복사하세요");
+      if(!ok) window.prompt("복사할 내용", txt);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("복사했어요 — 단톡방에 붙여넣으세요"); }, fallback);
+    } else fallback();
+  }
+  function copyDaily(id){
+    var r = state.site.dailies.filter(function(x){ return x.id===id; })[0];
+    if(r) copyText(dailyText(r));
+  }
+
+  /* ---------- 잠금 (기기 PIN) ---------- */
+  /* 인증 계층: 지금은 이 기기 로컬 SHA-256. 서버 인증(Supabase Auth 등)으로 옮길 때는 Auth만 교체하면 화면은 그대로 씁니다. */
+  var LOCK_KEY = "myerp.lock.v1";
+  var LOCK_ROLES = [["admin","관리자 · 전체"],["family","가족용"],["work","회사용"]];
+  var ROLE_LABEL = { admin:"관리자", family:"가족", work:"회사" };
+  var ROLE_TABS = { admin:null, family:["tasks","schedule","ledger"], work:["tasks","work"] };
+  var ROLE_SPACE = { admin:null, family:"home", work:"work" };
+  var ROLE_NOTE = {
+    admin:"모든 탭과 설정을 씁니다. 관리자 PIN으로 열면 전체를 보고 잠금·역할을 바꿀 수 있습니다.",
+    family:"이 PIN으로 열면 가계부·일정·체크와 공동 할 일만 보입니다. 현장·서류·출력일보·부업 탭은 숨겨집니다.",
+    work:"이 PIN으로 열면 현장·서류·출력일보와 업무 할 일만 보입니다. 가계부·개인 일정·부업 탭은 숨겨집니다."
+  };
+
+  function roleDef(){ return { on:false, salt:"", hash:"", len:0, hint:"" }; }
+  function lockDefault(){ return { v:2, on:false, auto:5, roles:{ admin:roleDef(), family:roleDef(), work:roleDef() } }; }
+  function anyRoleOn(cfg){
+    cfg = cfg || lockCfg;
+    var r = (cfg && cfg.roles) ? cfg.roles : {};
+    return ["admin","family","work"].some(function(k){ return r[k] && r[k].on; });
+  }
+  function roleCfg(k){ return (lockCfg.roles && lockCfg.roles[k]) || roleDef(); }
+  function roleHash(pin, rc){ return Auth.hash(pin, rc.salt); }
+
+  var lockCfg = (function(){
+    var base = lockDefault();
+    try{
+      var raw = localStorage.getItem(LOCK_KEY);
+      if(raw){
+        var o = JSON.parse(raw) || {};
+        if(o.auto !== undefined) base.auto = Number(o.auto);
+        ["admin","family","work"].forEach(function(r){
+          if(o.roles && o.roles[r]) base.roles[r] = Object.assign(roleDef(), o.roles[r]);
+        });
+        if(!o.roles && o.hash){   /* 예전 단일 PIN 형식 호환 */
+          base.roles.admin = { on:!!o.on, salt:o.salt||"", hash:o.hash, len:Number(o.len)||0, hint:o.hint||"" };
+        }
+        base.on = anyRoleOn(base);
+      }
+    }catch(e){}
+    return base;
+  })();
+
+  var lockOn = false, appStarted = false;
+  var role = "admin", lockSheetRole = "admin";
+  var pinBuf = "", pinFails = 0, pinLockUntil = 0, pinTick = null;
+
+  function setRole(r){
+    role = (ROLE_TABS[r] !== undefined) ? r : "admin";
+    if(ROLE_SPACE[role]) ui.space = ROLE_SPACE[role];
+    syncLockUI();
+  }
+  function roleAllowsTab(t){
+    if(role === null) return true;
+    var list = ROLE_TABS[role] || SPACE_TABS[ui.space] || SPACE_TABS.all;
+    return list.indexOf(t) >= 0;
+  }
+  function matchRole(pin){
+    var order = ["admin","family","work"];
+    for(var i=0;i<order.length;i++){
+      var rc = roleCfg(order[i]);
+      if(rc.on && rc.salt && rc.hash && Auth.hash(pin, rc.salt) === rc.hash) return order[i];
+    }
+    return null;
+  }
+  function pinTargetLen(){
+    var lens = {};
+    ["admin","family","work"].forEach(function(k){ var rc = roleCfg(k); if(rc.on) lens[rc.len] = 1; });
+    var keys = Object.keys(lens);
+    return keys.length === 1 ? Number(keys[0]) : 0;
+  }
+
+  function lockStore(){
+    lockCfg.on = anyRoleOn();
+    try{ localStorage.setItem(LOCK_KEY, JSON.stringify(lockCfg)); }
+    catch(e){ toast("잠금 설정을 저장하지 못했어요"); }
+  }
+  function pinErr(msg){ var el = $("#pinErr"); if(el) el.textContent = msg || ""; }
+  function pinRender(){
+    var n = Math.max(pinBuf.length, 4); if(n > 6) n = 6;
+    var html = "";
+    for(var i=0;i<n;i++) html += '<i class="'+(i<pinBuf.length?"on":"")+'"></i>';
+    $("#pinDots").innerHTML = html;
+  }
+  function pinThrottleLeft(){ return Math.max(0, Math.ceil((pinLockUntil - Date.now())/1000)); }
+  function pinEnable(on){ document.querySelectorAll("#keypad button").forEach(function(b){ b.disabled = !on; }); }
+  function pinStartTick(){
+    if(pinTick) return;
+    pinTick = setInterval(function(){
+      var s = pinThrottleLeft();
+      if(s <= 0){ clearInterval(pinTick); pinTick = null; pinErr(""); pinEnable(true); }
+      else pinErr("너무 여러 번 틀렸어요 — "+s+"초 뒤에 다시 시도하세요");
+    }, 500);
+  }
+  function engageLock(){
+    lockOn = true;
+    role = null;                      /* 다시 잠그면 역할 초기화 */
+    syncLockUI();
+    document.body.classList.add("locked");
+    var s = $("#lockScreen"); s.hidden = false; s.setAttribute("aria-hidden","false");
+    pinBuf = ""; pinRender(); pinErr("");
+    pinEnable(pinThrottleLeft() <= 0);
+    if(pinThrottleLeft() > 0) pinStartTick();
+  }
+  function unlockScreen(){
+    lockOn = false;
+    document.body.classList.remove("locked");
+    var s = $("#lockScreen"); s.hidden = true; s.setAttribute("aria-hidden","true");
+    pinBuf = ""; pinRender(); pinErr(""); pinFails = 0;
+    startApp();
+  }
+  function pinSubmit(){
+    if(pinThrottleLeft() > 0) return;
+    if(!Auth.isValidPin(pinBuf)){ pinErr("PIN은 숫자 4~6자리예요"); return; }
+    var r = matchRole(pinBuf);
+    if(r){ pinFails = 0; setRole(r); unlockScreen(); return; }
+    pinFails++; pinBuf = ""; pinRender();
+    var hint = "";
+    ["admin","family","work"].forEach(function(k){ var rc = roleCfg(k); if(!hint && rc.on && rc.hint) hint = rc.hint; });
+    if(pinFails >= 5){ pinLockUntil = Date.now() + 30000; pinEnable(false); pinStartTick(); }
+    else pinErr("PIN이 맞지 않아요 ("+pinFails+"/5)"+(hint ? " · 힌트: "+hint : ""));
+  }
+  function pinPush(ch){
+    if(pinThrottleLeft() > 0) return;
+    if(pinBuf.length >= 6) return;
+    pinBuf += ch; pinRender(); pinErr("");
+    var target = pinTargetLen();
+    if(target && pinBuf.length === target) pinSubmit();
+  }
+
+  function syncLockUI(){
+    var m = $("#menuLock"); if(m) m.textContent = lockCfg.on ? "잠금·역할 설정 · 사용 중" : "잠금·역할 설정";
+    var n = $("#menuLockNow"); if(n) n.hidden = !lockCfg.on;
+    var lb = $("#lockBtn"); if(lb) lb.hidden = !lockCfg.on;
+    var chip = $("#roleChip");
+    if(chip){
+      var showChip = !!(lockCfg.on && role && role !== "admin");
+      chip.hidden = !showChip;
+      chip.textContent = showChip ? (ROLE_LABEL[role]+" 모드 · 잠그면 초기화") : "";
+    }
+    var admin = (role === "admin");
+    var mw = document.querySelector(".menu-wrap"); if(mw) mw.hidden = !admin;
+    document.querySelectorAll('[data-act="export"],[data-act="import"]').forEach(function(b){ b.hidden = !admin; });
+    var bar = $("#spaceBar"); if(bar) bar.hidden = !admin;
+  }
+
+  function openLockSheet(sel){
+    lockSheetRole = sel || lockSheetRole || "admin";
+    var r = lockSheetRole, rc = roleCfg(r);
+    var autoOpts = [['0','앱을 다시 열 때 바로'],['1','1분 뒤'],['5','5분 뒤'],['15','15분 뒤'],['-1','자동 잠금 안 함']];
+    var html = '<div class="lk-tabs">'+LOCK_ROLES.map(function(o){
+      return '<button type="button" class="lk-tab'+(o[0]===r?' active':'')+'" data-lkrole="'+o[0]+'">'+o[1]+'</button>';
+    }).join("")+'</div>';
+    html += '<div class="lock-row">'+ROLE_LABEL[r]+' PIN<b>'+(rc.on ? "사용 중" : "사용 안 함")+'</b></div>';
+    if(rc.on) html += '<label class="f"><span>현재 '+ROLE_LABEL[r]+' PIN</span><input id="lkCur" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="변경·해제할 때 입력"></label>';
+    html += '<label class="f"><span>'+(rc.on ? "새 PIN (바꿀 때만)" : "PIN (숫자 4~6자리)")+'</span><input id="lkNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="예) 1234"></label>';
+    html += '<label class="f"><span>PIN 확인</span><input id="lkNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>';
+    html += '<label class="f"><span>힌트 (선택)</span><input id="lkHint" type="text" maxlength="40" value="'+esc(rc.hint||"")+'" placeholder="예) 예전 집 번호"></label>';
+    html += '<div class="sheet-note">'+ROLE_NOTE[r]+'</div>';
+    html += '<label class="f"><span>자동 잠금 (모든 역할 공통)</span><select id="lkAuto">'+autoOpts.map(function(o){ return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join("")+'</select></label>';
+    if(r === "admin" && !rc.on && (roleCfg("family").on || roleCfg("work").on)){
+      html += '<div class="sheet-note" style="color:var(--clay)">다른 역할 PIN이 켜져 있어요. 관리자 PIN이 없으면 잠금·역할 설정을 바꿀 수 없으니 관리자 PIN도 정해 두세요.</div>';
+    }
+    html += '<div class="sheet-note">PIN은 이 기기 브라우저에 SHA-256 해시로만 저장되고 서버로 전송되지 않습니다. 내보내기 JSON에도 들어가지 않아요. 화면 접근만 역할로 나누는 기기 잠금이라, 기기를 바꾸면 새로 설정해야 합니다.</div>';
+    html += '<div class="sheet-foot"><button type="button" class="btn" data-act="close-lock-sheet">닫기</button>'+
+      (rc.on ? '<button type="button" class="btn danger" id="lkOff">이 역할 끄기</button>' : '')+
+      '<button type="button" class="btn primary" id="lkSave">저장</button></div>';
+    $("#lockSheetBody").innerHTML = html;
+    $("#lockSheet").hidden = false; document.body.classList.add("modal-open");
+    $("#lkAuto").value = String(lockCfg.auto);
+    document.querySelectorAll("#lockSheetBody .lk-tab").forEach(function(b){
+      b.addEventListener("click", function(){ openLockSheet(b.dataset.lkrole); });
+    });
+    $("#lkSave").onclick = saveLockSheet;
+    if($("#lkOff")) $("#lkOff").onclick = offLockSheet;
+  }
+  function closeLockSheet(){
+    $("#lockSheet").hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+  function valOf(sel){ var el = $(sel); return el ? String(el.value||"") : ""; }
+
+  function saveLockSheet(){
+    var r = lockSheetRole || "admin", rc = roleCfg(r);
+    var cur = valOf("#lkCur"), p1 = valOf("#lkNew"), p2 = valOf("#lkNew2"), hint = valOf("#lkHint"), auto = Number(valOf("#lkAuto"));
+    if(isNaN(auto)) auto = 5;
+    var curOk = !!(cur && rc.salt && rc.hash && roleHash(cur, rc) === rc.hash);
+    if(rc.on && cur && !curOk){ toast("현재 "+ROLE_LABEL[r]+" PIN이 맞지 않아요"); return; }
+    if(p1 || p2){
+      if(!Auth.isValidPin(p1)){ toast("PIN은 숫자 4~6자리로 정해 주세요"); return; }
+      if(p1 !== p2){ toast("PIN 확인이 일치하지 않아요"); return; }
+      if(rc.on && !curOk){ toast("현재 PIN을 먼저 입력해 주세요"); return; }
+      var salt = Auth.salt();
+      lockCfg.roles[r] = { on:true, salt:salt, hash:Auth.hash(p1, salt), len:p1.length, hint:hint };
+      lockCfg.auto = auto;
+      lockStore(); syncLockUI(); closeLockSheet();
+      toast(ROLE_LABEL[r]+" PIN을 설정했어요 — 앱을 새로 열면 PIN을 물어봅니다");
+      return;
+    }
+    if(!rc.on){ toast("PIN을 입력해 주세요"); return; }
+    if(!curOk){ toast("현재 "+ROLE_LABEL[r]+" PIN을 입력해 주세요"); return; }
+    rc.hint = hint; lockCfg.auto = auto;
+    lockStore(); syncLockUI(); closeLockSheet();
+    toast("잠금 설정을 저장했어요 (PIN은 그대로)");
+  }
+  function offLockSheet(){
+    var r = lockSheetRole || "admin", rc = roleCfg(r);
+    var cur = valOf("#lkCur");
+    if(!(cur && rc.salt && rc.hash && roleHash(cur, rc) === rc.hash)){ toast("현재 "+ROLE_LABEL[r]+" PIN을 입력해 주세요"); return; }
+    if(r === "admin" && (roleCfg("family").on || roleCfg("work").on)){
+      toast("가족·회사 PIN이 켜져 있는 동안에는 관리자 PIN을 끌 수 없어요"); return;
+    }
+    if(!confirm(ROLE_LABEL[r]+" PIN을 끌까요? 데이터는 그대로 남습니다.")) return;
+    lockCfg.roles[r] = roleDef();
+    lockStore(); syncLockUI(); closeLockSheet();
+    toast(ROLE_LABEL[r]+" PIN을 껐어요");
+  }
+  function lockForgot(){
+    var ans = prompt("PIN을 잊으셨나요?\n잠금을 초기화하면 모든 역할 PIN이 지워지고 PIN 없이 열립니다. 데이터는 지워지지 않지만, 이 기기를 가진 사람이면 누구나 같은 방법을 쓸 수 있습니다.\n계속하려면 아래에 '초기화'를 입력하세요.");
+    if(ans === null) return;
+    if(String(ans).trim() !== "초기화"){ pinErr("'초기화'를 정확히 입력해야 합니다"); return; }
+    lockCfg = lockDefault(); lockStore(); role = "admin"; syncLockUI();
+    toast("잠금을 초기화했어요"); unlockScreen();
+  }
+  function startApp(){
+    if(appStarted){
+      render();
+      var h0 = String(location.hash||"").replace("#","");
+      if(h0 && roleAllowsTab(h0)) switchTab(h0);
+      return;
+    }
+    appStarted = true;
+    markSaved();
+    render();
+    var h = String(location.hash||"").replace("#","");
+    if(h && roleAllowsTab(h)) switchTab(h);
+  }
+
   /* ---------- render ---------- */
   function renderBanner(){
+    var html = "";
+    if(role === "admin" && !lockCfg.on){
+      html += '<div class="banner"><div><b>이 기기 잠금이 꺼져 있어요.</b><br>PIN을 정해 두면 폰을 잠깐 빌려줄 때도 내 ERP를 열 수 없습니다.</div>'+
+        '<button class="btn" data-act="open-lock">잠금 설정</button></div>';
+    }
     if(state.meta && state.meta.seeded && !state.meta.bannerClosed){
-      $("#bannerSlot").innerHTML = '<div class="banner"><div><b>정리해 둔 초기 데이터로 시작했어요.</b><br>'+
+      html += '<div class="banner"><div><b>정리해 둔 초기 데이터로 시작했어요.</b><br>'+
         '알고 있던 내용을 옮긴 것이라 실제와 다를 수 있습니다 — 화면에서 바로 고치면 자동 저장됩니다. PC↔폰 이동은 내보내기/가져오기를 쓰세요.</div>'+
         '<button data-act="close-banner" aria-label="닫기">✕</button></div>';
-    } else {
-      $("#bannerSlot").innerHTML = "";
     }
+    $("#bannerSlot").innerHTML = html;
   }
   function render(){
+    renderSpaceUI();
     renderBanner();
     renderSummary();
+    renderPins();
     renderKanban();
     renderWork();
     renderContent();
     renderSchedule();
+    renderLedger();
   }
 
   /* ---------- modal ---------- */
@@ -1200,7 +2045,8 @@ body.modal-open{overflow:hidden}
     }
     if(act==="go"){
       var to = el.dataset.go;
-      if(to==="replies"){ switchTab("work"); setTimeout(function(){ var c=document.querySelectorAll("#panel-work .card-block")[1]; if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); },60); }
+      if(to==="replies"){ switchTab("work"); setTimeout(function(){ var c=document.querySelectorAll("#panel-work .card-block")[2]; if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); },60); }
+      else if(to==="ledger"){ switchTab("ledger"); setTimeout(function(){ $("#ledgerSummary").scrollIntoView({behavior:"smooth",block:"start"}); },60); }
       else { switchTab("tasks"); ui.scope = to==="today"?"today":(to==="week"?"week":"doing"); renderKanban(); setTimeout(function(){ $("#kanban").scrollIntoView({behavior:"smooth",block:"center"}); },60); }
       return;
     }
@@ -1225,6 +2071,27 @@ body.modal-open{overflow:hidden}
       case "add-check": addCheck(); break;
       case "add-group": addGroup(); break;
       case "add-expense": addExpense(); break;
+      case "add-daily": editDaily(null); break;
+      case "daily-edit":
+        if(e.target.closest("button")) break;
+        editDaily(state.site.dailies.filter(function(x){ return x.id===el.dataset.id; })[0]);
+        break;
+      case "daily-copy": copyDaily(el.dataset.id); break;
+      case "add-ledger": editLedger(null); break;
+      case "led-edit":
+        if(e.target.closest("button")) break;
+        editLedger(state.ledger.entries.filter(function(x){ return x.id===el.dataset.id; })[0]);
+        break;
+      case "led-prev": ledShift(-1); break;
+      case "led-next": ledShift(1); break;
+      case "led-this": ui.ledMonth = today().slice(0,7); renderLedger(); break;
+      case "led-migrate": ledMigrate(); break;
+      case "pin-add": editPin(null); break;
+      case "pin-edit": editPin(state.pins.filter(function(x){ return x.id===el.dataset.id; })[0]); break;
+      case "open-lock": $("#menuMore").hidden = true; openLockSheet("admin"); break;
+      case "close-lock-sheet": closeLockSheet(); break;
+      case "lock-now": $("#menuMore").hidden = true; engageLock(); toast("잠갔어요"); break;
+      case "lock-forgot": lockForgot(); break;
       case "task-prev":
       case "task-next":
         var order = ["todo","doing","waiting","done"];
@@ -1367,12 +2234,51 @@ body.modal-open{overflow:hidden}
   document.querySelectorAll(".tab").forEach(function(b){
     b.addEventListener("click", function(){ switchTab(b.dataset.tab); });
   });
+  document.querySelectorAll(".space").forEach(function(b){
+    b.addEventListener("click", function(){ setSpace(b.dataset.space); });
+  });
+  $("#ledMonth").addEventListener("change", function(e){ if(e.target.value){ ui.ledMonth = e.target.value; renderLedger(); } });
+  $("#dailyMonth").addEventListener("change", function(e){ if(e.target.value){ ui.reportMonth = e.target.value; renderDailies(); } });
+  $("#ledQuick").addEventListener("submit", function(e){
+    e.preventDefault();
+    var el = $("#ledQuickInput");
+    ledQuickAdd(el.value);
+    el.value = "";
+  });
+
+  /* 잠금 화면 키패드 · 키보드 */
+  document.addEventListener("click", function(e){
+    var k = e.target.closest("#keypad button");
+    if(!k) return;
+    var v = k.dataset.k;
+    if(v === "del"){ pinBuf = pinBuf.slice(0,-1); pinRender(); pinErr(""); return; }
+    if(v === "ok"){ pinSubmit(); return; }
+    pinPush(v);
+  });
+  document.addEventListener("keydown", function(e){
+    if(!lockOn) return;
+    if(e.key.length === 1 && e.key >= "0" && e.key <= "9"){ pinPush(e.key); e.preventDefault(); }
+    else if(e.key === "Backspace"){ pinBuf = pinBuf.slice(0,-1); pinRender(); e.preventDefault(); }
+    else if(e.key === "Enter"){ pinSubmit(); e.preventDefault(); }
+  });
+  $("#lockSheet").addEventListener("click", function(e){ if(e.target === this) closeLockSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("#lockSheet").hidden) closeLockSheet(); });
+
+  /* 백그라운드에 있다가 돌아오면 자동 잠금 */
+  var hiddenAt = 0;
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden"){ hiddenAt = Date.now(); return; }
+    if(!hiddenAt || !lockCfg.on || !appStarted || lockOn){ hiddenAt = 0; return; }
+    var mins = Number(lockCfg.auto);
+    if(mins === 0 || (mins > 0 && (Date.now() - hiddenAt) >= mins*60000)) engageLock();
+    hiddenAt = 0;
+  });
   $("#quickAdd").addEventListener("submit", function(e){
     e.preventDefault();
     var input = $("#quickInput");
     var title = input.value.trim();
     if(!title) return;
-    state.tasks.push({ id:uid(), title:title, status:"todo", priority:"normal", due:today(), category:(ui.cat==="all"?"기타":ui.cat), memo:"" });
+    state.tasks.push({ id:uid(), title:title, status:"todo", priority:"normal", due:today(), category:(ui.cat==="all"? SPACE_DEF_CAT[ui.space] : ui.cat), memo:"" });
     input.value = "";
     commit("추가했어요");
   });
@@ -1388,8 +2294,29 @@ body.modal-open{overflow:hidden}
   /* boot */
   $("#seedBtn").textContent = SEED_LABEL;
   if(SEED){ $("#seedBtn").classList.remove("hidden"); }
-  markSaved();
-  render();
+  syncLockUI();
+  if(lockCfg.on){ engageLock(); } else { role = "admin"; syncLockUI(); startApp(); }
+})();
+</script>
+<script>
+/* PWA: 홈 화면 설치 + 오프라인 캐시 (공개 배포본 전용) */
+(function(){
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+    });
+  }
+  var deferred = null;
+  var btn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    if (btn) btn.hidden = false;
+  });
+  window.addEventListener("appinstalled", function(){ if (btn) btn.hidden = true; deferred = null; });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest("#installBtn")) return;
+    if (deferred) { deferred.prompt(); deferred = null; if (btn) btn.hidden = true; }
+  });
 })();
 </script>
 </body>

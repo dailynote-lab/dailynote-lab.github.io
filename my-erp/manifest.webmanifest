@@ -1,0 +1,60 @@
+{
+  "name": "내 ERP",
+  "short_name": "내 ERP",
+  "description": "혼자 쓰는 1인용 통합 정리함 — 할 일, 현장 서류·출력일보, 부업, 일정, 가계부.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#F7F3EC",
+  "theme_color": "#EFEBE3",
+  "categories": [
+    "productivity",
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "할 일",
+      "short_name": "할 일",
+      "url": "./#tasks"
+    },
+    {
+      "name": "출력일보",
+      "short_name": "출력일보",
+      "url": "./#work"
+    },
+    {
+      "name": "가계부",
+      "short_name": "가계부",
+      "url": "./#ledger"
+    }
+  ]
+}
