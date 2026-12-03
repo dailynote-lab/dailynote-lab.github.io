@@ -768,7 +768,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   </div>
 </div>
 
-<script><script>
+<script>
 /* TEST ONLY: 이 페이지는 저장소와 완전히 분리된 메모리 저장소를 씁니다. */
 try{
   (function(){
@@ -787,7 +787,6 @@ try{
   window.onerror = function(m, s, l){ window.__errs.push(String(m)+" @line "+l); return false; };
   window.addEventListener("unhandledrejection", function(e){ window.__errs.push("promise: "+e.reason); });
 }catch(e){ document.title = "EARLY FAIL " + e; }
-</script>
 </script>
 <script>
 (function(){
@@ -4243,9 +4242,7 @@ try{
 })();
 </script>
 <pre id="selftest" style="white-space:pre-wrap;font-size:12px;padding:14px;border-top:2px solid #A6432F;background:#FFFCF7">selftest…</pre>
-<script><pre id="selftest" style="white-space:pre-wrap;font-size:12px;padding:14px;border-top:2px solid #A6432F;background:#FFFCF7">selftest…</pre>
-<script>
-(function(){
+<script>(function(){
   var out = [];
   function log(ok, msg){ out.push((ok?"PASS ":"FAIL ")+msg); }
   function $(s){ return document.querySelector(s); }
@@ -4379,8 +4376,6 @@ try{
     }
     finish();
   }, 500);
-})();
-</script>
-</script>
+})();</script>
 </body>
 </html>
