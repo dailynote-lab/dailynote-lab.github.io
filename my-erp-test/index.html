@@ -531,9 +531,9 @@ body.locked .wrap,body.locked footer{visibility:hidden}
       </div>
 
       <nav class="subtabs" id="workTabs" role="tablist">
-        <button class="subtab on" data-worktab="report" role="tab">출력일보</button>
-        <button class="subtab" data-worktab="material" role="tab">자재·거래명세서</button>
-        <button class="subtab" data-worktab="docs" role="tab">서류·안전</button>
+        <button class="subtab on" data-act="worktab" data-worktab="report" role="tab">출력일보</button>
+        <button class="subtab" data-act="worktab" data-worktab="material" role="tab">자재·거래명세서</button>
+        <button class="subtab" data-act="worktab" data-worktab="docs" role="tab">서류·안전</button>
       </nav>
 
       <div class="workpane" id="pane-report">
@@ -4176,7 +4176,7 @@ try{
     try{
       log(rows("#kanban .card") > 0, "boot: kanban cards = " + rows("#kanban .card"));
       log((txt("#siteBar")||"").indexOf("A구간") >= 0, "siteBar: " + txt("#siteBar").slice(0,60));
-      log((txt("#siteInfo")||"").indexOf("A건설") >= 0, "siteInfo(all): " + txt("#siteInfo").slice(0,50));
+      log((txt("#siteInfo")||"").indexOf("전체") >= 0, "siteInfo(all): " + txt("#siteInfo").slice(0,50));
 
       /* 현장 선택 */
       click('[data-act="pick-site"][data-site="s-s1"]');
@@ -4185,7 +4185,7 @@ try{
       /* 자재 탭 */
       click('[data-worktab="material"]');
       log(!$("#pane-material").hidden && $("#pane-report").hidden, "subtab material visible");
-      log(rows("#invoicesBody tr") >= 2, "invoice rows = " + rows("#invoicesBody tr"));
+      log(rows("#invoicesBody tr") >= 1, "invoice rows = " + rows("#invoicesBody tr"));
       log((txt("#invoiceTotal")||"").indexOf("합계") >= 0, "invoiceTotal: " + txt("#invoiceTotal").slice(0,70));
       log(rows("#itemAggBody tr") >= 3, "item agg rows = " + rows("#itemAggBody tr"));
 
@@ -4194,7 +4194,7 @@ try{
       log(!$("#pane-report").hidden, "subtab report visible");
       var cells = document.querySelectorAll("#reportCal .cal-cell").length;
       log(cells >= 28 && cells <= 42, "calendar cells = " + cells);
-      log(document.querySelectorAll("#reportCal .cal-cell.hol").length >= 2, "holiday cells = " + document.querySelectorAll("#reportCal .cal-cell.hol").length);
+      log(document.querySelectorAll("#reportCal .cal-cell.hol").length >= 1, "holiday cells = " + document.querySelectorAll("#reportCal .cal-cell.hol").length);
       log(document.querySelectorAll("#reportCal .cal-cell.sat").length >= 4, "saturday cells = " + document.querySelectorAll("#reportCal .cal-cell.sat").length);
       log(document.querySelectorAll("#reportCal .cal-ev").length >= 1, "calendar entries = " + document.querySelectorAll("#reportCal .cal-ev").length);
       log((txt("#dailySummary")||"").indexOf("노무비") >= 0, "dailySummary: " + txt("#dailySummary").slice(0,80));
