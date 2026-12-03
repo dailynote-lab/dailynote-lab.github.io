@@ -325,7 +325,7 @@ tr.led-row:hover td{background:var(--panel-2)}
 .cal-dow{padding:5px 0;text-align:center;font-size:11px;font-weight:700;color:var(--sub);background:var(--panel-2);border-bottom:1px solid var(--line)}
 .cal-dow.sun{color:var(--clay)}
 .cal-dow.sat{color:#3B6EA5}
-.cal-cell{min-height:58px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;position:relative;cursor:pointer;background:var(--panel);overflow:hidden}
+.cal-cell{min-height:54px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;position:relative;cursor:pointer;background:var(--panel);overflow:hidden}
 .cal-grid .cal-cell:nth-child(7n){border-right:0}
 .cal-cell:hover{background:#fff}
 .cal-cell.out{background:var(--panel-2);opacity:.5;cursor:default}
@@ -339,9 +339,9 @@ tr.led-row:hover td{background:var(--panel-2)}
 .cal-ev{font-size:9.5px;margin-top:2px;background:var(--sage-soft);color:var(--sage-d);border-radius:5px;padding:1px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .cal-ev.conf{background:var(--gold-soft);color:var(--gold)}
 .es-lines{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--panel-2)}
-.es-line{display:grid;grid-template-columns:1.3fr .6fr .6fr 1fr .9fr 30px;gap:4px;align-items:center;padding:5px 6px;border-top:1px solid var(--line);min-width:430px}
+.es-line{display:grid;grid-template-columns:1.25fr .55fr .55fr .9fr .85fr 26px;gap:3px;align-items:center;padding:5px;border-top:1px solid var(--line);min-width:330px}
 .es-line.head{border-top:0;background:var(--bg-2);font-size:10.5px;font-weight:700;color:var(--sub);padding:4px 6px}
-.es-line input{width:100%;border:1px solid var(--line-2);border-radius:7px;padding:6px 7px;font-size:13px;background:var(--panel);outline:none;text-align:right}
+.es-line input{width:100%;border:1px solid var(--line-2);border-radius:7px;padding:6px 5px;font-size:12.5px;background:var(--panel);outline:none;text-align:right}
 .es-line input.txt{text-align:left}
 .es-line input:focus{border-color:var(--sage);background:#fff}
 .es-line .calc{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -2344,6 +2344,8 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   }
 
   function renderWork(){
+    /* 현장이 지워졌거나 다른 기기에서만 있던 현장이 저장돼 있으면 '전체'로 돌립니다 */
+    if(ui.siteId !== "all" && ui.siteId !== "" && !siteById(ui.siteId)) ui.siteId = "all";
     renderSites();
     renderWorkTabs();
     renderDailies();
