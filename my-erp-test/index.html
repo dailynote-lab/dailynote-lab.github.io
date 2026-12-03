@@ -476,6 +476,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
           <button data-act="open-lock" id="menuLock">잠금 설정</button>
           <button data-act="lock-now" id="menuLockNow" hidden>지금 잠그기</button>
           <button data-act="open-cloud" id="menuCloud">☁ 클라우드 공유 (가족·회사)</button>
+          <button data-act="open-v4" id="menuV4">🔗 v4 테이블 연결 (회사 격리)</button>
           <button data-act="reset" class="danger">전체 비우기</button>
           <div class="menu-note">기본은 서버 없이 이 브라우저에만 저장됩니다. 클라우드 공유를 켜면 계정끼리 실시간으로 같은 내용을 봅니다.</div>
         </div>
@@ -767,7 +768,7 @@ body.locked .wrap,body.locked footer{visibility:hidden}
   </div>
 </div>
 
-<script>
+<script><script>
 /* TEST ONLY: 이 페이지는 저장소와 완전히 분리된 메모리 저장소를 씁니다. */
 try{
   (function(){
@@ -786,6 +787,7 @@ try{
   window.onerror = function(m, s, l){ window.__errs.push(String(m)+" @line "+l); return false; };
   window.addEventListener("unhandledrejection", function(e){ window.__errs.push("promise: "+e.reason); });
 }catch(e){ document.title = "EARLY FAIL " + e; }
+</script>
 </script>
 <script>
 (function(){
@@ -2147,6 +2149,7 @@ try{
       state.site.dailies.push(d);
       commit("출력일보를 저장했어요");
     }
+    v4PushDaily(rep || d);
     ui.reportMonth = String(d.date).slice(0,7);
     renderWork();
   }
@@ -2155,6 +2158,7 @@ try{
     if(!r) return;
     if(r.status==="confirmed"){ r.status = "draft"; commit("확정을 취소했어요 — 이제 수정할 수 있습니다"); }
     else { r.status = "confirmed"; r.confirmedAt = today(); commit("일보를 확정했어요 — 금액이 고정됩니다"); }
+    v4Confirm("daily", r, r.status==="confirmed");
     renderWork();
   }
 
@@ -2249,6 +2253,7 @@ try{
     delete d.frozen; d.confirmed = false;
     if(inv){ delete d.id; Object.assign(inv, d); inv.updatedAt = new Date().toISOString(); commit("거래명세서를 수정했어요"); }
     else { d.id = uid(); d.createdAt = new Date().toISOString(); state.site.invoices.push(d); commit("거래명세서를 저장했어요"); }
+    v4PushInvoice(inv || d);
     renderWork();
   }
   function toggleInvConfirm(id){
@@ -2266,7 +2271,88 @@ try{
       x.confirmed = true; x.frozen = true; x.confirmedAt = today(); x.roundingRule = "floor";
       commit("거래명세서를 확정했어요 — 금액이 고정됩니다");
     }
+    v4Confirm("invoice", x, x.confirmed);
     renderWork();
+  }
+
+  /* ---------- v4 테이블 연결 (선택) ----------
+     Supabase 가 복구되고 documents/supabase_erp_v4_schema.sql 을 실행한 뒤,
+     메뉴 → "🔗 v4 테이블 연결" 에 테넌트 UUID를 넣으면 저장할 때마다
+     같은 기록을 v4 정규화 테이블(RPC)로도 밀어 넣습니다. 로컬 저장이 먼저이고
+     서버 반영은 보조라서, 꺼져 있거나 실패해도 앱 사용에는 지장이 없습니다. */
+  var V4_KEY = "myerp.v4.v1";
+  var v4 = { on:false, tenant:"", warned:"" };
+  (function(){
+    try{
+      var raw = localStorage.getItem(V4_KEY);
+      if(raw){ var o = JSON.parse(raw) || {}; v4.on = !!o.on; v4.tenant = String(o.tenant||""); }
+    }catch(e){}
+  })();
+  function v4SaveCfg(){ try{ localStorage.setItem(V4_KEY, JSON.stringify({ on:v4.on, tenant:v4.tenant })); }catch(e){} }
+  function v4Ready(){ return !!(v4.on && v4.tenant && typeof cloud !== "undefined" && cloud.client && cloud.client.rpc); }
+  function v4Err(msg){
+    if(v4.warned === msg) return;
+    v4.warned = msg;
+    toast(msg+" — 로컬에는 저장됐습니다");
+  }
+  function v4Base(rec){ return { id:rec.id, tenant_id:v4.tenant, site_id:rec.siteId||null, version:Number(rec.v4v)||0 }; }
+  function v4PushDaily(rec){
+    if(!v4Ready() || !rec || !rec.id) return;
+    var body = v4Base(rec);
+    body.work_date = rec.date;
+    body.content = rec.content || "";
+    body.equip = rec.equip || "";
+    body.weather = rec.weather || "";
+    body.safety = rec.safety || "";
+    body.workforce = (rec.workforce||[]).map(function(l, i){
+      return { id:l.id, trade:l.trade||"인부", headcount:numOf(l.count),
+               man_days:(l.md===""||l.md===undefined||l.md===null)?1:numOf(l.md),
+               unit_price:numOf(l.rate), sort_no:i };
+    });
+    cloud.client.rpc("save_daily_report", { p: body }).then(function(r){
+      if(r && r.error){ v4Err("v4 일보 반영 실패: "+r.error.message); return; }
+      rec.v4v = (Number(rec.v4v)||0) + 1; saveLocal(true);
+    }, function(){ v4Err("v4 일보 반영 실패"); });
+  }
+  function v4PushInvoice(rec){
+    if(!v4Ready() || !rec || !rec.id) return;
+    var body = v4Base(rec);
+    body.partner_id = null;   /* 앱의 거래처는 로컬 id — v4 partners 는 서버에서 다시 맞춥니다 */
+    body.doc_type = rec.docType || "거래명세서";
+    body.invoice_no = rec.no || null;
+    body.invoice_date = rec.date || today();
+    body.memo = rec.memo || "";
+    body.rounding_rule = rec.roundingRule || "floor";
+    body.vat_issued = (rec.vatIssued===null||rec.vatIssued===undefined||rec.vatIssued==="") ? null : numOf(rec.vatIssued);
+    body.items = (rec.items||[]).map(function(l, i){
+      return { id:l.id, item_name:l.name||"", spec:l.spec||null, qty:numOf(l.qty), unit_price:numOf(l.price), sort_no:i };
+    });
+    cloud.client.rpc("save_invoice", { p: body }).then(function(r){
+      if(r && r.error){ v4Err("v4 명세서 반영 실패: "+r.error.message); return; }
+      rec.v4v = (Number(rec.v4v)||0) + 1; saveLocal(true);
+    }, function(){ v4Err("v4 명세서 반영 실패"); });
+  }
+  function v4Confirm(kind, rec, on){
+    if(!v4Ready() || !rec || !rec.id) return;
+    var fn = kind==="daily" ? "confirm_daily_report" : "confirm_invoice";
+    cloud.client.rpc(fn, { p_id: rec.id, p_confirm: !!on, p_force: true }).then(function(r){
+      if(r && r.error) v4Err("v4 확정 반영 실패: "+r.error.message);
+      else { rec.v4v = (Number(rec.v4v)||0) + 1; saveLocal(true); }
+    }, function(){ v4Err("v4 확정 반영 실패"); });
+  }
+  function openV4Sheet(){
+    $("#menuMore").hidden = true;
+    openEditor({ title:"v4 테이블 연결 (회사 격리)", fields:[
+        {k:"on",label:"사용",type:"select",options:[["off","끔 (로컬·v3 공유만)"],["on","켬 (v4 테이블로도 저장)"]]},
+        {k:"tenant",label:"테넌트 UUID",type:"text",placeholder:"예) 0b7c… (create_tenant() 결과)"}
+      ], values:{ on:v4.on?"on":"off", tenant:v4.tenant||"" },
+      onSave:function(v){
+        var t = String(v.tenant||"").trim();
+        if(v.on==="on" && !/^[0-9a-fA-F-]{36}$/.test(t)){ toast("테넌트 UUID(36자)를 넣어 주세요 — Supabase SQL Editor에서 select public.create_tenant('회사명');"); return false; }
+        v4.on = v.on==="on"; v4.tenant = t; v4.warned = "";
+        v4SaveCfg();
+        toast(v4.on ? "v4 연결을 켰어요 — 저장할 때마다 v4 테이블로도 반영합니다" : "v4 연결을 껐어요");
+      } });
   }
 
   function renderWorkTabs(){
@@ -3921,6 +4007,7 @@ try{
       case "pin-edit": editPin(state.pins.filter(function(x){ return x.id===el.dataset.id; })[0]); break;
       case "open-lock": $("#menuMore").hidden = true; openLockSheet("admin"); break;
       case "open-cloud": $("#menuMore").hidden = true; cloudOpenSheet(); break;
+      case "open-v4": openV4Sheet(); break;
       case "close-cloud-sheet": cloudCloseSheet(); break;
       case "close-lock-sheet": closeLockSheet(); break;
       case "lock-now": $("#menuMore").hidden = true; engageLock(); toast("잠갔어요"); break;
@@ -4156,6 +4243,7 @@ try{
 })();
 </script>
 <pre id="selftest" style="white-space:pre-wrap;font-size:12px;padding:14px;border-top:2px solid #A6432F;background:#FFFCF7">selftest…</pre>
+<script><pre id="selftest" style="white-space:pre-wrap;font-size:12px;padding:14px;border-top:2px solid #A6432F;background:#FFFCF7">selftest…</pre>
 <script>
 (function(){
   var out = [];
@@ -4169,7 +4257,7 @@ try{
   function finish(){
     out.push("errors: " + JSON.stringify(window.__errs||[]));
     var pre = document.getElementById("selftest");
-    pre.textContent = out.join("\n");
+    pre.textContent = out.join("\\n");
     document.title = "SELFTEST " + ((window.__errs||[]).length ? "ERR" : (out.some(function(x){return x.indexOf("FAIL")===0;})?"FAIL":"OK"));
   }
   setTimeout(function(){
@@ -4272,12 +4360,27 @@ try{
       var raw = localStorage.getItem("myerp.v1") || "";
       log(raw.length > 100, "isolated localStorage bytes = " + raw.length);
       log(JSON.parse(raw).site.dailies.length >= 3, "saved dailies = " + JSON.parse(raw).site.dailies.length);
+
+      /* v4 연결 시트 (꺼진 상태에서도 열리고 저장됨) */
+      click('[data-act="menu"]');
+      log(!!document.querySelector('[data-act="open-v4"]'), "v4 menu item exists");
+      click('[data-act="open-v4"]');
+      log(!$("#overlay").hidden, "v4 sheet opened: " + txt("#modalTitle"));
+      if(!$("#overlay").hidden) click('[data-act="close-modal"]');
+
+      /* CSV 내보내기 (브라우저 다운로드로 떨어짐) */
+      click('[data-worktab="report"]');
+      var csvBtn = document.querySelector('[data-act="daily-csv"]');
+      log(!!csvBtn, "daily csv button exists");
+      if(csvBtn) csvBtn.click();
+
     }catch(e){
-      out.push("EXCEPTION " + e + " @ " + (e && e.stack ? String(e.stack).split("\n")[1] : ""));
+      out.push("EXCEPTION " + e + " @ " + (e && e.stack ? String(e.stack).split("\\n")[1] : ""));
     }
     finish();
   }, 500);
 })();
+</script>
 </script>
 </body>
 </html>
