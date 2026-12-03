@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /my-erp/
 
 Sitemap: https://dailynote-lab.github.io/sitemap.xml
