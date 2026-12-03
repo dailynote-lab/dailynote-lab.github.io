@@ -1,5 +1,5 @@
 /* 내 ERP — 오프라인 캐시 (my-erp/ 스코프 전용) */
-const CACHE = "myerp-v3";
+const CACHE = "myerp-v4";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function(e){
