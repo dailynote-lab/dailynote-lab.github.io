@@ -568,13 +568,14 @@ footer{border-top:1px solid var(--line);padding:16px 14px 30px;color:var(--faint
   }
 
   function cnyStr(v){ return String(Math.round(v * 100) / 100); }
+  function pcn(n){ return Number(n).toLocaleString('ko-KR'); }
 
   function quoteLines(price, weight, margin, r){
     var l1;
     if (r.alipay > 0) {
-      l1 = '상품가: ¥' + price + ' (' + won(r.goods) + '원) + 알리페이 수수료 3% ¥' + cnyStr(r.alipayCny) + ' (' + won(r.alipay) + '원)';
+      l1 = '상품가: ¥' + pcn(price) + ' (' + won(r.goods) + '원) + 알리페이 수수료 3% ¥' + cnyStr(r.alipayCny) + ' (' + won(r.alipay) + '원)';
     } else {
-      l1 = '상품가: ¥' + price + ' (' + won(r.goods) + '원)';
+      l1 = '상품가: ¥' + pcn(price) + ' (' + won(r.goods) + '원)';
     }
     var l2 = '중국 내 배송: 2,000원 · 국제 배송(해운 ' + weight + 'kg): ' + won(r.ship) + '원';
     var l3 = '대행 수수료(' + Math.round(margin * 100) + '%): ' + won(r.fee) + '원 · 국내 택배: 3,500원 (포장·창고 포함)';
@@ -610,16 +611,16 @@ footer{border-top:1px solid var(--line);padding:16px 14px 30px;color:var(--faint
     /* tax-free badge */
     if (price > TAX_FREE_CNY) {
       badge.className = 'tax-badge warn';
-      $('taxTitle').textContent = '관세 면세선 초과 — ¥' + price + ' > ¥' + TAX_FREE_CNY + ' (US$150)';
+      $('taxTitle').textContent = '관세 면세선 초과 — ¥' + pcn(price) + ' > ¥' + pcn(TAX_FREE_CNY) + ' (US$150)';
       $('taxSub').textContent = '상품가 + 중국 내 배송이 면세선을 넘습니다. 목록통관 면세 불가 → 관세청 예상세액 조회 후 관부가세 실비를 별도 안내하세요.';
     } else {
       badge.className = 'tax-badge ok';
-      $('taxTitle').textContent = '면세선 이내 — ¥' + price + ' ≤ ¥' + TAX_FREE_CNY + ' (US$150)';
+      $('taxTitle').textContent = '면세선 이내 — ¥' + pcn(price) + ' ≤ ¥' + pcn(TAX_FREE_CNY) + ' (US$150)';
       $('taxSub').textContent = '상품가 + 중국 내 배송 기준 목록통관 → 관세·부가세 0원';
     }
 
     var rows = [];
-    rows.push('<div class="brow"><span class="bk">상품가<em>¥' + price + ' × 205</em></span><span class="bv">' + won(r.goods) + '원</span></div>');
+    rows.push('<div class="brow"><span class="bk">상품가<em>¥' + pcn(price) + ' × 205</em></span><span class="bv">' + won(r.goods) + '원</span></div>');
     if (r.alipay > 0) {
       rows.push('<div class="brow"><span class="bk">알리페이 수수료 3%<em>¥' + cnyStr(r.alipayCny) + ' · ¥200 초과</em></span><span class="bv">' + won(r.alipay) + '원</span></div>');
     } else {
