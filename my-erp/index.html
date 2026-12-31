@@ -244,6 +244,14 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 .amt{font-size:13.5px;font-weight:800;margin-top:1px;white-space:nowrap}
 .net{font-size:10.5px;color:var(--green);font-weight:700;margin-top:1px;white-space:nowrap}
 .prod-note{font-size:12.5px;color:var(--quiet);line-height:1.5}
+.opt-head{font-size:11.5px;font-weight:800;color:var(--quiet);margin:10px 0 6px}
+.opt-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.opt-row{background:var(--fill);border-radius:10px;padding:8px 10px}
+.opt-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.opt-amt{font-size:13px;font-weight:800;white-space:nowrap}
+.opt-net{font-size:10.5px;color:var(--green);font-weight:700;margin-left:6px}
+.opt-name{font-size:12.5px;font-weight:700;line-height:1.4;margin-top:5px}
+.opt-status{font-size:12px;color:var(--quiet);line-height:1.5}
 .pf-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
 .pf-row:first-child{border-top:0;padding-top:0}
 .pf-row:last-child{padding-bottom:0}
@@ -646,6 +654,8 @@ const DEFAULT_POSTS = [
 const K_EVENTS = [
   {date:'2026-12-30',state:'wait',label:'심사 대기',title:'크몽 판매 서비스 2종 · 포트폴리오 2건 제출',
    detail:'1026087 악성리뷰 대응 문구 100종 · 1026139 A4 사진대지 자동 엑셀 · 포트폴리오 383289·383322 (12/30 제출, 영업일 최대 7일)'},
+  {date:'2026-12-31',state:'done',label:'패키지 완성',title:'상품 2 매크로(VBA) 옵션 D·E·설명서 완성',
+   detail:'옵션 D VBA 매크로(.bas 4종) + 초보자 설명서 +30,000원(실수령 23,499원) · 옵션 E 구매자 양식 시트·셀 매핑 세팅 +50,000원(실수령 39,165원) · 정적 점검 0건 · PC Excel 실기 테스트 후 심사 승인 시 등록'},
   {date:'2026-12-31',state:'plan',label:'검수·정비 예정',title:'3호 공사 전공정 HTML 웹툴 인쇄 미리보기 검수 · 크몽 연락 가능 시간 09~23 정비',
    detail:'index.html 68KB · 위험요인 70개·예방대책 138개·A4 인쇄 · 브라우저 인쇄 미리보기 검수 → 등록 패키지 최종 확인 · 크몽 프로필 연락 가능 시간 10~18 → 자동응답과 같은 09~23으로 정비'},
   {date:'2027-01-01',state:'wait',label:'심사 대기',title:'상품 1(1026087) · 상품 2(1026139) · 포트폴리오 2건 심사 대기 모니터링',
@@ -687,6 +697,11 @@ const KM_PRODUCTS = [
    note:'12/30 제출 · 영업일 최대 7일 심사 · 승인 후 CS 잠금·FAQ 교체 준비 완료'},
   {id:'p2',code:'상품 2 · 1026139',title:'A4 사진대지 자동 엑셀 (6시트)',defaultStage:'심사 대기',
    tiers:[['STD','30,000원','23,499원'],['DLX','80,000원','62,664원'],['PRM','150,000원','117,495원']],
+   options:[
+     {k:'옵션 D', name:'VBA 매크로(.bas 4종) + 초보자 설명서', price:'+30,000원', net:'23,499원'},
+     {k:'옵션 E', name:'구매자 양식 시트·셀 매핑 세팅', price:'+50,000원', net:'39,165원'}
+   ],
+   optStatus:'패키지 완성(정적 점검 0건) · PC Excel 실기 테스트 후 심사 승인 시 등록',
    note:'12/30 제출 · 영업일 최대 7일 심사 · 업셀 3종(+2만/+5만/+3만 원) 준비 완료'},
   {id:'p3',code:'3호 후보 · 제작 완료',title:'10개 공사 전공정 통합 HTML 웹툴 MVP',defaultStage:'제작',
    tiers:[['STD','90,000원','70,497원'],['DLX','190,000원','148,827원'],['PRM','350,000원','274,155원']],
@@ -713,7 +728,8 @@ const CS_DEFAULT = [
   {id:"cs_3", seg:"공통 · 크몽 인증·자동응답", state:"wait", note:"판매자 인증 완료 / 연락 가능 시간 10~18 → 09~23 일치화 필요"},
   {id:"cs_4", seg:"건설 전공정 · 서류·HTML 웹툴", state:"done", note:"10개 전공정 선택형 HTML 웹툴 + 사후 소급·법정 날인·원청 문서 재사용 금지 고지·CS 경계표 5층 완성"},
   {id:"cs_5", seg:"소상공인 · AI 응대 세팅 (+월 관리)", state:"todo", note:"자동 게시 제외 · 초안+승인 구조 · 월 수정 횟수 제한표 작성"},
-  {id:"cs_6", seg:"공통 · 실제 주문별 CS 접수 대장", state:"todo", note:"주문 건별 문의·수정 횟수·처리 완료 체크 시트 연결"}
+  {id:"cs_6", seg:"공통 · 실제 주문별 CS 접수 대장", state:"todo", note:"주문 건별 문의·수정 횟수·처리 완료 체크 시트 연결"},
+  {id:"cs_7", seg:"건설현장 · 사진대지 매크로 옵션 D·E (1026139)", state:"done", note:"환경 고지 — Windows Excel 2016+ 지원 / Mac·웹·모바일·한셀·사내 보안정책 차단·원격 불가 · 기본본(.xlsx)에는 매크로 없음"}
 ];
 
 const CH_KEYS = ['I','T','Y','K','B'];
@@ -771,7 +787,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 2;
+const SEED_VERSION = 3;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -1283,6 +1299,15 @@ function renderKmProducts(){
       '</div>' +
       '<div class="price-grid">' + tiers + '</div>' +
       '<div class="prod-note">' + esc(p.note) + '</div>' +
+      (p.options ? '<div class="opt-head">추가 옵션 · VBA 매크로 (수수료 21.67% 차감 실수령 기준)</div>' +
+        '<div class="opt-list">' + p.options.map(function(o){
+          return '<div class="opt-row">' +
+            '<div class="opt-top"><span class="badge b-info">' + esc(o.k) + '</span>' +
+            '<span class="opt-amt">' + esc(o.price) + '<span class="opt-net">실수령 ' + esc(o.net) + '</span></span></div>' +
+            '<div class="opt-name">' + esc(o.name) + '</div>' +
+          '</div>';
+        }).join('') + '</div>' +
+        (p.optStatus ? '<div class="opt-status">' + esc(p.optStatus) + '</div>' : '') : '') +
     '</div>';
   }).join('');
   document.querySelectorAll('#km-products .stage-select').forEach(function(sel){
