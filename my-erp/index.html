@@ -263,6 +263,20 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 .amt{font-size:13.5px;font-weight:800;margin-top:1px;white-space:nowrap}
 .net{font-size:10.5px;color:var(--green);font-weight:700;margin-top:1px;white-space:nowrap}
 .prod-note{font-size:12.5px;color:var(--quiet);line-height:1.5}
+.km-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.km-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 15px;border-radius:12px;background:var(--key);color:var(--on-key);font-size:13.5px;font-weight:800;text-decoration:none;line-height:1.2}
+.km-btn:active{transform:scale(.97)}
+.km-btn-arrow{font-size:12px;opacity:.8}
+.km-btn-hint{font-size:12px;color:var(--quiet);line-height:1.45;margin-top:6px}
+.km-check{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.km-check-head{font-size:11.5px;font-weight:800;color:var(--quiet);margin-bottom:6px}
+.km-check ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.km-check li{display:flex;align-items:flex-start;gap:7px}
+.km-ck{flex:none;width:16px;font-size:12px;font-weight:800;line-height:1.45;text-align:center;color:var(--faint)}
+.km-ck.on{color:var(--green)}
+.km-ck-body{min-width:0;display:flex;flex-direction:column}
+.km-ck-name{font-size:12.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.km-ck-tag{font-size:11.5px;color:var(--quiet);line-height:1.4}
 .opt-head{font-size:11.5px;font-weight:800;color:var(--quiet);margin:10px 0 6px}
 .opt-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .opt-row{background:var(--fill);border-radius:10px;padding:8px 10px}
@@ -467,6 +481,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 
     <div class="card">
       <h2>판매 상품 · 후보</h2>
+      <p class="note">유료 원본(.xlsx·.pdf·.zip·.bas)은 공개 저장소에 올리지 않고 채팅으로만 전달합니다. 아래 버튼은 포트폴리오 미리보기와 3호 웹툴 체험용입니다.</p>
       <div id="km-products"></div>
     </div>
 
@@ -734,6 +749,12 @@ const B_EVENTS = [
 const KM_PRODUCTS = [
   {id:'p1',code:'상품 1 · 1026087',title:'악성리뷰 대응 문구 100종 · 업종별 고객 응대 멘트',defaultStage:'심사 대기',
    tiers:[['STD','30,000원','23,499원'],['DLX','39,000원','30,549원'],['PRM','59,000원','46,215원']],
+   preview:{href:'./kmong-previews/portfolio-1.png', label:'포트폴리오 이미지 보기', hint:'포트폴리오 1 · 악성리뷰 대응 문구 100종 (크몽 12/30 제출)'},
+   checklist:[
+     {name:'CS_리뷰_방어문구_100종_minibin.xlsx', tag:'원본 · 채팅 전달 완료', ok:true},
+     {name:'CS_리뷰_방어문구_100종_minibin.pdf', tag:'원본 · 채팅 전달 완료', ok:true},
+     {name:'CS_리뷰_방어문구_100종_XLSX_PDF_minibin.zip', tag:'원본 · 채팅 전달 완료', ok:true}
+   ],
    note:'12/30 제출 · 영업일 최대 7일 심사 · 승인 후 CS 잠금·FAQ 교체 준비 완료'},
   {id:'p2',code:'상품 2 · 1026139',title:'A4 사진대지 자동 엑셀 (6시트)',defaultStage:'심사 대기',
    tiers:[['STD','30,000원','23,499원'],['DLX','80,000원','62,664원'],['PRM','150,000원','117,495원']],
@@ -742,9 +763,22 @@ const KM_PRODUCTS = [
      {k:'옵션 E', name:'구매자 양식 시트·셀 매핑 세팅', price:'+50,000원', net:'39,165원'}
    ],
    optStatus:'패키지 완성(정적 점검 0건) · PC Excel 실기 테스트 후 심사 승인 시 등록',
+   preview:{href:'./kmong-previews/portfolio-2.png', label:'포트폴리오 이미지 보기', hint:'포트폴리오 2 · A4 사진대지 자동 엑셀 (크몽 12/30 제출)'},
+   checklist:[
+     {name:'건설현장_A4_사진대지_2분할_4분할_베이직_minibin.xlsx', tag:'원본 · 채팅 전달 완료', ok:true},
+     {name:'건설현장_사진대지_투입집계_자동화_minibin.xlsx', tag:'원본 · 채팅 전달 완료', ok:true},
+     {name:'photo_ledger_macros.bas', tag:'옵션 D VBA 매크로 4종 · 채팅 전달 완료', ok:true},
+     {name:'매크로 설치 설명서 (초보자용)', tag:'옵션 D 설명서 · 채팅 전달 완료', ok:true}
+   ],
    note:'12/30 제출 · 영업일 최대 7일 심사 · 업셀 3종(+2만/+5만/+3만 원) 준비 완료'},
   {id:'p3',code:'3호 후보 · 제작 완료',title:'10개 공사 전공정 통합 HTML 웹툴 MVP',defaultStage:'제작',
    tiers:[['STD','90,000원','70,497원'],['DLX','190,000원','148,827원'],['PRM','350,000원','274,155원']],
+   preview:{href:'./tools/safety-webtool.html', label:'웹툴 직접 써 보기', hint:'새 창으로 열려 10개 공정·TBM·A4 인쇄 직접 테스트 가능!'},
+   checklist:[
+     {name:'10개 공사 전공정 HTML 웹툴 (index.html 68KB)', tag:'공개 체험판 · tools/safety-webtool.html', ok:true},
+     {name:'사용 안내 1장', tag:'등록 패키지 포함 예정', ok:false},
+     {name:'크몽 등록 원고 · 3단 가격', tag:'완성 · 1/2 등록 제출 예정', ok:false}
+   ],
    note:'index.html 68KB · 위험요인 70개·예방대책 138개·A4 인쇄 · 크몽 등록 패키지 완성 · 브라우저 인쇄 미리보기 검수 후 등록 대기'}
 ];
 const KM_STAGES = ['기획','제작','심사 대기','승인 완료','판매 중'];
@@ -1361,6 +1395,22 @@ function renderKmProducts(){
     const tiers = p.tiers.map(function(t){
       return '<div class="price"><div class="tier">' + t[0] + '</div><div class="amt">' + t[1] + '</div><div class="net">실수령 ' + t[2] + '</div></div>';
     }).join('');
+    const action = p.preview ? (
+      '<div class="km-actions"><a class="km-btn" href="' + esc(p.preview.href) + '" target="_blank" rel="noopener">' + esc(p.preview.label) + ' <span class="km-btn-arrow" aria-hidden="true">↗</span></a></div>' +
+      (p.preview.hint ? '<div class="km-btn-hint">' + esc(p.preview.hint) + '</div>' : '')
+    ) : '';
+    const checklist = p.checklist ? (
+      '<div class="km-check">' +
+        '<div class="km-check-head">납품 파일 체크리스트</div>' +
+        '<ul>' + p.checklist.map(function(c){
+          return '<li>' +
+            '<span class="km-ck' + (c.ok ? ' on' : '') + '" aria-hidden="true">' + (c.ok ? '✓' : '○') + '</span>' +
+            '<span class="km-ck-body"><span class="km-ck-name">' + esc(c.name) + '</span>' +
+            '<span class="km-ck-tag">' + esc(c.tag) + '</span></span>' +
+          '</li>';
+        }).join('') + '</ul>' +
+      '</div>'
+    ) : '';
     return '<div class="prod">' +
       '<div class="prod-head">' +
         '<div><div class="prod-id">' + esc(p.code) + '</div><div class="prod-title">' + esc(p.title) + '</div></div>' +
@@ -1368,6 +1418,7 @@ function renderKmProducts(){
       '</div>' +
       '<div class="price-grid">' + tiers + '</div>' +
       '<div class="prod-note">' + esc(p.note) + '</div>' +
+      action + checklist +
       (p.options ? '<div class="opt-head">추가 옵션 · VBA 매크로 (수수료 21.67% 차감 실수령 기준)</div>' +
         '<div class="opt-list">' + p.options.map(function(o){
           return '<div class="opt-row">' +

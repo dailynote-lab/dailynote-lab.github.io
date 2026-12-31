@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="description" content="10개 공사 전공정을 선택해 유해·위험요인, 예방대책 체크리스트, TBM 점검 기록, 투입·자재 메모, 부적합 조치 이력, A4 인쇄까지 한 파일에서 정리하는 오프라인 단일 HTML 웹툴">
+<title>전공정 안전관리 웹툴 · 10개 공사 전공정 선택형 TBM·위험요인·조치 기록</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+:root{
+  color-scheme:light;
+  --bg:#edf1f6;
+  --surface:#ffffff;
+  --surface-2:#f6f8fb;
+  --text:#172130;
+  --muted:#5b687a;
+  --line:#d8dfe8;
+  --line-strong:#b7c2d0;
+  --brand:#165a9c;
+  --brand-bg:#e6f0fa;
+  --on-brand:#ffffff;
+  --focus:#1d6fd1;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px rgba(16,24,40,.07);
+  --danger:#a51616;
+  --g1:#1e7a4c; --g1-bg:#e0f2e8; --g1-line:#9fd2b6;
+  --g2:#25678f; --g2-bg:#e1eef7; --g2-line:#a5c9df;
+  --g3:#8a6100; --g3-bg:#faf0cb; --g3-line:#dcc474;
+  --g4:#a8420b; --g4-bg:#fce4d2; --g4-line:#e5ab84;
+  --g5:#a51616; --g5-bg:#fadede; --g5-line:#e39a9a;
+  --warn-bg:#fff8e5; --warn-line:#e2c35a; --warn-text:#5b4500;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0c1118;
+    --surface:#151c27;
+    --surface-2:#1b2432;
+    --text:#e8eef6;
+    --muted:#98a7ba;
+    --line:#2a3545;
+    --line-strong:#3d4b60;
+    --brand:#69aef0;
+    --brand-bg:#1a2b3f;
+    --on-brand:#07111d;
+    --focus:#86bfff;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.35);
+    --danger:#f08c8c;
+    --g1:#63d39b; --g1-bg:#113324; --g1-line:#245c42;
+    --g2:#7cc0ea; --g2-bg:#122b3b; --g2-line:#235273;
+    --g3:#e6c15c; --g3-bg:#352c10; --g3-line:#685620;
+    --g4:#f09a5c; --g4-bg:#3a2413; --g4-line:#77451f;
+    --g5:#f28b8b; --g5-bg:#3b1717; --g5-line:#7a2c2c;
+    --warn-bg:#2a2412; --warn-line:#6e5c22; --warn-text:#f1dd9c;
+  }
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Pretendard, system-ui, sans-serif;
+  font-size:16px;
+  line-height:1.55;
+}
+
+.wrap{width:100%; max-width:1040px; margin:0 auto; padding:0 20px;}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+
+/* ---------- 헤더 ---------- */
+.app-header{position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line);}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:10px 16px; padding:11px 0; flex-wrap:wrap;}
+.brand{display:flex; align-items:center; gap:10px; min-width:0;}
+.brand-mark{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:11px; background:var(--brand-bg); color:var(--brand); flex:0 0 auto;}
+.brand-text h1{font-size:17px; margin:0; line-height:1.25; letter-spacing:-.2px;}
+.brand-text p{font-size:11.5px; margin:0; color:var(--muted);}
+.header-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.save-status{font-size:12px; color:var(--muted); margin-right:2px;}
+.save-status.error{color:var(--danger); font-weight:700;}
+
+.btn{appearance:none; font:inherit; font-size:14px; font-weight:700; border-radius:10px; padding:9px 14px; border:1px solid var(--line-strong); background:var(--surface); color:var(--text); cursor:pointer; line-height:1.2;}
+.btn:hover{border-color:var(--brand);}
+.btn:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+.btn-primary{background:var(--brand); border-color:var(--brand); color:var(--on-brand);}
+.btn-primary:hover{filter:brightness(1.05); border-color:var(--brand);}
+.btn-ghost{background:transparent; color:var(--muted);}
+.btn-ghost:hover{color:var(--danger); border-color:var(--danger);}
+.btn-add{border-style:dashed; color:var(--brand); background:var(--brand-bg); border-color:var(--brand); font-size:13px; padding:7px 12px;}
+
+/* ---------- 고지 ---------- */
+.notice-bar{margin-top:14px;}
+.notice-bar p{margin:0; padding:11px 14px; border:1px solid var(--warn-line); background:var(--warn-bg); color:var(--warn-text); border-radius:12px; font-size:13px; line-height:1.5;}
+.notice-bar strong{font-weight:800; margin-right:6px;}
+
+/* ---------- 카드 ---------- */
+main{padding-top:14px;}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:20px 22px; margin-top:14px;}
+.section-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; margin-bottom:12px;}
+.section-head h2{font-size:17px; margin:0; letter-spacing:-.2px;}
+.section-desc{font-size:12.5px; color:var(--muted);}
+.progress{font-size:12.5px; font-weight:700; color:var(--brand); background:var(--brand-bg); border:1px solid var(--brand); padding:2px 10px; border-radius:999px; white-space:nowrap;}
+
+/* ---------- 공정 선택 ---------- */
+.picker-top{display:flex; align-items:baseline; gap:6px 12px; flex-wrap:wrap;}
+.picker-label{font-size:15px; font-weight:800;}
+.picker-hint{font-size:12.5px; color:var(--muted);}
+.process-select{width:100%; margin-top:8px; padding:12px 12px; font:inherit; font-size:17px; font-weight:700; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--surface); color:var(--text); cursor:pointer;}
+.process-select:focus{outline:2px solid var(--focus); outline-offset:1px; border-color:var(--focus);}
+.chips{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; margin-top:10px;}
+.chip{appearance:none; font:inherit; font-size:12.5px; font-weight:700; padding:7px 8px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.chip:hover{border-color:var(--brand); color:var(--brand);}
+.chip:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+.chip.active{background:var(--brand-bg); border-color:var(--brand); color:var(--brand);}
+.process-desc{margin:10px 0 0; font-size:13px; color:var(--muted);}
+
+/* ---------- TBM 폼 ---------- */
+.form-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px 14px;}
+.field{display:flex; flex-direction:column; gap:5px; min-width:0;}
+.field-full{grid-column:1 / -1;}
+.field label{font-size:12.5px; font-weight:700; color:var(--muted);}
+.field input, .field textarea{width:100%; font:inherit; font-size:14.5px; padding:9px 11px; border-radius:9px; border:1px solid var(--line-strong); background:var(--surface); color:var(--text);}
+.field input:focus, .field textarea:focus{outline:2px solid var(--focus); outline-offset:0; border-color:var(--focus);}
+.field input[readonly]{background:var(--surface-2); color:var(--muted);}
+.field textarea{resize:vertical; min-height:48px; line-height:1.5;}
+
+/* ---------- 위험요인 ---------- */
+.hazard-note{font-size:12.5px; color:var(--muted); margin:-4px 0 10px; line-height:1.55;}
+.hazard-note strong{color:var(--text); font-weight:800; margin-right:4px;}
+.legend{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.grade-badge{display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; border:1px solid transparent; white-space:nowrap; line-height:1.4;}
+.grade-badge.g1{color:var(--g1); background:var(--g1-bg); border-color:var(--g1-line);}
+.grade-badge.g2{color:var(--g2); background:var(--g2-bg); border-color:var(--g2-line);}
+.grade-badge.g3{color:var(--g3); background:var(--g3-bg); border-color:var(--g3-line);}
+.grade-badge.g4{color:var(--g4); background:var(--g4-bg); border-color:var(--g4-line);}
+.grade-badge.g5{color:var(--g5); background:var(--g5-bg); border-color:var(--g5-line);}
+
+.hazard-list{display:flex; flex-direction:column; gap:10px;}
+.hazard{border:1px solid var(--line); border-left-width:4px; border-radius:12px; padding:12px 14px; background:var(--surface);}
+.hazard[data-level="1"]{border-left-color:var(--g1);}
+.hazard[data-level="2"]{border-left-color:var(--g2);}
+.hazard[data-level="3"]{border-left-color:var(--g3);}
+.hazard[data-level="4"]{border-left-color:var(--g4);}
+.hazard[data-level="5"]{border-left-color:var(--g5);}
+.hazard.is-done{background:var(--surface-2);}
+.hazard-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;}
+.hazard-check{display:flex; align-items:center; gap:8px; cursor:pointer; min-width:0; flex:1 1 240px;}
+.hazard-check input{width:18px; height:18px; accent-color:var(--brand); flex:0 0 auto; cursor:pointer;}
+.hazard-no{display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 5px; border-radius:7px; background:var(--surface-2); border:1px solid var(--line); font-size:12px; font-weight:700; color:var(--muted); flex:0 0 auto;}
+.hazard-name{font-size:15.5px; font-weight:700;}
+.hazard.is-done .hazard-name{color:var(--muted);}
+.risk-wrap{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.risk-controls{display:flex; align-items:center; gap:6px;}
+.risk-controls .scale{display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); font-weight:600;}
+.risk-controls select{padding:4px 6px; font:inherit; font-size:13px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--text); cursor:pointer;}
+.risk-controls select:focus{outline:2px solid var(--focus); outline-offset:1px;}
+.measures{list-style:none; margin:9px 0 0; padding:0 0 0 4px; display:flex; flex-direction:column; gap:5px;}
+.measures label{display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:14px; color:var(--text);}
+.measures input{width:17px; height:17px; margin-top:2px; accent-color:var(--brand); flex:0 0 auto; cursor:pointer;}
+.measures input:checked + span{color:var(--muted);}
+
+/* ---------- 표 ---------- */
+.table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; background:var(--surface);}
+.data-table{width:100%; border-collapse:collapse; min-width:780px; font-size:13.5px;}
+.data-table th{background:var(--surface-2); color:var(--muted); font-size:12px; font-weight:700; text-align:left; padding:8px 8px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.data-table td{padding:5px 5px; border-bottom:1px solid var(--line); vertical-align:middle;}
+.data-table tbody tr:last-child td{border-bottom:0;}
+.data-table input[type="text"], .data-table input[type="date"]{width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:13px; min-height:34px;}
+.data-table input[type="date"]{min-width:122px;}
+.data-table input:focus{outline:2px solid var(--focus); outline-offset:0; border-color:var(--focus);}
+.col-del{width:42px;}
+.cell-del{text-align:center;}
+.cell-check{text-align:center;}
+.cell-check input[type="checkbox"]{width:18px; height:18px; accent-color:var(--brand); cursor:pointer;}
+.btn-del{appearance:none; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); width:28px; height:28px; border-radius:8px; font-size:16px; line-height:1; cursor:pointer;}
+.btn-del:hover{color:var(--danger); border-color:var(--danger);}
+.table-actions{margin-top:8px;}
+
+/* ---------- 하단 ---------- */
+.app-footer{margin-top:18px; padding-bottom:36px; font-size:12px; color:var(--muted);}
+.app-footer p{margin:0 0 4px;}
+.footer-disclaimer{color:var(--text); font-size:12.5px;}
+.footer-disclaimer strong{font-weight:800; margin-right:5px;}
+
+/* ---------- 인쇄 전용(화면에서는 숨김) ---------- */
+.print-only{display:none;}
+
+@media (max-width:860px){
+  .chips{grid-template-columns:repeat(2, minmax(0,1fr));}
+  .form-grid{grid-template-columns:repeat(2, minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px;}
+  .card{padding:15px 14px; border-radius:14px;}
+  .header-inner{padding:9px 0;}
+  .brand-text p{display:none;}
+  .header-actions{width:100%; justify-content:flex-end;}
+  #btnPrint{flex:1 1 auto;}
+  .form-grid{grid-template-columns:1fr;}
+  .field input, .field textarea, .process-select, .data-table input[type="text"], .data-table input[type="date"]{font-size:16px;}
+  .hazard-name{font-size:15px;}
+  .measures label{font-size:13.5px;}
+}
+
+/* ---------- A4 인쇄 / PDF 레이아웃 ---------- */
+@media print{
+  @page{size:A4 portrait; margin:10mm 9mm 10mm;}
+
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --text:#000000; --muted:#333333;
+    --line:#8f8f8f; --line-strong:#555555; --brand:#000000; --brand-bg:#ffffff; --on-brand:#ffffff;
+    --focus:#000000; --shadow:none;
+    --warn-bg:#ffffff; --warn-line:#555555; --warn-text:#000000;
+    --g1:#000000; --g1-bg:#ffffff; --g1-line:#000000;
+    --g2:#000000; --g2-bg:#ffffff; --g2-line:#000000;
+    --g3:#000000; --g3-bg:#ffffff; --g3-line:#000000;
+    --g4:#000000; --g4-bg:#ffffff; --g4-line:#000000;
+    --g5:#000000; --g5-bg:#ffffff; --g5-line:#000000;
+  }
+
+  html, body{
+    background:#ffffff !important;
+    color:#000000 !important;
+    font-size:9.2pt;
+    line-height:1.36;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .no-print, .screen-only{display:none !important;}
+  .print-only{display:inline !important;}
+  .print-block{display:block !important;}
+
+  .wrap{max-width:none; width:auto; padding:0; margin:0;}
+  main{padding:0;}
+
+  /* 문서 머리 */
+  .print-doc-head{border-bottom:1.6pt solid #000; padding-bottom:3pt; margin:0 0 5pt;}
+  .print-doc-title{font-size:15pt; font-weight:800; letter-spacing:-.2pt; line-height:1.25;}
+  .print-doc-sub{font-size:8pt; font-weight:600; color:#333; margin-left:5pt;}
+  .print-doc-meta{display:flex; flex-wrap:wrap; gap:2pt 16pt; font-size:8.5pt; margin-top:2pt;}
+  .print-doc-meta b{font-weight:700;}
+
+  /* 섹션 */
+  .card{
+    background:#ffffff !important; color:#000000 !important;
+    border:0.6pt solid #777; border-radius:0; box-shadow:none;
+    padding:4pt 6pt 5pt; margin:5pt 0 0;
+  }
+  .section-head{display:flex; justify-content:space-between; align-items:baseline; gap:6pt; margin:0 0 2pt; break-after:avoid;}
+  .section-head h2{font-size:10.5pt; margin:0; letter-spacing:0;}
+  .section-desc{font-size:7.6pt; color:#333;}
+  .progress{font-size:8.4pt; font-weight:700; color:#000; background:#fff; border:0.5pt solid #000; padding:0 4pt; border-radius:0;}
+
+  /* 위험요인 */
+  .hazard-note{font-size:7.6pt; color:#222; margin:0 0 2pt; line-height:1.35;}
+  .hazard-note strong{color:#000;}
+  .legend{display:flex; flex-wrap:wrap; gap:3pt; margin:0 0 3pt;}
+  .legend .grade-badge{font-size:7.2pt; padding:0 3pt; border:0.5pt solid #000; background:#fff !important; color:#000 !important; border-radius:0; font-weight:600;}
+
+  .hazard-list{display:block;}
+  .hazard{
+    border:0 !important; border-top:0.5pt solid #999 !important; border-left:0 !important;
+    border-radius:0 !important; background:#ffffff !important;
+    padding:2.6pt 0 2.2pt !important; margin:0 !important;
+    break-inside:avoid;
+  }
+  .hazard:first-child{border-top:0 !important;}
+  .hazard-head{display:flex; justify-content:space-between; align-items:baseline; gap:6pt;}
+  .hazard-check{display:flex; align-items:baseline; gap:3pt; flex:1 1 auto; font-weight:700; font-size:9.5pt;}
+  .hazard-no{display:inline; min-width:0; height:auto; padding:0; border:0; background:none; font-size:9pt; font-weight:700; color:#000;}
+  .hazard-name{font-size:9.5pt; font-weight:700; color:#000 !important;}
+  .hazard.is-done{background:#ffffff !important;}
+  .risk-wrap{flex:0 0 auto;}
+  .grade-badge{display:none !important;}
+  .print-risk{font-size:8.2pt; font-weight:700; white-space:nowrap;}
+  .measures{display:block; margin:1pt 0 0 15pt; padding:0; list-style:none;}
+  .measures li{margin:0; padding:0; font-size:8.5pt; line-height:1.32; break-inside:avoid;}
+  .measures label{display:flex; align-items:flex-start; gap:3pt; color:#000; font-size:8.5pt;}
+  .measures input:checked + span{color:#000;}
+
+  input[type="checkbox"]{
+    width:8.5pt; height:8.5pt; margin:1.2pt 0 0; accent-color:#000; -webkit-appearance:checkbox; appearance:auto;
+  }
+
+  /* 인쇄용 표 */
+  .print-table{width:100%; border-collapse:collapse; font-size:8.6pt;}
+  .print-table thead{display:table-header-group;}
+  .print-table th, .print-table td{border:0.5pt solid #8a8a8a; padding:2pt 3.5pt; text-align:left; vertical-align:top; word-break:break-word;}
+  .print-table th{background:#efefef !important; font-weight:700; white-space:nowrap;}
+  .print-kv th{width:10%;}
+  .print-kv td{width:23%;}
+  .print-empty{color:#555; text-align:center;}
+  tr{break-inside:avoid;}
+
+  .notice-bar{display:none !important;}
+
+  /* 하단 고지 */
+  .app-footer{margin:5pt 0 0; padding:3pt 0 0; border-top:0.8pt solid #000; font-size:7.6pt; color:#000;}
+  .app-footer p{margin:0 0 1.5pt;}
+  .footer-disclaimer{color:#000; font-size:7.8pt;}
+  .footer-sub{color:#333;}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M5 16v-3a7 7 0 0 1 14 0v3"/><path d="M9 16V8.5a3 3 0 0 1 6 0V16"/><path d="M12 5V3"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>전공정 안전관리 웹툴</h1>
+        <p>10개 공사 전공정 선택형 · TBM·유해위험요인·조치 기록 · A4 인쇄</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="saveStatus" class="save-status" role="status" aria-live="polite">자동 저장 켜짐</span>
+      <button type="button" id="btnPrint" class="btn btn-primary">A4 인쇄 / PDF 저장</button>
+      <button type="button" id="btnReset" class="btn btn-ghost">이 공정 초기화</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-bar wrap no-print" role="note">
+  <p><strong>고지</strong> 본 도구는 작성·정리 보조용이며, 법정 검토·날인·최종 안전 승인·근로자 참여 절차의 책임은 사업주 및 현장 담당자에게 있습니다. 허위·소급 기록 금지.</p>
+</div>
+
+<noscript>
+  <div class="notice-bar wrap">
+    <p>이 도구는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용한 뒤 다시 열어 주세요. 모든 입력은 이 기기(브라우저 localStorage)에만 저장됩니다.</p>
+  </div>
+</noscript>
+
+<main class="wrap" id="appMain">
+
+  <div class="print-only print-block print-doc-head">
+    <div class="print-doc-title">공사 전공정 안전관리 기록지 <span class="print-doc-sub">작성·정리 보조용 · 법정 검토·날인 문서 아님</span></div>
+    <div class="print-doc-meta">
+      <span>공정 <b id="pmetaProcess"></b></span>
+      <span>현장명 <b id="pmetaSite"></b></span>
+      <span>담당자 <b id="pmetaSupervisor"></b></span>
+      <span>출력일시 <b id="pmetaTime"></b></span>
+    </div>
+  </div>
+
+  <section class="card picker-card no-print" aria-labelledby="pickerLabel">
+    <div class="picker-top">
+      <label class="picker-label" id="pickerLabel" for="processSelect">공사 전공정 선택</label>
+      <span class="picker-hint">공정을 선택하면 유해·위험요인, 예방대책 체크리스트, TBM·조치 기록 양식이 자동으로 불러옵니다.</span>
+    </div>
+    <select id="processSelect" class="process-select" aria-describedby="processDesc"></select>
+    <div class="chips" id="chipBox" role="group" aria-label="공정 빠른 선택"></div>
+    <p class="process-desc" id="processDesc"></p>
+  </section>
+
+  <section class="card" id="tbmSection" aria-labelledby="tbmTitle">
+    <div class="section-head">
+      <h2 id="tbmTitle">TBM 점검 기록</h2>
+      <span class="section-desc">작업 전 안전점검·TBM 내용을 기록합니다. (현장명·담당자는 공정 공통)</span>
+    </div>
+    <div class="form-grid no-print">
+      <div class="field">
+        <label for="tbmSite">현장명</label>
+        <input type="text" id="tbmSite" data-global="siteName" placeholder="예: ○○지구 도로정비공사" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tbmDate">일자</label>
+        <input type="date" id="tbmDate" data-tbm="date">
+      </div>
+      <div class="field">
+        <label for="tbmProcess">공종</label>
+        <input type="text" id="tbmProcess" readonly tabindex="-1" aria-readonly="true">
+      </div>
+      <div class="field">
+        <label for="tbmPeople">인원</label>
+        <input type="text" id="tbmPeople" data-tbm="people" placeholder="예: 6명 (철근 4, 신호수 1, 유도자 1)" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tbmEquipment">장비</label>
+        <input type="text" id="tbmEquipment" data-tbm="equipment" placeholder="예: 이동식 크레인 1대, 굴착기 1대" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tbmSupervisor">담당자</label>
+        <input type="text" id="tbmSupervisor" data-global="supervisor" placeholder="성명 / 직책" autocomplete="off">
+      </div>
+      <div class="field field-full">
+        <label for="tbmNotes">특이사항</label>
+        <textarea id="tbmNotes" data-tbm="notes" rows="2" placeholder="작업 전 안전조치, 기상, 주변 상황, 교육·전달 사항 등"></textarea>
+      </div>
+    </div>
+    <div class="print-only print-block" id="printTbm">
+      <table class="print-table print-kv">
+        <colgroup><col style="width:10%"><col style="width:23%"><col style="width:10%"><col style="width:24%"><col style="width:10%"><col style="width:23%"></colgroup>
+        <tbody>
+          <tr>
+            <th>현장명</th><td id="ptSite"></td>
+            <th>일자</th><td id="ptDate"></td>
+            <th>공종</th><td id="ptProcess"></td>
+          </tr>
+          <tr>
+            <th>인원</th><td id="ptPeople"></td>
+            <th>장비</th><td id="ptEquipment"></td>
+            <th>담당자</th><td id="ptSupervisor"></td>
+          </tr>
+          <tr>
+            <th>특이사항</th><td colspan="5" id="ptNotes"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="hazardSection" aria-labelledby="hazardTitle">
+    <div class="section-head">
+      <h2 id="hazardTitle">유해·위험요인 및 예방대책</h2>
+      <span class="progress" id="hazardProgress">위험요인 확인 0/0 · 예방대책 0/0</span>
+    </div>
+    <p class="hazard-note"><strong>간이 등급 안내</strong> 빈도(1~5) × 강도(1~5) 점수(1~25)로 표시하는 1~5단계 참고 등급입니다. 법정 위험성평가 기준·적정성 검토·자동 안전판정이 아닙니다. 빈도·강도는 현장 상황에 맞게 조정해 기록하세요.</p>
+    <div class="legend no-print" aria-hidden="true">
+      <span class="grade-badge g1">1단계 낮음 · 1–4</span>
+      <span class="grade-badge g2">2단계 보통 · 5–8</span>
+      <span class="grade-badge g3">3단계 주의 · 9–12</span>
+      <span class="grade-badge g4">4단계 높음 · 13–19</span>
+      <span class="grade-badge g5">5단계 매우 높음 · 20–25</span>
+    </div>
+    <div class="hazard-list" id="hazardList"></div>
+  </section>
+
+  <section class="card" id="materialSection" aria-labelledby="materialTitle">
+    <div class="section-head">
+      <h2 id="materialTitle">간이 투입·자재 메모</h2>
+      <span class="section-desc">투입 자재·장비·인력을 간단히 메모합니다. 빈 행은 인쇄에서 제외됩니다.</span>
+    </div>
+    <div class="screen-only">
+      <div class="table-wrap">
+        <table class="data-table" id="materialTable">
+          <thead>
+            <tr>
+              <th scope="col" style="width:12%">구분</th>
+              <th scope="col" style="width:22%">품명</th>
+              <th scope="col" style="width:20%">규격</th>
+              <th scope="col" style="width:11%">수량</th>
+              <th scope="col" style="width:9%">단위</th>
+              <th scope="col" style="width:22%">메모</th>
+              <th scope="col" class="col-del"><span class="sr-only">삭제</span></th>
+            </tr>
+          </thead>
+          <tbody id="materialBody"></tbody>
+        </table>
+      </div>
+      <div class="table-actions">
+        <button type="button" class="btn btn-add" id="addMaterial">+ 행 추가</button>
+      </div>
+    </div>
+    <div class="print-only print-block">
+      <table class="print-table" id="printMaterialTable">
+        <colgroup><col style="width:10%"><col style="width:22%"><col style="width:20%"><col style="width:9%"><col style="width:8%"><col style="width:31%"></colgroup>
+        <thead><tr><th>구분</th><th>품명</th><th>규격</th><th>수량</th><th>단위</th><th>메모</th></tr></thead>
+        <tbody id="printMaterialBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="ncSection" aria-labelledby="ncTitle">
+    <div class="section-head">
+      <h2 id="ncTitle">부적합 조치 이력</h2>
+      <span class="section-desc">발견한 부적합 사항과 조치 내용, 담당자·기한·완료 여부를 기록합니다.</span>
+    </div>
+    <div class="screen-only">
+      <div class="table-wrap">
+        <table class="data-table" id="ncTable">
+          <thead>
+            <tr>
+              <th scope="col" style="width:12%">발견일</th>
+              <th scope="col" style="width:24%">부적합 내용(위치·내용)</th>
+              <th scope="col" style="width:24%">조치 내용</th>
+              <th scope="col" style="width:11%">담당자</th>
+              <th scope="col" style="width:12%">기한</th>
+              <th scope="col" style="width:8%">완료</th>
+              <th scope="col" class="col-del"><span class="sr-only">삭제</span></th>
+            </tr>
+          </thead>
+          <tbody id="ncBody"></tbody>
+        </table>
+      </div>
+      <div class="table-actions">
+        <button type="button" class="btn btn-add" id="addNc">+ 행 추가</button>
+      </div>
+    </div>
+    <div class="print-only print-block">
+      <table class="print-table" id="printNcTable">
+        <colgroup><col style="width:12%"><col style="width:24%"><col style="width:24%"><col style="width:11%"><col style="width:12%"><col style="width:8%"></colgroup>
+        <thead><tr><th>발견일</th><th>부적합 내용</th><th>조치 내용</th><th>담당자</th><th>기한</th><th>완료</th></tr></thead>
+        <tbody id="printNcBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer wrap">
+  <p class="footer-disclaimer"><strong>고지</strong> 본 도구는 작성·정리 보조용이며, 법정 검토·날인·최종 안전 승인·근로자 참여 절차의 책임은 사업주 및 현장 담당자에게 있습니다. 허위·소급 기록 금지.</p>
+  <p class="footer-sub">위험등급(1~5단계)은 빈도×강도 간이 점수 기준 참고용이며 법정 위험성평가·안전판정이 아닙니다. · 단일 오프라인 HTML 파일 · 입력 내용은 이 브라우저의 localStorage에만 저장되며 외부로 전송되지 않습니다.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'all-process-safety-webtool-v1';
+
+  /* =========================================================
+     10개 공사 전공정 데이터
+     freq(빈도) · sev(강도) : 1~5 기본값, 사용자가 화면에서 조정 가능
+     ========================================================= */
+  var PROCESSES = [
+    {
+      id: 'earthwork',
+      name: '① 토공·굴착',
+      summary: '터파기, 흙막이, 지하매설물 구간 굴착 작업',
+      hazards: [
+        { name: '굴착면 붕괴', freq: 4, sev: 5, measures: [
+          '설계도·지질조사 결과를 확인한 뒤 굴착 깊이와 구배를 결정',
+          '흙막이 설치 상태와 배면 지반 균열을 작업 전·중 수시 점검',
+          '굴착 깊이에 맞는 구배 확보(또는 흙막이 지지), 지하수 유입 차단·배수',
+          '굴착 상부 1m 이내 과적재·장비 주차 금지'
+        ] },
+        { name: '지하매설물(가스·전기·통신) 손상', freq: 3, sev: 5, measures: [
+          '발주처·지자체 도면 확인 후 탐지기로 매설 위치 표시',
+          '매설물 인근은 기계 굴착 금지, 수동 굴착 실시',
+          '가스·전기 매설물 주변 작업 시 사업자 입회 및 가스 농도 측정'
+        ] },
+        { name: '굴착기·덤프트럭 접촉·협착', freq: 4, sev: 4, measures: [
+          '작업반경 출입 통제선 설치 및 유도자 배치',
+          '후방 카메라·경보기·사각지대 확인',
+          '운전석 이탈 시 키 분리·시동 잠금'
+        ] },
+        { name: '굴착부 추락', freq: 3, sev: 4, measures: [
+          '개구부 안전난간·덮개 설치',
+          '출입 전용 계단·사다리 확보 및 통행로 조명'
+        ] },
+        { name: '토석·낙하물 낙하', freq: 3, sev: 4, measures: [
+          '굴착 상부 토석·자재 제거 및 낙하물 방지 조치',
+          '굴착부 주변 출입금지 표지·통제선 설치'
+        ] },
+        { name: '장비 전도(연약지반·급경사)', freq: 2, sev: 5, measures: [
+          '지반 지내력 확인 후 깔판·철판 부설',
+          '급경사·연약지반 작업 시 작업계획서 작성 및 신호수 배치'
+        ] },
+        { name: '흙막이 변위·계측 이상', freq: 2, sev: 5, measures: [
+          '계측기 설치 및 일일 계측값 기록·비교',
+          '이상 변위·누수 발견 시 작업 중지, 근로자 대피 후 원인 조치'
+        ] }
+      ]
+    },
+    {
+      id: 'foundation',
+      name: '② 기초·파일',
+      summary: '항타·천공, 기초 콘크리트, 말뚝 두부 정리 작업',
+      hazards: [
+        { name: '항타기·천공기 전도', freq: 3, sev: 5, measures: [
+          '지반 지내력 확인 후 깔판·철판 설치 및 아웃트리거 고정',
+          '전도 방지 로프·와이어 체결 및 작업반경 출입 금지',
+          '강풍 등 풍속 기준 초과 시 작업 중지 및 장비 고정'
+        ] },
+        { name: '양중 파일·부재 낙하', freq: 3, sev: 5, measures: [
+          '줄걸이·샤클 상태 작업 전 점검',
+          '하부 출입 통제 및 유도자 신호에 의한 양중',
+          '양중 중 작업반경 내 근로자 접근 금지'
+        ] },
+        { name: '굴착공 내 추락', freq: 3, sev: 4, measures: [
+          '개구부 덮개·안전난간 설치',
+          '출입 사다리·계단 설치 및 무단 출입 금지'
+        ] },
+        { name: '장비 협착·충돌', freq: 3, sev: 4, measures: [
+          '작업반경 통제선과 유도자 배치',
+          '차량·장비 간 신호체계 및 무전기 사용'
+        ] },
+        { name: '항타·천공 소음·분진', freq: 4, sev: 3, measures: [
+          '방음·방진 시설 설치 및 살수',
+          '귀마개·방진마스크 등 보호구 착용'
+        ] },
+        { name: '말뚝 절단·두부 정리 중 파편 비산', freq: 3, sev: 3, measures: [
+          '보안경·보호면 착용 및 방호덕트 사용',
+          '절단 작업반경 내 인원 통제'
+        ] },
+        { name: '슬라임·지하수로 인한 미끄럼·감전', freq: 2, sev: 3, measures: [
+          '배수로 정비 및 미끄럼 방지 조치',
+          '임시 전선 누전차단기·접지 확인'
+        ] }
+      ]
+    },
+    {
+      id: 'rc',
+      name: '③ 철근콘크리트',
+      summary: '철근 가공·조립, 거푸집·동바리, 콘크리트 타설 작업',
+      hazards: [
+        { name: '거푸집·동바리 붕괴', freq: 3, sev: 5, measures: [
+          '거푸집·동바리 구조검토서와 조립도 작성·준수',
+          '동바리 수평·수직 연결(가새·수평대) 및 침하 방지',
+          '콘크리트 타설 하중·속도 관리, 조기 해체 금지'
+        ] },
+        { name: '고소 거푸집·철근 작업 중 추락', freq: 4, sev: 5, measures: [
+          '작업발판·안전난간 완비 후 작업',
+          '안전대 착용 및 고리 체결(2개 고리)',
+          '개구부 덮개·난간 등 추락 방지 시설 설치'
+        ] },
+        { name: '철근 가공·조립 중 전기·협착', freq: 3, sev: 4, measures: [
+          '철근 가공기 방호장치 점검, 회전기 작업 시 장갑 착용 금지',
+          '장비 사용 전 특별교육 및 작업 순서 준수'
+        ] },
+        { name: '철근 끝단 찔림', freq: 4, sev: 3, measures: [
+          '철근 끝단에 캡·고무 커버 설치',
+          '통행로·작업대 주변 철근 정리'
+        ] },
+        { name: '콘크리트 펌프카 전도·배관 흔들림', freq: 3, sev: 4, measures: [
+          '아웃트리거 전개 및 지반 지내력 확인',
+          '펌프카 작업반경 통제 및 배관·호스 고정'
+        ] },
+        { name: '거푸집 해체 중 낙하물', freq: 3, sev: 4, measures: [
+          '해체 순서 준수 및 하부 출입 통제',
+          '해체 자재 즉시 정리·반출'
+        ] },
+        { name: '양생·보양 중 미끄럼', freq: 2, sev: 3, measures: [
+          '통행로 미끄럼 방지 및 작업 구획 설정'
+        ] }
+      ]
+    },
+    {
+      id: 'steel',
+      name: '④ 철골',
+      summary: '철골 부재 양중·조립, 용접·절단, 데크 시공 작업',
+      hazards: [
+        { name: '고소 철골 조립 중 추락', freq: 4, sev: 5, measures: [
+          '안전대 2개 고리 체결, 생명줄·수평구명줄 설치',
+          '작업발판·안전방망 설치 후 작업',
+          '악천후(강풍·우천) 시 작업 중지'
+        ] },
+        { name: '철골 부재 넘어짐·낙하', freq: 3, sev: 5, measures: [
+          '양중계획 작성 및 유도 로프 사용',
+          '결합 볼트·임시 고정 완료 전 손 이탈 금지'
+        ] },
+        { name: '크레인·데릭 붕괴', freq: 2, sev: 5, measures: [
+          '지반 지내력·정격하중 준수, 과부하 방지장치 확인',
+          '풍속 기준 초과 시 작업 중지'
+        ] },
+        { name: '용접·절단 중 화재·감전', freq: 3, sev: 4, measures: [
+          '화재감시자·소화기 배치 및 용접 차광막 설치',
+          '누전차단기·접지 확인 및 용접 케이블 손상 점검'
+        ] },
+        { name: '데크 플레이트·개구부 추락', freq: 4, sev: 4, measures: [
+          '데크 고정 후 접근, 개구부 덮개·난간 설치',
+          '안전대 고리 체결'
+        ] },
+        { name: '낙하물 비산', freq: 3, sev: 4, measures: [
+          '낙하물 방지망·출입 통제선 설치 및 공구 고정'
+        ] },
+        { name: '부재 사이 협착', freq: 3, sev: 4, measures: [
+          '2인 1조 작업 및 작업 순서·신호 준수'
+        ] }
+      ]
+    },
+    {
+      id: 'scaffold',
+      name: '⑤ 가설(비계·동바리)',
+      summary: '비계·동바리 조립·해체, 가설 통로·개구부 작업',
+      hazards: [
+        { name: '비계 작업발판 추락', freq: 5, sev: 5, measures: [
+          '안전난간·중간난간·발끝막이 설치',
+          '작업발판 고정 및 최상단 난간 설치',
+          '안전대 착용 및 고리 체결'
+        ] },
+        { name: '비계 붕괴', freq: 3, sev: 5, measures: [
+          '비계 구조검토 및 조립도 준수',
+          '벽 연결재·교차가새·가새 설치',
+          '기초 침하 방지 및 최대 적재하중 준수'
+        ] },
+        { name: '비계 조립·해체 중 추락·낙하', freq: 4, sev: 5, measures: [
+          '작업자 안전대 착용, 해체 자재 인양·정리',
+          '하부 출입 통제 및 유도자 배치'
+        ] },
+        { name: '동바리 붕괴', freq: 3, sev: 5, measures: [
+          '동바리 조립도 작성, 수평대·가새 설치',
+          '밑판 설치 등 침하 방지 조치'
+        ] },
+        { name: '계단·사다리·통로 추락', freq: 3, sev: 4, measures: [
+          '견고한 고정 및 미끄럼 방지',
+          '안전난간·조명 설치'
+        ] },
+        { name: '개구부·단부 추락', freq: 4, sev: 5, measures: [
+          '덮개·안전난간 설치 및 개구부 표시',
+          '덮개 고정으로 이동 방지'
+        ] },
+        { name: '강풍·우천 시 가설 구조물 전도', freq: 2, sev: 5, measures: [
+          '풍속 기준 초과 시 작업 중지, 벽 연결재·고정 상태 점검'
+        ] }
+      ]
+    },
+    {
+      id: 'lifting',
+      name: '⑥ 양중·건설기계',
+      summary: '크레인·고소작업대 양중, 건설기계 운행·작업',
+      hazards: [
+        { name: '크레인 전도·붕괴', freq: 3, sev: 5, measures: [
+          '아웃트리거 전개·지반 지내력 확인 및 깔판 설치',
+          '정격하중 준수, 과부하 방지장치 작동 확인',
+          '풍속 기준 초과 시 작업 중지'
+        ] },
+        { name: '양중물 낙하', freq: 4, sev: 5, measures: [
+          '줄걸이·샤클·와이어 점검 및 걸이 각도 준수',
+          '하부 출입 통제 및 유도 로프 사용'
+        ] },
+        { name: '건설기계 협착·접촉', freq: 4, sev: 4, measures: [
+          '작업반경 통제선·유도자 배치',
+          '후방 카메라·경보기·신호수 확인'
+        ] },
+        { name: '차량계 전도·전복', freq: 2, sev: 5, measures: [
+          '작업장 경사·연약지반 확인, 운행 경로 정비',
+          '지휘자·신호에 따른 안전 운행'
+        ] },
+        { name: '차량·장비 정차 중 끼임', freq: 3, sev: 4, measures: [
+          '정차 시 키 분리 및 고임목으로 이탈 방지',
+          '차량 주변 접근 금지 및 지휘자 배치'
+        ] },
+        { name: '전선 접촉 감전', freq: 2, sev: 5, measures: [
+          '전선 이설·방호관 설치 및 이격거리 준수',
+          '접근 경보장치·유도자 배치'
+        ] },
+        { name: '신호 오류로 인한 사고', freq: 3, sev: 4, measures: [
+          '신호수 자격 확인 및 표준 신호 사용',
+          '무전기 등 통신수단 확보'
+        ] }
+      ]
+    },
+    {
+      id: 'confined',
+      name: '⑦ 밀폐공간·맨홀',
+      summary: '맨홀·집수정 등 밀폐공간 출입·작업',
+      hazards: [
+        { name: '산소결핍·유해가스 중독', freq: 4, sev: 5, measures: [
+          '작업 전·작업 중 연속 가스 측정(산소농도 등 기준 확인)',
+          '환기 실시(급기·배기) 및 감시인 배치',
+          '공기호흡기·안전대·구명줄 착용'
+        ] },
+        { name: '폭발성 가스 폭발', freq: 2, sev: 5, measures: [
+          '가스 농도 측정 및 화기·정전기 금지',
+          '방폭 조명·방폭 기계 사용 및 환기'
+        ] },
+        { name: '맨홀 개구부 추락', freq: 3, sev: 4, measures: [
+          '덮개·안전난간 설치, 출입 사다리 사용',
+          '안전대 고리 체결'
+        ] },
+        { name: '구조 작업 중 2차 사고', freq: 2, sev: 5, measures: [
+          '비상연락망·구호장비(공기호흡기·구명줄) 사전 배치',
+          '무모한 구조 금지, 구조대원 보호구 착용 후 구조'
+        ] },
+        { name: '밀폐공간 내 감전', freq: 2, sev: 4, measures: [
+          '방폭·안전전압 조명 및 누전차단기 사용'
+        ] },
+        { name: '유해물질 유입(배관·밸브 차단 불량)', freq: 2, sev: 5, measures: [
+          '맹판 설치·밸브 잠금(LOTO) 및 작업허가서 발급',
+          '잔류물질 세척·제거'
+        ] },
+        { name: '출입 인원 미확인', freq: 3, sev: 4, measures: [
+          '출입 인원·시간 기록 및 출입구 통제·감시인 배치'
+        ] }
+      ]
+    },
+    {
+      id: 'mep',
+      name: '⑧ 전기·설비',
+      summary: '임시 전기, 배관·덕트 설치, 활선·압력 시험 작업',
+      hazards: [
+        { name: '임시 전기 감전', freq: 3, sev: 5, measures: [
+          '누전차단기·접지 설치 및 작동 점검',
+          '피복 손상·분전반 잠금 상태 확인',
+          '정전·검전·LOTO 후 작업'
+        ] },
+        { name: '활선 작업 감전', freq: 2, sev: 5, measures: [
+          '정전·검전·단락접지 실시',
+          '절연 보호구·절연용구 사용 및 작업허가서 작성'
+        ] },
+        { name: '고소 배관·전기 작업 중 추락', freq: 4, sev: 4, measures: [
+          '작업발판·안전난간 설치, 이동식 비계 바퀴 고정',
+          '안전대 착용 및 고리 체결'
+        ] },
+        { name: '용접·전선 과부하 화재', freq: 3, sev: 4, measures: [
+          '화재감시자·소화기 배치 및 용접 불꽃 비산 방지',
+          '전선 용량 준수 및 과부하 방지'
+        ] },
+        { name: '배관·덕트 낙하', freq: 3, sev: 4, measures: [
+          '양중계획·임시 고정 및 하부 출입 통제'
+        ] },
+        { name: '압력 시험 중 파열', freq: 2, sev: 4, measures: [
+          '서서히 가압, 압력계 확인, 안전거리 확보 및 보호구 착용'
+        ] },
+        { name: '설비 반입·설치 중 끼임', freq: 3, sev: 3, measures: [
+          '2인 1조 작업 및 운반 경로 정리, 보호구 착용'
+        ] }
+      ]
+    },
+    {
+      id: 'finish',
+      name: '⑨ 마감·도장·방수',
+      summary: '도장·방수·외벽 마감, 고소·분진 작업',
+      hazards: [
+        { name: '도료·신나 중독 및 화재', freq: 3, sev: 4, measures: [
+          '환기 실시, 유기용제용 방독마스크·보호구 착용',
+          '화기 엄금, 정전기 방지 및 소화기 배치'
+        ] },
+        { name: '방수재·접착제 중독', freq: 3, sev: 4, measures: [
+          'MSDS 확인 후 환기·보호구 착용'
+        ] },
+        { name: '외벽·천장 고소 작업 추락', freq: 4, sev: 5, measures: [
+          '작업발판·안전난간 설치, 안전대 착용',
+          '로프식 작업 시 2줄 이상 및 로프 점검'
+        ] },
+        { name: '분진(그라인더·샌딩)', freq: 4, sev: 3, measures: [
+          '집진기·국소배기 사용, 방진마스크 착용'
+        ] },
+        { name: '개구부·단부 추락', freq: 3, sev: 5, measures: [
+          '덮개·난간 설치 및 개구부 표시'
+        ] },
+        { name: '도장 작업 중 화재', freq: 2, sev: 4, measures: [
+          '화기 엄금, 환기, 소화기 배치'
+        ] },
+        { name: '반복 작업·중량물 운반(근골격계)', freq: 4, sev: 2, measures: [
+          '보조장비 사용, 작업 교대·휴식'
+        ] }
+      ]
+    },
+    {
+      id: 'road',
+      name: '⑩ 도로·포장·부대토목',
+      summary: '도로 포장, 교통 통제, 측구·사면 정비 작업',
+      hazards: [
+        { name: '교통사고(작업구역 침범)', freq: 4, sev: 5, measures: [
+          '라바콘·표지판·차단봉 등 안전시설 설치',
+          '신호수 배치 및 반사 조끼 착용',
+          '야간 작업 시 조명·경광등 설치'
+        ] },
+        { name: '포장기·롤러 협착', freq: 3, sev: 4, measures: [
+          '작업반경 통제 및 유도자 배치',
+          '후진 경보·후방 카메라 확인'
+        ] },
+        { name: '아스팔트 화상', freq: 3, sev: 3, measures: [
+          '장갑·앞치마·각반 등 내열 보호구 착용',
+          '고온 증기·가열기 주의'
+        ] },
+        { name: '아스팔트 연기·유해가스', freq: 3, sev: 3, measures: [
+          '풍향 고려·환기, 방진마스크 착용'
+        ] },
+        { name: '측구·맨홀 개구부 추락', freq: 3, sev: 4, measures: [
+          '덮개·안전난간 설치 및 표지'
+        ] },
+        { name: '절성토 사면 붕괴', freq: 3, sev: 4, measures: [
+          '사면 구배 확보 및 정비',
+          '우천 후 사면 균열·변위 점검'
+        ] },
+        { name: '매설물 접촉 감전', freq: 2, sev: 5, measures: [
+          '지하매설물 확인·이설 및 이격거리 준수'
+        ] }
+      ]
+    }
+  ];
+
+  /* 빈도 × 강도 점수(1~25) → 간이 5단계 등급. 법정 위험성평가가 아닌 참고용. */
+  var GRADES = [
+    { min: 20, level: 5, label: '매우 높음' },
+    { min: 13, level: 4, label: '높음' },
+    { min: 9, level: 3, label: '주의' },
+    { min: 5, level: 2, label: '보통' },
+    { min: 0, level: 1, label: '낮음' }
+  ];
+
+  function gradeOf(score) {
+    for (var i = 0; i < GRADES.length; i++) {
+      if (score >= GRADES[i].min) return GRADES[i];
+    }
+    return GRADES[GRADES.length - 1];
+  }
+
+  /* =========================================================
+     유틸
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function nowStr() {
+    var d = new Date();
+    return todayStr() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function clockStr() {
+    var d = new Date();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function clampScale(v, fallback) {
+    var n = Number(v);
+    if (!Number.isInteger(n) || n < 1 || n > 5) return fallback;
+    return n;
+  }
+
+  function blankMaterial() {
+    return { kind: '', name: '', spec: '', qty: '', unit: '', note: '' };
+  }
+
+  function blankNc() {
+    return { date: '', issue: '', action: '', owner: '', due: '', done: false };
+  }
+
+  /* =========================================================
+     상태 (localStorage 자동 저장)
+     ========================================================= */
+  var state = loadState();
+  var restoredFromStorage = state.restored === true;
+  delete state.restored;
+
+  function createDefaultState() {
+    return {
+      v: 1,
+      selected: PROCESSES[0].id,
+      siteName: '',
+      supervisor: '',
+      processes: {}
+    };
+  }
+
+  function loadState() {
+    var base = createDefaultState();
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      if (typeof parsed.selected !== 'string' || !PROCESSES.some(function (p) { return p.id === parsed.selected; })) {
+        parsed.selected = base.selected;
+      }
+      if (typeof parsed.siteName !== 'string') parsed.siteName = '';
+      if (typeof parsed.supervisor !== 'string') parsed.supervisor = '';
+      if (!parsed.processes || typeof parsed.processes !== 'object') parsed.processes = {};
+      parsed.restored = true;
+      return parsed;
+    } catch (err) {
+      return base;
+    }
+  }
+
+  function currentDef() {
+    for (var i = 0; i < PROCESSES.length; i++) {
+      if (PROCESSES[i].id === state.selected) return PROCESSES[i];
+    }
+    return PROCESSES[0];
+  }
+
+  function ensureProcess(id) {
+    var def = PROCESSES[0];
+    for (var i = 0; i < PROCESSES.length; i++) {
+      if (PROCESSES[i].id === id) { def = PROCESSES[i]; break; }
+    }
+    if (!state.processes || typeof state.processes !== 'object') state.processes = {};
+    var p = state.processes[def.id];
+    if (!p || typeof p !== 'object') { p = state.processes[def.id] = {}; }
+
+    var t = (p.tbm && typeof p.tbm === 'object') ? p.tbm : {};
+    p.tbm = {
+      date: (typeof t.date === 'string' && t.date) ? t.date : todayStr(),
+      people: typeof t.people === 'string' ? t.people : '',
+      equipment: typeof t.equipment === 'string' ? t.equipment : '',
+      notes: typeof t.notes === 'string' ? t.notes : ''
+    };
+
+    var oldHaz = (p.hazards && typeof p.hazards === 'object') ? p.hazards : {};
+    var nextHaz = {};
+    def.hazards.forEach(function (h, hi) {
+      var cur = (oldHaz[hi] && typeof oldHaz[hi] === 'object') ? oldHaz[hi] : {};
+      var curMeasures = Array.isArray(cur.measures) ? cur.measures : [];
+      nextHaz[hi] = {
+        done: !!cur.done,
+        freq: clampScale(cur.freq, h.freq),
+        sev: clampScale(cur.sev, h.sev),
+        measures: h.measures.map(function (_, mi) { return !!curMeasures[mi]; })
+      };
+    });
+    p.hazards = nextHaz;
+
+    var oldMat = Array.isArray(p.materials) ? p.materials : [];
+    p.materials = oldMat.map(function (m) {
+      m = (m && typeof m === 'object') ? m : {};
+      return {
+        kind: typeof m.kind === 'string' ? m.kind : '',
+        name: typeof m.name === 'string' ? m.name : '',
+        spec: typeof m.spec === 'string' ? m.spec : '',
+        qty: typeof m.qty === 'string' ? m.qty : '',
+        unit: typeof m.unit === 'string' ? m.unit : '',
+        note: typeof m.note === 'string' ? m.note : ''
+      };
+    });
+    if (p.materials.length === 0) p.materials.push(blankMaterial());
+
+    var oldNc = Array.isArray(p.nc) ? p.nc : [];
+    p.nc = oldNc.map(function (n) {
+      n = (n && typeof n === 'object') ? n : {};
+      return {
+        date: typeof n.date === 'string' ? n.date : '',
+        issue: typeof n.issue === 'string' ? n.issue : '',
+        action: typeof n.action === 'string' ? n.action : '',
+        owner: typeof n.owner === 'string' ? n.owner : '',
+        due: typeof n.due === 'string' ? n.due : '',
+        done: !!n.done
+      };
+    });
+    if (p.nc.length === 0) p.nc.push(blankNc());
+
+    return p;
+  }
+
+  /* =========================================================
+     DOM 참조
+     ========================================================= */
+  var saveStatus = $('saveStatus');
+  var btnPrint = $('btnPrint');
+  var btnReset = $('btnReset');
+
+  var processSelect = $('processSelect');
+  var chipBox = $('chipBox');
+  var processDesc = $('processDesc');
+
+  var tbmSection = $('tbmSection');
+  var tbmSite = $('tbmSite');
+  var tbmDate = $('tbmDate');
+  var tbmProcess = $('tbmProcess');
+  var tbmPeople = $('tbmPeople');
+  var tbmEquip = $('tbmEquipment');
+  var tbmSupervisor = $('tbmSupervisor');
+  var tbmNotes = $('tbmNotes');
+
+  var hazardList = $('hazardList');
+  var hazardProgress = $('hazardProgress');
+
+  var materialBody = $('materialBody');
+  var addMaterial = $('addMaterial');
+  var ncBody = $('ncBody');
+  var addNc = $('addNc');
+
+  var pmetaProcess = $('pmetaProcess');
+  var pmetaSite = $('pmetaSite');
+  var pmetaSupervisor = $('pmetaSupervisor');
+  var pmetaTime = $('pmetaTime');
+
+  var ptSite = $('ptSite');
+  var ptDate = $('ptDate');
+  var ptProcess = $('ptProcess');
+  var ptPeople = $('ptPeople');
+  var ptEquipment = $('ptEquipment');
+  var ptSupervisor = $('ptSupervisor');
+  var ptNotes = $('ptNotes');
+
+  var printMaterialBody = $('printMaterialBody');
+  var printNcBody = $('printNcBody');
+
+  /* =========================================================
+     저장
+     ========================================================= */
+  var saveTimer = null;
+
+  function scheduleSave() {
+    if (saveTimer) window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveNow, 250);
+  }
+
+  function saveNow() {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      saveStatus.textContent = '자동 저장됨 · ' + clockStr();
+      saveStatus.classList.remove('error');
+    } catch (err) {
+      saveStatus.textContent = '저장 불가(브라우저 저장소 차단)';
+      saveStatus.classList.add('error');
+    }
+  }
+
+  function markChanged() {
+    renderPrintViews();
+    scheduleSave();
+  }
+
+  /* =========================================================
+     렌더링
+     ========================================================= */
+  function buildProcessNav() {
+    processSelect.innerHTML = PROCESSES.map(function (p) {
+      return '<option value="' + p.id + '">' + escapeHtml(p.name) + '</option>';
+    }).join('');
+    chipBox.innerHTML = PROCESSES.map(function (p) {
+      return '<button type="button" class="chip" data-id="' + p.id + '" aria-pressed="false">' + escapeHtml(p.name) + '</button>';
+    }).join('');
+  }
+
+  function renderProcessMeta() {
+    var def = currentDef();
+    var totalMeasures = def.hazards.reduce(function (n, h) { return n + h.measures.length; }, 0);
+    processDesc.textContent = def.summary + ' · 유해·위험요인 ' + def.hazards.length + '개 · 예방대책 ' + totalMeasures + '개';
+    var chips = chipBox.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-id') === def.id;
+      chips[i].classList.toggle('active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function autoGrow(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 48) + 'px';
+  }
+
+  function renderTbm() {
+    var p = ensureProcess(state.selected);
+    tbmSite.value = state.siteName || '';
+    tbmSupervisor.value = state.supervisor || '';
+    tbmDate.value = p.tbm.date;
+    tbmProcess.value = currentDef().name;
+    tbmPeople.value = p.tbm.people;
+    tbmEquip.value = p.tbm.equipment;
+    tbmNotes.value = p.tbm.notes;
+    autoGrow(tbmNotes);
+  }
+
+  function scaleOptions(selected) {
+    var out = '';
+    for (var n = 1; n <= 5; n++) {
+      out += '<option value="' + n + '"' + (n === selected ? ' selected' : '') + '>' + n + '</option>';
+    }
+    return out;
+  }
+
+  function renderHazards() {
+    var def = currentDef();
+    var p = ensureProcess(state.selected);
+    hazardList.innerHTML = def.hazards.map(function (h, i) {
+      var hz = p.hazards[i];
+      var score = hz.freq * hz.sev;
+      var g = gradeOf(score);
+      var measuresHtml = h.measures.map(function (m, mi) {
+        return '<li><label><input type="checkbox" class="m-check" data-m="' + mi + '"' + (hz.measures[mi] ? ' checked' : '') + '><span>' + escapeHtml(m) + '</span></label></li>';
+      }).join('');
+      return '<article class="hazard' + (hz.done ? ' is-done' : '') + '" data-index="' + i + '" data-level="' + g.level + '">' +
+        '<div class="hazard-head">' +
+          '<label class="hazard-check">' +
+            '<input type="checkbox" class="h-done"' + (hz.done ? ' checked' : '') + '>' +
+            '<span class="hazard-no">' + (i + 1) + '</span>' +
+            '<span class="hazard-name">' + escapeHtml(h.name) + '</span>' +
+          '</label>' +
+          '<div class="risk-wrap">' +
+            '<div class="risk-controls no-print">' +
+              '<label class="scale"><span>빈도</span><select class="freq" aria-label="' + escapeHtml(h.name) + ' 빈도">' + scaleOptions(hz.freq) + '</select></label>' +
+              '<label class="scale"><span>강도</span><select class="sev" aria-label="' + escapeHtml(h.name) + ' 강도">' + scaleOptions(hz.sev) + '</select></label>' +
+            '</div>' +
+            '<span class="grade-badge g' + g.level + ' no-print">' + g.level + '단계 · ' + g.label + ' · ' + score + '점</span>' +
+            '<span class="print-only print-risk">' + g.level + '단계 ' + g.label + ' (빈도 ' + hz.freq + ' × 강도 ' + hz.sev + ' = ' + score + ')</span>' +
+          '</div>' +
+        '</div>' +
+        '<ul class="measures">' + measuresHtml + '</ul>' +
+      '</article>';
+    }).join('');
+    updateProgress();
+  }
+
+  function updateHazardCard(card, hz) {
+    var score = hz.freq * hz.sev;
+    var g = gradeOf(score);
+    card.setAttribute('data-level', String(g.level));
+    card.classList.toggle('is-done', !!hz.done);
+    var badge = card.querySelector('.grade-badge');
+    if (badge) {
+      badge.className = 'grade-badge g' + g.level + ' no-print';
+      badge.textContent = g.level + '단계 · ' + g.label + ' · ' + score + '점';
+    }
+    var pr = card.querySelector('.print-risk');
+    if (pr) {
+      pr.textContent = g.level + '단계 ' + g.label + ' (빈도 ' + hz.freq + ' × 강도 ' + hz.sev + ' = ' + score + ')';
+    }
+  }
+
+  function updateProgress() {
+    var def = currentDef();
+    var p = ensureProcess(state.selected);
+    var doneCount = 0;
+    var measureTotal = 0;
+    var measureDone = 0;
+    def.hazards.forEach(function (h, i) {
+      var hz = p.hazards[i];
+      if (hz.done) doneCount++;
+      measureTotal += h.measures.length;
+      for (var mi = 0; mi < hz.measures.length; mi++) {
+        if (hz.measures[mi]) measureDone++;
+      }
+    });
+    hazardProgress.textContent = '위험요인 확인 ' + doneCount + '/' + def.hazards.length + ' · 예방대책 ' + measureDone + '/' + measureTotal;
+  }
+
+  function renderMaterials() {
+    var p = ensureProcess(state.selected);
+    materialBody.innerHTML = p.materials.map(function (m, r) {
+      return '<tr data-row="' + r + '">' +
+        '<td><input type="text" data-key="kind" value="' + escapeHtml(m.kind) + '" placeholder="자재/장비/인력" aria-label="구분"></td>' +
+        '<td><input type="text" data-key="name" value="' + escapeHtml(m.name) + '" placeholder="예: H형강" aria-label="품명"></td>' +
+        '<td><input type="text" data-key="spec" value="' + escapeHtml(m.spec) + '" placeholder="예: 300×300×10×15" aria-label="규격"></td>' +
+        '<td><input type="text" data-key="qty" value="' + escapeHtml(m.qty) + '" placeholder="0" inputmode="decimal" aria-label="수량"></td>' +
+        '<td><input type="text" data-key="unit" value="' + escapeHtml(m.unit) + '" placeholder="EA" aria-label="단위"></td>' +
+        '<td><input type="text" data-key="note" value="' + escapeHtml(m.note) + '" placeholder="메모" aria-label="메모"></td>' +
+        '<td class="no-print cell-del"><button type="button" class="btn-del" data-del-row="' + r + '" aria-label="자재 행 삭제" title="행 삭제">×</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderNc() {
+    var p = ensureProcess(state.selected);
+    ncBody.innerHTML = p.nc.map(function (n, r) {
+      return '<tr data-row="' + r + '">' +
+        '<td><input type="date" data-key="date" value="' + escapeHtml(n.date) + '" aria-label="발견일"></td>' +
+        '<td><input type="text" data-key="issue" value="' + escapeHtml(n.issue) + '" placeholder="위치·부적합 내용" aria-label="부적합 내용"></td>' +
+        '<td><input type="text" data-key="action" value="' + escapeHtml(n.action) + '" placeholder="조치 내용" aria-label="조치 내용"></td>' +
+        '<td><input type="text" data-key="owner" value="' + escapeHtml(n.owner) + '" placeholder="담당자" aria-label="담당자"></td>' +
+        '<td><input type="date" data-key="due" value="' + escapeHtml(n.due) + '" aria-label="기한"></td>' +
+        '<td class="cell-check"><input type="checkbox" data-key="done"' + (n.done ? ' checked' : '') + ' aria-label="완료"></td>' +
+        '<td class="no-print cell-del"><button type="button" class="btn-del" data-del-nc="' + r + '" aria-label="조치 행 삭제" title="행 삭제">×</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function textOrDash(v) {
+    return (typeof v === 'string' && v.trim() !== '') ? v : '—';
+  }
+
+  function renderPrintViews() {
+    var def = currentDef();
+    var p = ensureProcess(state.selected);
+
+    ptSite.textContent = textOrDash(state.siteName);
+    ptDate.textContent = textOrDash(p.tbm.date);
+    ptProcess.textContent = def.name;
+    ptPeople.textContent = textOrDash(p.tbm.people);
+    ptEquipment.textContent = textOrDash(p.tbm.equipment);
+    ptSupervisor.textContent = textOrDash(state.supervisor);
+    ptNotes.textContent = textOrDash(p.tbm.notes);
+
+    var matRows = p.materials.filter(function (m) {
+      return m.kind || m.name || m.spec || m.qty || m.unit || m.note;
+    });
+    if (matRows.length) {
+      printMaterialBody.innerHTML = matRows.map(function (m) {
+        return '<tr>' +
+          '<td>' + escapeHtml(m.kind) + '</td>' +
+          '<td>' + escapeHtml(m.name) + '</td>' +
+          '<td>' + escapeHtml(m.spec) + '</td>' +
+          '<td>' + escapeHtml(m.qty) + '</td>' +
+          '<td>' + escapeHtml(m.unit) + '</td>' +
+          '<td>' + escapeHtml(m.note) + '</td>' +
+        '</tr>';
+      }).join('');
+    } else {
+      printMaterialBody.innerHTML = '<tr><td colspan="6" class="print-empty">기재 내용 없음</td></tr>';
+    }
+
+    var ncRows = p.nc.filter(function (n) {
+      return n.date || n.issue || n.action || n.owner || n.due || n.done;
+    });
+    if (ncRows.length) {
+      printNcBody.innerHTML = ncRows.map(function (n) {
+        return '<tr>' +
+          '<td>' + escapeHtml(n.date) + '</td>' +
+          '<td>' + escapeHtml(n.issue) + '</td>' +
+          '<td>' + escapeHtml(n.action) + '</td>' +
+          '<td>' + escapeHtml(n.owner) + '</td>' +
+          '<td>' + escapeHtml(n.due) + '</td>' +
+          '<td>' + (n.done ? '완료' : '미완료') + '</td>' +
+        '</tr>';
+      }).join('');
+    } else {
+      printNcBody.innerHTML = '<tr><td colspan="6" class="print-empty">기재 내용 없음</td></tr>';
+    }
+
+    updatePrintMeta();
+  }
+
+  function updatePrintMeta() {
+    var def = currentDef();
+    pmetaProcess.textContent = def.name;
+    pmetaSite.textContent = (state.siteName || '').trim() || '—';
+    pmetaSupervisor.textContent = (state.supervisor || '').trim() || '—';
+    pmetaTime.textContent = nowStr();
+  }
+
+  function renderAll() {
+    var def = currentDef();
+    processSelect.value = def.id;
+    renderProcessMeta();
+    renderTbm();
+    renderHazards();
+    renderMaterials();
+    renderNc();
+    renderPrintViews();
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  processSelect.addEventListener('change', function () {
+    state.selected = processSelect.value;
+    ensureProcess(state.selected);
+    renderAll();
+    saveNow();
+  });
+
+  chipBox.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    state.selected = btn.getAttribute('data-id');
+    ensureProcess(state.selected);
+    renderAll();
+    saveNow();
+  });
+
+  /* 위험요인 체크·등급 조정 */
+  hazardList.addEventListener('change', function (e) {
+    var t = e.target;
+    var card = t.closest ? t.closest('.hazard') : null;
+    if (!card) return;
+    var idx = Number(card.getAttribute('data-index'));
+    var p = ensureProcess(state.selected);
+    var hz = p.hazards[idx];
+    if (!hz) return;
+
+    if (t.classList.contains('h-done')) {
+      hz.done = t.checked;
+    } else if (t.classList.contains('m-check')) {
+      var mi = Number(t.getAttribute('data-m'));
+      hz.measures[mi] = t.checked;
+    } else if (t.classList.contains('freq')) {
+      hz.freq = Number(t.value);
+    } else if (t.classList.contains('sev')) {
+      hz.sev = Number(t.value);
+    } else {
+      return;
+    }
+
+    updateHazardCard(card, hz);
+    updateProgress();
+    scheduleSave();
+  });
+
+  /* TBM 입력 */
+  function onTbmEdit(e) {
+    var t = e.target;
+    var p = ensureProcess(state.selected);
+
+    if (t.getAttribute('data-global') === 'siteName') {
+      state.siteName = t.value;
+    } else if (t.getAttribute('data-global') === 'supervisor') {
+      state.supervisor = t.value;
+    } else if (t.getAttribute('data-tbm')) {
+      var key = t.getAttribute('data-tbm');
+      p.tbm[key] = t.value;
+      if (key === 'notes') autoGrow(t);
+    } else {
+      return;
+    }
+
+    if (t.getAttribute('data-global')) updatePrintMeta();
+    renderPrintViews();
+    scheduleSave();
+  }
+  tbmSection.addEventListener('input', onTbmEdit);
+  tbmSection.addEventListener('change', onTbmEdit);
+
+  /* 자재·장비 메모 */
+  function onMaterialEdit(e) {
+    var t = e.target;
+    var tr = t.closest ? t.closest('tr') : null;
+    if (!tr) return;
+    var key = t.getAttribute('data-key');
+    if (!key) return;
+    var r = Number(tr.getAttribute('data-row'));
+    var p = ensureProcess(state.selected);
+    var row = p.materials[r];
+    if (!row) return;
+    row[key] = t.value;
+    markChanged();
+  }
+  materialBody.addEventListener('input', onMaterialEdit);
+  materialBody.addEventListener('change', onMaterialEdit);
+
+  addMaterial.addEventListener('click', function () {
+    var p = ensureProcess(state.selected);
+    p.materials.push(blankMaterial());
+    renderMaterials();
+    markChanged();
+    focusRow(materialBody);
+  });
+
+  materialBody.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-del-row]') : null;
+    if (!btn) return;
+    var p = ensureProcess(state.selected);
+    var r = Number(btn.getAttribute('data-del-row'));
+    p.materials.splice(r, 1);
+    if (p.materials.length === 0) p.materials.push(blankMaterial());
+    renderMaterials();
+    markChanged();
+  });
+
+  /* 부적합 조치 이력 */
+  function onNcEdit(e) {
+    var t = e.target;
+    var tr = t.closest ? t.closest('tr') : null;
+    if (!tr) return;
+    var key = t.getAttribute('data-key');
+    if (!key) return;
+    var r = Number(tr.getAttribute('data-row'));
+    var p = ensureProcess(state.selected);
+    var row = p.nc[r];
+    if (!row) return;
+    if (t.type === 'checkbox') row[key] = t.checked;
+    else row[key] = t.value;
+    markChanged();
+  }
+  ncBody.addEventListener('input', onNcEdit);
+  ncBody.addEventListener('change', onNcEdit);
+
+  addNc.addEventListener('click', function () {
+    var p = ensureProcess(state.selected);
+    p.nc.push(blankNc());
+    renderNc();
+    markChanged();
+    focusRow(ncBody);
+  });
+
+  ncBody.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-del-nc]') : null;
+    if (!btn) return;
+    var p = ensureProcess(state.selected);
+    var r = Number(btn.getAttribute('data-del-nc'));
+    p.nc.splice(r, 1);
+    if (p.nc.length === 0) p.nc.push(blankNc());
+    renderNc();
+    markChanged();
+  });
+
+  function focusRow(tbody) {
+    var rows = tbody.querySelectorAll('tr');
+    if (!rows.length) return;
+    var last = rows[rows.length - 1];
+    var first = last.querySelector('input[type="text"], input[type="date"]');
+    if (first) first.focus();
+  }
+
+  /* 인쇄 / 초기화 */
+  btnPrint.addEventListener('click', function () {
+    renderPrintViews();
+    window.print();
+  });
+
+  btnReset.addEventListener('click', function () {
+    var def = currentDef();
+    var ok = window.confirm('[' + def.name + '] 공정의 입력 내용(TBM·체크·자재 메모·부적합 조치)을 모두 비웁니다. 되돌릴 수 없습니다. 계속할까요?');
+    if (!ok) return;
+    delete state.processes[def.id];
+    ensureProcess(def.id);
+    renderAll();
+    saveNow();
+  });
+
+  window.addEventListener('beforeprint', function () {
+    renderPrintViews();
+    autoGrow(tbmNotes);
+  });
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  buildProcessNav();
+  ensureProcess(state.selected);
+  renderAll();
+
+  if (restoredFromStorage) {
+    saveStatus.textContent = '저장된 기록 불러옴 · 자동 저장 켜짐';
+  } else {
+    saveStatus.textContent = '자동 저장 켜짐';
+  }
+})();
+</script>
+</body>
+</html>
