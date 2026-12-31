@@ -345,7 +345,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 <div class="app">
   <header>
     <h1>미니빈 채널 보드</h1>
-    <div class="stamp">2026-12-31 기준</div>
+    <div class="stamp">2027-01-01 기준</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="보드 탭">
@@ -643,7 +643,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 </div>
 
 <script>
-const TODAY = '2026-12-31';
+const TODAY = '2027-01-01';
 const STORE_KEY = 'minibin_board_posts_v1';
 const KM_STATE_KEY = 'kmong_stage_v1';
 const KM_TRACK_KEY = 'kmong_tracker_v1';
@@ -672,10 +672,11 @@ const DEFAULT_POSTS = [
    title:'NOL 7주차 호캉스 특가 · 미리예약 쿠폰팩 (보코 명동 / 다인오세아노 제주 / 탑스텐 정동진)',
    how:'기획·대본 준비 완료 → 9:16 영상 제작·게시 예상 · 마감이 지나면 새 특가로 교체 · 같은 날 1일차 쇼츠(12/30 업로드) 48시간 성과 점검',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
-  {id:'b6',date:'2026-12-31',ch:'ALL',chanLabel:'3채널 공통 (4일차 예정)',handle:'',
-   title:'가전 · IT 데스크용품',
-   how:'19:00 자동 준비 예정 (4일차 · 세이프존 y 290~1480px)',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b6',date:'2026-12-31',ch:'I',chanLabel:'인스타 릴스',handle:'@mini___bin',
+   title:'가전 · IT 데스크용품 — 모니터 받침대 4종 하중·깊이 체크 (19.1초, 9:16)',
+   how:'직접 업로드(릴스 · 3:4 전용 커버 · AI 생성 콘텐츠 라벨 ON · 해시태그 5개 · 쿠팡 파트너스 대가성 문구·가격 기준 고지)',
+   views:'미확인',viewsNote:'',comments:'미확인',commentsNote:'',status:'게시 완료',
+   link:'https://www.instagram.com/reel/DhneLavuQdq/'},
   {id:'b7',date:'2027-01-03',ch:'ALL',chanLabel:'3채널 공통 (설날 2/7 선점 예정)',handle:'',
    title:'AI 캐릭터 쇼츠 「한라봉 vs 천혜향」 (24초)',
    how:'게시 예상 · D-1(1/2) 시세 재확인 후 업로드 · 뮤즈 6부작 1화와 택1 · 기획안·대본·5단계 검수표 완성',
@@ -708,7 +709,11 @@ const DEFAULT_POSTS = [
    title:'올해 마지막 밤인데 괜히 거창하게 뭐 하기 귀찮아서 그냥 이불 속임 / 내일 아침 영하 12도라는데 진짜 실화냐 / 다들 감기 조심해',
    how:'자동(하루 2회 반말 일상글)',
    views:'0회',viewsNote:'12/31 20:46 확인',comments:'0개',commentsNote:'',status:'게시 완료',
-   link:'https://www.threads.com/@mini___bin/post/DhnJqAjEoUy'}
+   link:'https://www.threads.com/@mini___bin/post/DhnJqAjEoUy'},
+  {id:'b15',date:'2027-01-01',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
+   title:'모니터 받침대 사기 전 하중·깊이 3초 체크 #shorts (19.1초, 9:16)',
+   how:'YouTube Studio 공개(1/1 05:09) · AI 사용 예 · 설명란 4종 가격·품번·대가성 문구 · 일반 미니빈 쇼츠 피드(딸망 재생목록 제외) · 대가성 문구 맨 앞 자작 댓글 1건',
+   views:'1회',viewsNote:'1/1 05:10 확인 · 공개 직후',comments:'1개',commentsNote:'대가성 문구 맨 앞 자작 댓글(고정은 고급 기능 인증 필요)',status:'게시 완료',link:'https://youtube.com/shorts/VJoo8Dn7KZM'}
 ];
 
 const K_EVENTS = [
@@ -867,7 +872,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 7;
+const SEED_VERSION = 8;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -906,6 +911,16 @@ function loadPosts(){
     if(day1Th && day1Th.views==='미확인'){
       day1Th.views = '22회';
       day1Th.viewsNote = '12/31 20:46 확인 · 조회한 사람 21명';
+    }
+    // v8: 4일차 데스크용품 인스타 릴스·유튜브 쇼츠 게시 완료 반영 — 예정 기본값을 그대로 둔 저장분만 갱신, 직접 수정값은 보존
+    const day4Ig = arr.filter(function(x){ return x.id==='b6'; })[0];
+    if(day4Ig && day4Ig.status==='예정' && day4Ig.ch==='ALL'){
+      const d4 = DEFAULT_POSTS.filter(function(d){ return d.id==='b6'; })[0];
+      arr[arr.indexOf(day4Ig)] = JSON.parse(JSON.stringify(d4));
+    }
+    if(!arr.some(function(x){ return x.id==='b15'; })){
+      const d4Yt = DEFAULT_POSTS.filter(function(d){ return d.id==='b15'; })[0];
+      arr.push(JSON.parse(JSON.stringify(d4Yt)));
     }
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); localStorage.setItem(SEED_KEY, String(SEED_VERSION)); }catch(e){}
   }
