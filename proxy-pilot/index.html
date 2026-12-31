@@ -267,7 +267,9 @@ footer{border-top:1px solid var(--line);padding:16px 14px 30px;color:var(--faint
   .hk b{font-size:16px}
   .wrap{padding:14px 10px 48px}
   .card{padding:14px;border-radius:16px}
-  .tab{padding:7px 12px;font-size:13px}
+  .tabs{padding:6px 6px;gap:2px}
+  .tabs-inner{gap:2px;justify-content:space-between}
+  .tab{padding:6px 9px;font-size:12px}
   .seg{grid-template-columns:repeat(2,1fr)}
   .seg.seg-2{grid-template-columns:repeat(2,1fr)}
   .result-top{grid-template-columns:1fr}
@@ -304,10 +306,10 @@ footer{border-top:1px solid var(--line);padding:16px 14px 30px;color:var(--faint
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="대시보드 탭">
   <div class="tabs-inner">
-    <button class="tab on" role="tab" aria-selected="true" id="tabbtn-quote" data-tab="quote" type="button">① 자동 견적기</button>
+    <button class="tab on" role="tab" aria-selected="true" id="tabbtn-quote" data-tab="quote" type="button">① 견적기</button>
     <button class="tab" role="tab" aria-selected="false" id="tabbtn-keys" data-tab="keys" type="button">② 빈집 TOP 5</button>
     <button class="tab" role="tab" aria-selected="false" id="tabbtn-test" data-tab="test" type="button">③ 7일 테스트</button>
-    <button class="tab" role="tab" aria-selected="false" id="tabbtn-posts" data-tab="posts" type="button">④ 글 5편 · 템플릿</button>
+    <button class="tab" role="tab" aria-selected="false" id="tabbtn-posts" data-tab="posts" type="button">④ 글·템플릿</button>
   </div>
 </nav>
 
