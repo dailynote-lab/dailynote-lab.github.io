@@ -348,7 +348,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
       <div class="hero-sub">미니빈 전 채널 통합 현황 · 인스타 · 스레드 · 유튜브 · 크몽 · 블로그 · 보관(2호)</div>
       <div class="kpis">
         <div class="kpi"><div class="kpi-val" id="kpi-pub">3건 / 1일차</div><div class="kpi-lbl">게시 완료</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-views">88회+</div><div class="kpi-lbl">유튜브 조회수</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-views">255회+</div><div class="kpi-lbl">유튜브 조회수</div></div>
         <div class="kpi"><div class="kpi-val" id="kpi-comments">1개 확인</div><div class="kpi-lbl">등록 댓글</div></div>
         <div class="kpi"><div class="kpi-val" id="kpi-pending">4건</div><div class="kpi-lbl">대기 소재·기획</div></div>
       </div>
@@ -647,7 +647,7 @@ const DEFAULT_POSTS = [
   {id:'b3',date:'2026-12-30',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
    title:'겨울 창문 단열 · 외풍 차단 1만 원대 조합 (26.7초, 9:16)',
    how:'직접 업로드(쇼츠 + 프로필 링크 4종 등록 + 프로필 안내형 댓글 1건, 고급기능 인증 전 고정 불가)',
-   views:'88회',viewsNote:'12/31 00:09 확인',comments:'1개',commentsNote:'안내형 자작 댓글',status:'게시 완료',
+   views:'255회',viewsNote:'12/31 16:50 확인 · 18시간 12분 · 좋아요 2',comments:'1개',commentsNote:'안내형 자작 댓글',status:'게시 완료',
    link:'https://youtube.com/shorts/5lSZEiu-Tts'},
   {id:'b4',date:'2027-01-01',ch:'ALL',chanLabel:'3채널 공통 (2일차 예정)',handle:'',
    title:'올리브영 스킨케어 어워즈 겨울 보습 크림 3종 (에스트라 26,400원 / 에스네이처 23,500원 / 일리윤 8,500원)',
@@ -684,7 +684,11 @@ const DEFAULT_POSTS = [
   {id:'b12',date:'2026-12-31',ch:'I',chanLabel:'인스타 릴스',handle:'@mini___bin',
    title:'딸망 1화 v2 「예쁘다고 찍더니 왜 안 사?」 (12초 · 9:16)',
    how:'직접 업로드(릴스 · 3:4 전용 커버 · AI 생성 콘텐츠 라벨 ON · 해시태그 5개 · 고정 댓글 1건)',
-   views:'0회',viewsNote:'12/31 16:47 확인',comments:'1개',commentsNote:'고정 댓글(본인)',status:'게시 완료',link:'https://www.instagram.com/mini___bin/reel/DhmuLM0uJL4/'}
+   views:'0회',viewsNote:'12/31 16:47 확인',comments:'1개',commentsNote:'고정 댓글(본인)',status:'게시 완료',link:'https://www.instagram.com/mini___bin/reel/DhmuLM0uJL4/'},
+  {id:'b13',date:'2026-12-31',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
+   title:'딸망 1화 v2 — 예쁘다고 찍더니 왜 안 사?',
+   how:'YouTube Studio 공개 · AI 사용 예 · 재생목록(딸망) 분리',
+   views:'0회',viewsNote:'12/31 16:50 확인',comments:'1개',commentsNote:'안내형 자작 댓글(고정 아님)',status:'게시 완료',link:'https://youtube.com/shorts/ewl-hkgUgbs'}
 ];
 
 const K_EVENTS = [
@@ -824,7 +828,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 5;
+const SEED_VERSION = 6;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -852,6 +856,12 @@ function loadPosts(){
         arr[idx] = JSON.parse(JSON.stringify(d));
       }
     });
+    // v6: 1일차 창문 단열 쇼츠 조회수 최신화 — 기본값(88회)을 그대로 둔 저장분만 갱신, 직접 수정값은 보존
+    const day1Yt = arr.filter(function(x){ return x.id==='b3'; })[0];
+    if(day1Yt && day1Yt.views==='88회'){
+      day1Yt.views = '255회';
+      if(!day1Yt.viewsNote || day1Yt.viewsNote==='12/31 00:09 확인') day1Yt.viewsNote = '12/31 16:50 확인 · 18시간 12분 · 좋아요 2';
+    }
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); localStorage.setItem(SEED_KEY, String(SEED_VERSION)); }catch(e){}
   }
   return arr;
