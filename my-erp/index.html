@@ -114,6 +114,11 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .cal-day.today .cal-num::after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--blue)}
 .cal-chs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 .cal-day .ch{width:13px;height:13px;font-size:8px;border-radius:3.5px}
+@media(max-width:480px){
+  .cal-day{padding:4px 0 5px}
+  .cal-chs{gap:1px}
+  .cal-day .ch{width:12px;height:12px;font-size:7.5px;border-radius:3px}
+}
 @media(min-width:760px){
   .cal-day{min-height:66px;padding:6px 4px;gap:5px;border-radius:12px}
   .cal-num{font-size:13.5px}
