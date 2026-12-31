@@ -657,7 +657,7 @@ const DEFAULT_POSTS = [
   {id:'b2',date:'2026-12-30',ch:'T',chanLabel:'스레드',handle:'@mini___bin',
    title:'겨울 창문 단열 · 외풍 차단 1만 원대 조합 (26.7초, 9:16)',
    how:'직접 업로드(동일 영상 + 단열 조합 본문)',
-   views:'미확인',viewsNote:'',comments:'미확인',commentsNote:'',status:'게시 완료',
+   views:'22회',viewsNote:'12/31 20:46 확인 · 조회한 사람 21명',comments:'미확인',commentsNote:'',status:'게시 완료',
    link:'https://www.threads.net/@mini___bin'},
   {id:'b3',date:'2026-12-30',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
    title:'겨울 창문 단열 · 외풍 차단 1만 원대 조합 (26.7초, 9:16)',
@@ -703,7 +703,12 @@ const DEFAULT_POSTS = [
   {id:'b13',date:'2026-12-31',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
    title:'딸망 1화 v2 — 예쁘다고 찍더니 왜 안 사?',
    how:'YouTube Studio 공개 · AI 사용 예 · 재생목록(딸망) 분리',
-   views:'0회',viewsNote:'12/31 16:50 확인',comments:'1개',commentsNote:'안내형 자작 댓글(고정 아님)',status:'게시 완료',link:'https://youtube.com/shorts/ewl-hkgUgbs'}
+   views:'0회',viewsNote:'12/31 16:50 확인',comments:'1개',commentsNote:'안내형 자작 댓글(고정 아님)',status:'게시 완료',link:'https://youtube.com/shorts/ewl-hkgUgbs'},
+  {id:'b14',date:'2026-12-31',ch:'T',chanLabel:'스레드',handle:'@mini___bin',
+   title:'올해 마지막 밤인데 괜히 거창하게 뭐 하기 귀찮아서 그냥 이불 속임 / 내일 아침 영하 12도라는데 진짜 실화냐 / 다들 감기 조심해',
+   how:'자동(하루 2회 반말 일상글)',
+   views:'0회',viewsNote:'12/31 20:46 확인',comments:'0개',commentsNote:'',status:'게시 완료',
+   link:'https://www.threads.com/@mini___bin/post/DhnJqAjEoUy'}
 ];
 
 const K_EVENTS = [
@@ -862,7 +867,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 6;
+const SEED_VERSION = 7;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -895,6 +900,12 @@ function loadPosts(){
     if(day1Yt && day1Yt.views==='88회'){
       day1Yt.views = '255회';
       if(!day1Yt.viewsNote || day1Yt.viewsNote==='12/31 00:09 확인') day1Yt.viewsNote = '12/31 16:50 확인 · 18시간 12분 · 좋아요 2';
+    }
+    // v7: 1일차 창문 단열 스레드 조회수 최신화 — 기본값(미확인)을 그대로 둔 저장분만 갱신, 직접 수정값은 보존
+    const day1Th = arr.filter(function(x){ return x.id==='b2'; })[0];
+    if(day1Th && day1Th.views==='미확인'){
+      day1Th.views = '22회';
+      day1Th.viewsNote = '12/31 20:46 확인 · 조회한 사람 21명';
     }
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); localStorage.setItem(SEED_KEY, String(SEED_VERSION)); }catch(e){}
   }
