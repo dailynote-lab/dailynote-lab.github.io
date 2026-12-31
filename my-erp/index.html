@@ -16,7 +16,7 @@
   --key:#111214;--on-key:#FFFFFF;
   --green:#16A34A;--green-bg:#EBF9F0;--amber:#B45309;--amber-bg:#FEF3C7;--red:#DC2626;--red-bg:#FDECEC;
   --blue:#2563EB;--blue-bg:#E8F0FE;--purple:#7C3AED;--purple-bg:#F1EAFE;
-  --i-fg:#BE185D;--i-bg:#FCE7F3;--t-fg:#111214;--t-bg:#E9EBEF;--y-fg:#DC2626;--y-bg:#FEE2E2;--k-fg:#C2410C;--k-bg:#FFEDD5;--b-fg:#0F766E;--b-bg:#CCFBF1;
+  --i:#db2777;--i-bg:#fce7f3;--i-solid:#db2777;--t:#111827;--t-bg:#e5e7eb;--t-solid:#111827;--y:#dc2626;--y-bg:#fee2e2;--y-solid:#dc2626;--k:#d97706;--k-bg:#fef3c7;--k-solid:#d97706;--b:#2563eb;--b-bg:#dbeafe;--b-solid:#2563eb;--p:#7c3aed;--p-bg:#ede9fe;--p-solid:#7c3aed;--none-bg:#f3f4f6;--none-fg:#9ca3af;
   --shadow:0 1px 2px rgba(17,18,20,.04),0 6px 18px rgba(17,18,20,.04);
 }
 @media(prefers-color-scheme:dark){
@@ -26,7 +26,7 @@
     --key:#F4F5F7;--on-key:#111214;
     --green:#4ADE80;--green-bg:rgba(74,222,128,.14);--amber:#FBBF24;--amber-bg:rgba(251,191,36,.14);--red:#F87171;--red-bg:rgba(248,113,113,.14);
     --blue:#60A5FA;--blue-bg:rgba(96,165,250,.15);--purple:#C4B5FD;--purple-bg:rgba(167,139,250,.16);
-    --i-fg:#F9A8D4;--i-bg:rgba(244,114,182,.16);--t-fg:#F4F5F7;--t-bg:rgba(255,255,255,.12);--y-fg:#FCA5A5;--y-bg:rgba(248,113,113,.16);--k-fg:#FDBA74;--k-bg:rgba(251,146,60,.16);--b-fg:#5EEAD4;--b-bg:rgba(45,212,191,.16);
+    --i:#f472b6;--i-bg:rgba(244,114,182,.16);--i-solid:#db2777;--t:#e5e7eb;--t-bg:rgba(255,255,255,.10);--t-solid:#374151;--y:#f87171;--y-bg:rgba(248,113,113,.16);--y-solid:#dc2626;--k:#fbbf24;--k-bg:rgba(251,191,36,.16);--k-solid:#b45309;--b:#60a5fa;--b-bg:rgba(96,165,250,.16);--b-solid:#2563eb;--p:#a78bfa;--p-bg:rgba(167,139,250,.16);--p-solid:#7c3aed;--none-bg:rgba(255,255,255,.05);--none-fg:#6b7280;
     --shadow:none;
   }
 }
@@ -65,26 +65,28 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .sec-head .note{margin:0}
 .empty{font-size:13.5px;color:var(--quiet);text-align:center;padding:22px 0;line-height:1.6}
 
-/* channel letter chips */
-.ch{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:800;line-height:1;flex:none;letter-spacing:0}
-.ch-I{background:var(--i-bg);color:var(--i-fg)}
-.ch-T{background:var(--t-bg);color:var(--t-fg)}
-.ch-Y{background:var(--y-bg);color:var(--y-fg)}
-.ch-K{background:var(--k-bg);color:var(--k-fg)}
-.ch-B{background:var(--b-bg);color:var(--b-fg)}
+/* channel letter chips — channel = colour, status = fill / solid border / dashed border */
+.ch{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:800;line-height:1;flex:none;letter-spacing:0;border:1.5px solid transparent}
+.ch-I{--ch:var(--i);--ch-bg:var(--i-bg);--ch-solid:var(--i-solid)}
+.ch-T{--ch:var(--t);--ch-bg:var(--t-bg);--ch-solid:var(--t-solid)}
+.ch-Y{--ch:var(--y);--ch-bg:var(--y-bg);--ch-solid:var(--y-solid)}
+.ch-K{--ch:var(--k);--ch-bg:var(--k-bg);--ch-solid:var(--k-solid)}
+.ch-B{--ch:var(--b);--ch-bg:var(--b-bg);--ch-solid:var(--b-solid)}
+.ch-P{--ch:var(--p);--ch-bg:var(--p-bg);--ch-solid:var(--p-solid)}
+.ch.st-done{background:var(--ch-solid);border-color:var(--ch-solid);color:#fff}
+.ch.st-wait{background:var(--card);border:1.5px solid var(--ch);color:var(--ch)}
+.ch.st-plan{background:var(--ch-bg);border:1.5px dashed var(--ch);color:var(--ch)}
+.ch.st-none{background:var(--none-bg);border-color:transparent;color:var(--none-fg)}
 .ch-hub{background:var(--key);color:var(--on-key)}
-.st-done{background:var(--green-bg);color:var(--green)}
-.st-wait{background:var(--amber-bg);color:var(--amber)}
-.st-plan{background:var(--blue-bg);color:var(--blue)}
-.st-none{background:var(--fill);color:var(--faint);opacity:.55}
 
-.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.b-done{background:var(--green-bg);color:var(--green)}
-.b-wait{background:var(--amber-bg);color:var(--amber)}
-.b-run{background:var(--blue-bg);color:var(--blue)}
-.b-info{background:var(--purple-bg);color:var(--purple)}
-.b-alert{background:var(--red-bg);color:var(--red)}
-.b-todo{background:var(--fill);color:var(--quiet)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1.5px solid transparent}
+.b-done{background:var(--key);color:var(--on-key);border-color:var(--key)}
+.b-wait{background:var(--card);color:var(--text);border-color:var(--text)}
+.b-run{background:var(--card);color:var(--quiet);border:1.5px dashed var(--faint)}
+.b-hold{background:var(--p-solid);color:#fff;border-color:var(--p-solid)}
+.b-info{background:var(--card);color:var(--quiet);border-color:var(--line)}
+.b-alert{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.b-todo{background:var(--fill);color:var(--quiet);border-color:var(--line)}
 
 .btn{appearance:none;border:0;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:700;background:var(--fill);color:var(--text);cursor:pointer;text-decoration:none;transition:transform 120ms ease-out;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -96,10 +98,11 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .month-bar{display:flex;gap:8px;margin-bottom:12px}
 .month-btn{appearance:none;border:0;background:var(--fill);color:var(--quiet);font-family:inherit;font-size:13.5px;font-weight:700;height:38px;padding:0 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .month-btn[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--quiet);margin-bottom:10px;line-height:1.4;align-items:center}
-.legend .lg-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.legend .ch{width:15px;height:15px;font-size:8.5px;border-radius:4px}
-.legend .lg-names{flex-basis:100%;color:var(--faint);margin-top:1px}
+.legend{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.lg-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:11.5px;color:var(--quiet);line-height:1.3}
+.lg-cap{font-size:10.5px;font-weight:800;color:var(--faint);letter-spacing:.03em;min-width:26px}
+.lg-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:700}
+.legend .ch{width:16px;height:16px;font-size:9px;border-radius:4.5px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 @media(min-width:760px){.cal-grid{gap:6px}}
 .cal-dow{text-align:center;font-size:11.5px;font-weight:700;color:var(--faint);padding:2px 0 5px}
@@ -117,7 +120,7 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 @media(max-width:480px){
   .cal-day{padding:4px 0 5px}
   .cal-chs{gap:1px}
-  .cal-day .ch{width:12px;height:12px;font-size:7.5px;border-radius:3px}
+  .cal-day .ch{width:13px;height:13px;font-size:8px;border-radius:3.5px}
 }
 @media(min-width:760px){
   .cal-day{min-height:66px;padding:6px 4px;gap:5px;border-radius:12px}
@@ -127,16 +130,24 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 }
 .month-items{margin-top:12px}
 .mi-head{font-size:12.5px;font-weight:700;color:var(--quiet);margin-bottom:6px}
-.mi-row{width:100%;appearance:none;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;margin-bottom:6px;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mi-title{font-size:13.5px;font-weight:600;line-height:1.4;min-width:0}
+.mi-row{width:100%;appearance:none;border:0;background:var(--fill);border-radius:12px;padding:10px 12px 10px 18px;margin-bottom:6px;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.mi-row::before{content:"";position:absolute;left:6px;top:9px;bottom:9px;width:3.5px;border-radius:3px;background:var(--bar,transparent)}
+.mi-chs{display:inline-flex;gap:1.5px;flex:none}
+.mi-title{flex:1;font-size:13.5px;font-weight:700;line-height:1.4;min-width:0}
 .mi-row .badge{flex:none}
+.mi-note{font-size:12px;font-weight:700;line-height:1.45;color:var(--p);background:var(--p-bg);border-radius:9px;padding:7px 10px;margin-top:4px}
+.bar-I{--bar:var(--i)}.bar-T{--bar:var(--t)}.bar-Y{--bar:var(--y)}.bar-K{--bar:var(--k)}.bar-B{--bar:var(--b)}.bar-P{--bar:var(--p)}
+.bar-ALL{--bar:linear-gradient(180deg,var(--i) 0 34%,var(--t) 34% 67%,var(--y) 67% 100%)}
 
 /* day detail */
 .dd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .dd-date{font-size:17px;font-weight:800;letter-spacing:-.01em}
 .dd-sub{font-size:12.5px;color:var(--quiet);margin-top:2px}
-.d-item{padding:12px 0;border-top:1px solid var(--line)}
+.d-item{position:relative;padding:12px 0 12px 13px;border-top:1px solid var(--line)}
+.d-item::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--bar,transparent)}
 .dd-head + .d-item{border-top:0;padding-top:4px}
+.dd-head + .d-item::before{top:4px}
+.d-sep{font-size:12px;font-weight:700;line-height:1.45;color:var(--p);background:var(--p-bg);border-radius:8px;padding:5px 8px;margin-bottom:8px}
 .d-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .d-chs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12.5px;min-width:0}
 .d-chan{font-weight:700}
@@ -155,8 +166,14 @@ h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 /* chips & post list */
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;min-width:0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{appearance:none;border:0;background:var(--fill);color:var(--quiet);font-family:inherit;font-size:13px;font-weight:700;height:36px;padding:0 14px;border-radius:999px;white-space:nowrap;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.chip{appearance:none;border:1.5px solid transparent;background:var(--fill);color:var(--quiet);font-family:inherit;font-size:13px;font-weight:800;height:36px;padding:0 14px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key);border-color:var(--key)}
+.chip.f-I{--ch:var(--i);--ch-bg:var(--i-bg);--ch-solid:var(--i-solid)}
+.chip.f-T{--ch:var(--t);--ch-bg:var(--t-bg);--ch-solid:var(--t-solid)}
+.chip.f-Y{--ch:var(--y);--ch-bg:var(--y-bg);--ch-solid:var(--y-solid)}
+.chip.f-P{--ch:var(--p);--ch-bg:var(--p-bg);--ch-solid:var(--p-solid)}
+.chip.f-I[aria-pressed="false"],.chip.f-T[aria-pressed="false"],.chip.f-Y[aria-pressed="false"],.chip.f-P[aria-pressed="false"]{background:var(--ch-bg);color:var(--ch);border-color:var(--ch)}
+.chip.f-I[aria-pressed="true"],.chip.f-T[aria-pressed="true"],.chip.f-Y[aria-pressed="true"],.chip.f-P[aria-pressed="true"]{background:var(--ch-solid);color:#fff;border-color:var(--ch-solid)}
 
 .table-wrap{overflow-x:auto}
 table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px}
@@ -167,6 +184,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 .ch-line{display:flex;gap:3px;margin-bottom:4px}
 .ch-label{font-size:13px;font-weight:700;line-height:1.35}
 .ch-handle{font-size:11.5px;color:var(--faint);margin-top:1px}
+.ch-hold{margin-top:4px}
 .t-title{font-weight:700;line-height:1.45}
 .t-how{color:var(--quiet);line-height:1.5;font-size:13px}
 .cell-edit{appearance:none;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:13.5px;font-weight:700;padding:4px 6px;margin:-4px -6px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:left;min-height:30px;line-height:1.3}
@@ -177,6 +195,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 
 .card-list{display:none}
 .p-card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.p-card.p-hold{border-color:var(--p);border-left:4px solid var(--p)}
 .pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .pc-date{font-size:12.5px;font-weight:700;color:var(--quiet)}
 .pc-ch{display:flex;align-items:center;gap:5px;margin-bottom:6px;font-size:12.5px;flex-wrap:wrap}
@@ -326,7 +345,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
   <!-- 1. 월·일별 현황 -->
   <section class="panel active" id="panel-cal">
     <div class="hero">
-      <div class="hero-sub">미니빈 전 채널 통합 현황 · 인스타 · 스레드 · 유튜브 · 크몽 · 블로그</div>
+      <div class="hero-sub">미니빈 전 채널 통합 현황 · 인스타 · 스레드 · 유튜브 · 크몽 · 블로그 · 보관(2호)</div>
       <div class="kpis">
         <div class="kpi"><div class="kpi-val" id="kpi-pub">3건 / 1일차</div><div class="kpi-lbl">게시 완료</div></div>
         <div class="kpi"><div class="kpi-val" id="kpi-views">88회+</div><div class="kpi-lbl">유튜브 조회수</div></div>
@@ -340,12 +359,23 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
         <button type="button" class="month-btn" data-month="2026-12" aria-pressed="true">2026년 12월</button>
         <button type="button" class="month-btn" data-month="2027-01" aria-pressed="false">2027년 1월</button>
       </div>
-      <div class="legend">
-        <span class="lg-item"><span class="ch st-done">I</span>게시·완료</span>
-        <span class="lg-item"><span class="ch st-wait">T</span>준비·대기·심사</span>
-        <span class="lg-item"><span class="ch st-plan">Y</span>예정·다음 단계</span>
-        <span class="lg-item"><span class="ch st-none">K</span>내역 없음</span>
-        <span class="lg-names">I 인스타 · T 스레드 · Y 유튜브 · K 크몽 · B 블로그 — 날짜를 누르면 그날 내역이 아래에 표시됩니다.</span>
+      <div class="legend" aria-label="채널 색상·상태 범례">
+        <div class="lg-row">
+          <span class="lg-cap">채널</span>
+          <span class="lg-item"><span class="ch ch-I st-done">I</span>인스타</span>
+          <span class="lg-item"><span class="ch ch-T st-done">T</span>스레드</span>
+          <span class="lg-item"><span class="ch ch-Y st-done">Y</span>유튜브</span>
+          <span class="lg-item"><span class="ch ch-K st-done">K</span>크몽</span>
+          <span class="lg-item"><span class="ch ch-B st-done">B</span>블로그</span>
+          <span class="lg-item"><span class="ch ch-P st-done">P</span>보관·2호(딸망)</span>
+        </div>
+        <div class="lg-row">
+          <span class="lg-cap">상태</span>
+          <span class="lg-item"><span class="ch ch-I st-done">I</span>게시·완료</span>
+          <span class="lg-item"><span class="ch ch-I st-wait">I</span>심사·대기·준비</span>
+          <span class="lg-item"><span class="ch ch-I st-plan">I</span>예정·예상</span>
+          <span class="lg-item"><span class="ch ch-I st-none">I</span>내역 없음</span>
+        </div>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="month-items" id="month-items"></div>
@@ -562,6 +592,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
             <option value="T">스레드</option>
             <option value="Y">유튜브</option>
             <option value="ALL">3채널 공통</option>
+            <option value="P">보관 · 2호(딸망)</option>
           </select>
         </label>
         <label class="field"><span>상태</span>
@@ -571,6 +602,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
             <option>예정</option>
             <option>기획 완료</option>
             <option>콘티 대기</option>
+            <option>보관</option>
           </select>
         </label>
       </div>
@@ -648,7 +680,11 @@ const DEFAULT_POSTS = [
   {id:'b11',date:'2027-01-06',ch:'ALL',chanLabel:'3채널 공통 (3분야 · 여행 예정)',handle:'',
    title:'여행 · 설 연휴 숙박 선점 (9:16)',
    how:'게시 예상 · 주간 성과표(조회수·댓글·프로필 클릭) 결산',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''}
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b12',date:'2027-01',ch:'P',chanLabel:'딸망 1화 v2',handle:'',
+   title:'딸망 1화 v2 「예쁘다고 찍더니 왜 안 사?」 (12초 · 9:16)',
+   how:'보관 · 2호 채널 후보 — @mini___bin 메인 1호 피드와 분리. 3대 AI 검증 반영 v2 완성본(12초 9:16 영상 · 3:4 커버 · 1~6화 대본 v2) · 2호 채널을 열면 예약 업로드로 사용',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'보관',link:''}
 ];
 
 const K_EVENTS = [
@@ -733,14 +769,15 @@ const CS_DEFAULT = [
 ];
 
 const CH_KEYS = ['I','T','Y','K','B'];
-const DEFAULT_LABELS = {I:'인스타 릴스', T:'스레드', Y:'유튜브 쇼츠', ALL:'3채널 공통'};
-const DEFAULT_HANDLES = {I:'@mini___bin', T:'@mini___bin', Y:'@minibin_kr', ALL:''};
+const DEFAULT_LABELS = {I:'인스타 릴스', T:'스레드', Y:'유튜브 쇼츠', ALL:'3채널 공통', P:'딸망 1화 v2'};
+const DEFAULT_HANDLES = {I:'@mini___bin', T:'@mini___bin', Y:'@minibin_kr', ALL:'', P:''};
 const MONTHS = {'2026-12':{y:2026,m:11}, '2027-01':{y:2027,m:0}};
 const FILTERS = [
   {key:'all', label:'전체'},
-  {key:'I', label:'인스타'},
-  {key:'T', label:'스레드'},
-  {key:'Y', label:'유튜브'},
+  {key:'I', label:'인스타', ch:'I'},
+  {key:'T', label:'스레드', ch:'T'},
+  {key:'Y', label:'유튜브', ch:'Y'},
+  {key:'P', label:'보관·2호', ch:'P'},
   {key:'done', label:'게시 완료'},
   {key:'pending', label:'대기·예정'}
 ];
@@ -772,7 +809,7 @@ function fmtDate(ds){
   return ds + ' (' + wd + ')';
 }
 function stCls(s){
-  return {'게시 완료':'b-done','대기':'b-wait','예정':'b-run','기획 완료':'b-info','콘티 대기':'b-todo'}[s] || 'b-todo';
+  return {'게시 완료':'b-done','대기':'b-wait','예정':'b-run','기획 완료':'b-info','콘티 대기':'b-todo','보관':'b-hold'}[s] || 'b-todo';
 }
 function snsDotState(status){
   if(status==='게시 완료') return 'done';
@@ -787,7 +824,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 3;
+const SEED_VERSION = 4;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -872,8 +909,8 @@ function channelStatesForDate(ds){
   return res;
 }
 
-const STATE_TITLE = {done:'게시·완료', wait:'준비·대기·심사', plan:'예정·다음 단계', none:'내역 없음'};
-const CH_NAME = {I:'인스타', T:'스레드', Y:'유튜브', K:'크몽', B:'블로그'};
+const STATE_TITLE = {done:'게시·완료', wait:'심사·대기·준비', plan:'예정·예상', none:'내역 없음'};
+const CH_NAME = {I:'인스타', T:'스레드', Y:'유튜브', K:'크몽', B:'블로그', P:'보관·2호(딸망)'};
 
 function renderCalendar(){
   const cfg = MONTHS[activeMonth];
@@ -891,7 +928,7 @@ function renderCalendar(){
     const hasAny = CH_KEYS.some(function(k){ return !!st[k]; });
     const chips = CH_KEYS.map(function(k){
       const s = st[k] || 'none';
-      return '<span class="ch st-' + s + '" title="' + CH_NAME[k] + ': ' + STATE_TITLE[s] + '">' + k + '</span>';
+      return '<span class="ch ch-' + k + ' st-' + s + '" title="' + CH_NAME[k] + ': ' + STATE_TITLE[s] + '">' + k + '</span>';
     }).join('');
     const cls = 'cal-day' + (ds===selectedKey?' sel':'') + (hasAny?' has':'') + (ds===TODAY?' today':'');
     html += '<button type="button" class="' + cls + '" data-date="' + ds + '" aria-pressed="' + (ds===selectedKey) + '">' +
@@ -914,12 +951,22 @@ function renderMonthItems(){
   const items = posts.filter(function(p){ return p.date===activeMonth; });
   if(!items.length){ box.innerHTML=''; return; }
   const parts = activeMonth.split('-');
+  const hasHold = items.some(function(p){ return p.ch==='P'; });
   box.innerHTML = '<div class="mi-head">' + parts[0] + '년 ' + Number(parts[1]) + '월 날짜 미정 항목 ' + items.length + '건</div>' +
     items.map(function(p){
-      return '<button type="button" class="mi-row" data-mk="' + activeMonth + '">' +
-        '<span class="mi-title">' + esc(p.title) + '</span>' +
-        '<span class="badge ' + stCls(p.status) + '">' + esc(p.status) + '</span></button>';
-    }).join('');
+      const state = snsDotState(p.status);
+      const chips = p.ch==='ALL'
+        ? ['I','T','Y'].map(function(c){ return '<span class="ch ch-' + c + ' st-' + state + '">' + c + '</span>'; }).join('')
+        : '<span class="ch ch-' + p.ch + ' st-' + state + '">' + p.ch + '</span>';
+      const badge = p.ch==='P'
+        ? '<span class="badge b-hold">보관 · 2호 채널 후보</span>'
+        : '<span class="badge ' + stCls(p.status) + '">' + esc(p.status) + '</span>';
+      const bar = p.ch==='ALL' ? 'bar-ALL' : 'bar-' + p.ch;
+      return '<button type="button" class="mi-row ' + bar + '" data-mk="' + activeMonth + '">' +
+        '<span class="mi-chs">' + chips + '</span>' +
+        '<span class="mi-title">' + esc(p.title) + '</span>' + badge + '</button>';
+    }).join('') +
+    (hasHold ? '<div class="mi-note">딸망 1화 v2 (보관 · 2호 채널 후보)는 @mini___bin 메인 1호 피드와 분리해 보관 중입니다. 2호 채널을 열면 예약 업로드로 바로 쓸 수 있습니다.</div>' : '');
   box.querySelectorAll('.mi-row').forEach(function(b){
     b.addEventListener('click', function(){
       selectedKey = b.dataset.mk;
@@ -930,15 +977,19 @@ function renderMonthItems(){
 }
 
 function snsDetailItem(p){
+  const state = snsDotState(p.status);
   const chips = p.ch==='ALL'
-    ? ['I','T','Y'].map(function(c){ return '<span class="ch ch-' + c + '">' + c + '</span>'; }).join('')
-    : '<span class="ch ch-' + p.ch + '">' + p.ch + '</span>';
+    ? ['I','T','Y'].map(function(c){ return '<span class="ch ch-' + c + ' st-' + state + '">' + c + '</span>'; }).join('')
+    : '<span class="ch ch-' + p.ch + ' st-' + state + '">' + p.ch + '</span>';
+  const bar = p.ch==='ALL' ? 'bar-ALL' : 'bar-' + p.ch;
   const link = safeUrl(p.link);
-  return '<div class="d-item">' +
+  const isHold = p.ch==='P';
+  return '<div class="d-item ' + bar + '">' +
     '<div class="d-top">' +
-      '<div class="d-chs">' + chips + '<span class="d-chan">' + esc(p.chanLabel||'') + '</span>' + (p.handle?'<span class="d-handle">' + esc(p.handle) + '</span>':'') + '</div>' +
-      '<span class="badge ' + stCls(p.status) + '">' + esc(p.status) + '</span>' +
+      '<div class="d-chs">' + chips + '<span class="d-chan">' + esc(p.chanLabel||'') + '</span>' + (p.handle && !isHold?'<span class="d-handle">' + esc(p.handle) + '</span>':'') + '</div>' +
+      '<span class="badge ' + (isHold ? 'b-hold' : stCls(p.status)) + '">' + (isHold ? '보관 · 2호 채널 후보' : esc(p.status)) + '</span>' +
     '</div>' +
+    (isHold ? '<div class="d-sep">@mini___bin 메인 1호 피드와 분리 — 2호 채널 후보로 보관 중입니다.</div>' : '') +
     '<div class="d-title">' + esc(p.title) + '</div>' +
     (p.how ? '<div class="d-how">' + esc(p.how) + '</div>' : '') +
     (p.status==='게시 완료' || p.views || p.comments ?
@@ -952,9 +1003,9 @@ function snsDetailItem(p){
 
 function kbDetailItem(ch, e){
   const badge = e.state==='done' ? 'b-done' : e.state==='plan' ? 'b-run' : 'b-wait';
-  return '<div class="d-item">' +
+  return '<div class="d-item bar-' + ch + '">' +
     '<div class="d-top">' +
-      '<div class="d-chs"><span class="ch ch-' + ch + '">' + ch + '</span><span class="d-chan">' + (ch==='K'?'크몽':'블로그') + '</span></div>' +
+      '<div class="d-chs"><span class="ch ch-' + ch + ' st-' + (e.state==='done'?'done':e.state==='plan'?'plan':'wait') + '">' + ch + '</span><span class="d-chan">' + (ch==='K'?'크몽':'블로그') + '</span></div>' +
       '<span class="badge ' + badge + '">' + esc(e.label) + '</span>' +
     '</div>' +
     '<div class="d-title">' + esc(e.title) + '</div>' +
@@ -997,7 +1048,8 @@ let activeFilter = 'all';
 function renderChips(){
   const box = document.getElementById('post-chips');
   box.innerHTML = FILTERS.map(function(f){
-    return '<button type="button" class="chip" aria-pressed="' + (f.key===activeFilter) + '" data-f="' + f.key + '">' + f.label + '</button>';
+    const cls = 'chip' + (f.ch ? ' f-' + f.ch : '');
+    return '<button type="button" class="' + cls + '" aria-pressed="' + (f.key===activeFilter) + '" data-f="' + f.key + '">' + f.label + '</button>';
   }).join('');
   box.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
@@ -1011,9 +1063,9 @@ function renderChips(){
 function filteredPosts(){
   return posts.filter(function(p){
     if(activeFilter==='all') return true;
-    if(activeFilter==='I' || activeFilter==='T' || activeFilter==='Y') return p.ch===activeFilter;
+    if(activeFilter==='I' || activeFilter==='T' || activeFilter==='Y' || activeFilter==='P') return p.ch===activeFilter;
     if(activeFilter==='done') return p.status==='게시 완료';
-    if(activeFilter==='pending') return p.status!=='게시 완료';
+    if(activeFilter==='pending') return p.status!=='게시 완료' && p.ch!=='P';
     return true;
   });
 }
@@ -1035,8 +1087,13 @@ function statusInner(p){
     '<span class="badge ' + stCls(p.status) + '">' + esc(p.status) + '</span><span class="pen" aria-hidden="true">✎</span></button>';
 }
 function chChips(p){
-  if(p.ch==='ALL') return ['I','T','Y'].map(function(c){ return '<span class="ch ch-' + c + '">' + c + '</span>'; }).join('');
-  return '<span class="ch ch-' + p.ch + '">' + p.ch + '</span>';
+  const state = snsDotState(p.status);
+  if(p.ch==='ALL') return ['I','T','Y'].map(function(c){ return '<span class="ch ch-' + c + ' st-' + state + '">' + c + '</span>'; }).join('');
+  return '<span class="ch ch-' + p.ch + ' st-' + state + '">' + p.ch + '</span>';
+}
+function chLabelHtml(p){
+  if(p.ch==='P') return '<div class="ch-label">' + esc(p.chanLabel||'') + '</div><div class="ch-hold"><span class="badge b-hold">보관 · 2호 채널 후보</span></div><div class="cell-note">@mini___bin 메인 1호 피드와 분리 보관</div>';
+  return '<div class="ch-label">' + esc(p.chanLabel||'') + '</div>' + (p.handle?'<div class="ch-handle">' + esc(p.handle) + '</div>':'');
 }
 
 function renderPostList(){
@@ -1056,7 +1113,7 @@ function renderPostList(){
       const link = safeUrl(p.link);
       return '<tr>' +
         '<td class="td-date">' + esc(p.date) + '</td>' +
-        '<td><div class="ch-line">' + chChips(p) + '</div><div class="ch-label">' + esc(p.chanLabel||'') + '</div>' + (p.handle?'<div class="ch-handle">' + esc(p.handle) + '</div>':'') + '</td>' +
+        '<td><div class="ch-line">' + chChips(p) + '</div>' + chLabelHtml(p) + '</td>' +
         '<td><div class="t-title">' + esc(p.title) + '</div>' + (link?'<a class="link-out" href="' + esc(link) + '" target="_blank" rel="noopener">링크 열기 ↗</a>':'') + '</td>' +
         '<td class="t-how">' + esc(p.how||'') + '</td>' +
         '<td>' + viewsInner(p) + '</td>' +
@@ -1067,9 +1124,11 @@ function renderPostList(){
 
   cl.innerHTML = list.map(function(p){
     const link = safeUrl(p.link);
-    return '<article class="p-card">' +
+    const isHold = p.ch==='P';
+    return '<article class="p-card' + (isHold ? ' p-hold' : '') + '">' +
       '<div class="pc-top"><div class="pc-date">' + esc(p.date) + '</div>' + statusInner(p) + '</div>' +
-      '<div class="pc-ch">' + chChips(p) + '<span class="pc-chan">' + esc(p.chanLabel||'') + '</span>' + (p.handle?'<span class="pc-handle">' + esc(p.handle) + '</span>':'') + '</div>' +
+      '<div class="pc-ch">' + chChips(p) + '<span class="pc-chan">' + esc(p.chanLabel||'') + '</span>' + (isHold ? '<span class="badge b-hold">보관 · 2호 채널 후보</span>' : '') + (p.handle && !isHold?'<span class="pc-handle">' + esc(p.handle) + '</span>':'') + '</div>' +
+      (isHold ? '<div class="d-sep">@mini___bin 메인 1호 피드와 분리 보관 중입니다.</div>' : '') +
       '<div class="pc-title">' + esc(p.title) + '</div>' +
       (p.how ? '<div class="pc-how">' + esc(p.how) + '</div>' : '') +
       '<div class="pc-metrics">' +
