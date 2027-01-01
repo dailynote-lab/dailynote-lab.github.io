@@ -258,6 +258,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 .prod-title{font-size:14.5px;font-weight:700;line-height:1.4;margin-top:2px}
 .stage-select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--fill);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:7px 10px;cursor:pointer;white-space:nowrap;flex:none;text-align:center}
 .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.price-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .price{background:var(--fill);border-radius:10px;padding:8px 4px;text-align:center}
 .tier{font-size:10px;font-weight:800;color:var(--quiet);letter-spacing:.04em}
 .amt{font-size:13.5px;font-weight:800;margin-top:1px;white-space:nowrap}
@@ -345,7 +346,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 <div class="app">
   <header>
     <h1>미니빈 채널 보드</h1>
-    <div class="stamp">2027-01-01 기준</div>
+    <div class="stamp">2027-01-01 오전 기준</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="보드 탭">
@@ -447,6 +448,22 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
     </div>
 
     <div class="card">
+      <h2>타깃 선팔 현황 · 2027-01-01</h2>
+      <div class="row">
+        <div class="row-top"><div class="row-title">인스타그램 @mini___bin · 1차 타깃 50명 선팔 완료</div><span class="badge b-done">완료</span></div>
+        <div class="row-sub">1차 타깃 50명 · 경고·제한 팝업 0건 · 개인 계정 제외</div>
+      </div>
+      <div class="row">
+        <div class="row-top"><div class="row-title">스레드 @mini___bin · 1차 타깃 50명 선팔 완료</div><span class="badge b-done">완료</span></div>
+        <div class="row-sub">1차 타깃 50명 · 경고·제한 팝업 0건 · 개인 계정 제외</div>
+      </div>
+      <div class="row">
+        <div class="row-top"><div class="row-title">매일 14:30 자동 타깃 선팔</div><span class="badge b-run">가동 중</span></div>
+        <div class="row-sub">인스타 50명 + 스레드 50명 상한 · 개인 계정 제외 · 경고·제한 팝업 시 즉시 중단 · 누적 기록으로 중복 방지</div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>플랫폼별 업로드 규칙 요약</h2>
       <div class="rule">
         <div class="rule-t">공통 세이프존 · y 290~1480px</div>
@@ -481,7 +498,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 
     <div class="card">
       <h2>판매 상품 · 후보</h2>
-      <p class="note">유료 원본(.xlsx·.pdf·.zip·.bas)은 공개 저장소에 올리지 않고 채팅으로만 전달합니다. 아래 버튼은 포트폴리오 미리보기와 3호 웹툴 체험용입니다.</p>
+      <p class="note">유료 원본(.xlsx·.pdf·.zip·.bas)은 공개 저장소에 올리지 않고 채팅으로만 전달합니다. 아래 버튼은 포트폴리오 미리보기와 웹툴 체험용입니다.</p>
       <div id="km-products"></div>
     </div>
 
@@ -526,7 +543,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
       <h2>티스토리 '데일리노트'</h2>
       <div class="stat-grid">
         <div class="stat"><div class="stat-v">28</div><div class="stat-l">공개 글</div></div>
-        <div class="stat"><div class="stat-v">5</div><div class="stat-l">임시저장</div></div>
+        <div class="stat"><div class="stat-v">6</div><div class="stat-l">임시저장</div></div>
         <div class="stat"><div class="stat-v">1</div><div class="stat-l">로컬 대기 초안</div></div>
       </div>
       <div class="row">
@@ -534,12 +551,16 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
         <div class="row-sub">12/29·12/31 동시 공개 발행 · 공개 글 26 → 28건 · 기존 임시저장 5건 그대로 보존</div>
       </div>
       <div class="row">
+        <div class="row-top"><div class="row-title">1/1 2027년 국가건강검진 대상자 총정리 · 홀수년생 항목과 흉부 X선 50세 개편</div><span class="badge b-wait">발행 대기</span></div>
+        <div class="row-sub">생활 · 건강 꿀팁 · 비공개 임시저장 완료 · 임시저장 5 → 6건 · 공개 28건 유지 · 공개 발행 확인 대기</div>
+      </div>
+      <div class="row">
         <div class="row-top"><div class="row-title">12/30 겨울철 가습기 초안</div><span class="badge b-wait">발행 대기</span></div>
         <div class="row-sub">원고·썸네일 로컬 준비 완료 · 다음 발행 차례 대기 (1건)</div>
       </div>
       <div class="row">
         <div class="row-top"><div class="row-title">운영 원칙 · 애드센스 승인 전 제휴 링크 금지 유지</div><span class="badge b-info">유지</span></div>
-        <div class="row-sub">임시저장 5건은 손대지 않고 그대로 보존</div>
+        <div class="row-sub">기존 임시저장 5건 그대로 보존 + 1/1 새 초안 1건 추가 (총 6건)</div>
       </div>
     </div>
 
@@ -556,6 +577,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
       <div class="rt"><div class="rt-time">08:30 · 15:50<br><span class="rt-day">평일</span></div><div class="rt-body"><div class="rt-t">주식 시황 브리핑</div><div class="rt-d">메일 전용 발송 · 채팅 무알림</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">월~토 09:00</div><div class="rt-body"><div class="rt-t">데일리노트 초안 작성 · 임시저장</div><div class="rt-d">발행은 확인 후 진행</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">매일 10:00</div><div class="rt-body"><div class="rt-t">3대 AI(Claude·Gemini·ChatGPT) 수익화 전략 회의</div><div class="rt-d">매일 각 AI 3문항 이상 교차 검증</div></div><span class="badge b-done">가동 중</span></div>
+      <div class="rt"><div class="rt-time">매일 14:30</div><div class="rt-body"><div class="rt-t">미니빈 인스타·스레드 타깃 선팔 (각 50명)</div><div class="rt-d">개인 계정 제외 · 경고·제한 팝업 시 즉시 중단 · 누적 기록으로 중복 방지</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">매일 18:00</div><div class="rt-body"><div class="rt-t">건안기·건안산기 CBT 문제 출제</div><div class="rt-d">2027-01-18 원서접수 알림</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">매일 19:00</div><div class="rt-body"><div class="rt-t">미니빈 쇼핑 제휴 4분야 순환 준비</div><div class="rt-d">생활용품 → 뷰티 → 여행 → 가전·IT (+ 계절 선점 쇼츠)</div></div><span class="badge b-done">가동 중</span></div>
     </div>
@@ -721,12 +743,14 @@ const K_EVENTS = [
    detail:'1026087 악성리뷰 대응 문구 100종 · 1026139 A4 사진대지 자동 엑셀 · 포트폴리오 383289·383322 (12/30 제출, 영업일 최대 7일)'},
   {date:'2026-12-31',state:'done',label:'패키지 완성',title:'상품 2 매크로(VBA) 옵션 D·E·설명서 완성',
    detail:'옵션 D VBA 매크로(.bas 4종) + 초보자 설명서 +30,000원(실수령 23,499원) · 옵션 E 구매자 양식 시트·셀 매핑 세팅 +50,000원(실수령 39,165원) · 정적 점검 0건 · PC Excel 실기 테스트 후 심사 승인 시 등록'},
-  {date:'2026-12-31',state:'plan',label:'검수·정비 예정',title:'3호 공사 전공정 HTML 웹툴 인쇄 미리보기 검수 · 크몽 연락 가능 시간 09~23 정비',
-   detail:'index.html 68KB · 위험요인 70개·예방대책 138개·A4 인쇄 · 브라우저 인쇄 미리보기 검수 → 등록 패키지 최종 확인 · 크몽 프로필 연락 가능 시간 10~18 → 자동응답과 같은 09~23으로 정비'},
-  {date:'2027-01-01',state:'wait',label:'심사 대기',title:'상품 1(1026087) · 상품 2(1026139) · 포트폴리오 2건 심사 대기 모니터링',
-   detail:'12/30 제출 · 영업일 최대 7일 · 신정 휴일이라 심사 진행 없음'},
-  {date:'2027-01-02',state:'plan',label:'등록 제출 예정',title:'3호 공사 전공정 HTML 웹툴 크몽 등록 제출 예상',
-   detail:'10개 공사 전공정 선택형 웹툴 · STD·DLX·PRM 3단 구성 · 등록 패키지 완성 · 12/31 인쇄 미리보기 검수 후 제출'},
+  {date:'2026-12-31',state:'done',label:'3호 엔진 완성',title:'3호 사진대지 5초 검수 엔진 · 프로토타입·샘플·등록 원고 완료',
+   detail:'원청 .xlsx 1:1 슬롯 매핑 + 반려 7대 사유 5초 자동 검수 · 100% 오프라인 단일 HTML · 샘플 .xlsx·검수리포트 완성 · 최하가 S 1.9만 / M 4.9만 / L 9.9만 / XL 19.9만 (리뷰 5건 후 정상가 전환)'},
+  {date:'2026-12-31',state:'plan',label:'정비 예정',title:'크몽 연락 가능 시간 09~23 정비',
+   detail:'크몽 프로필 연락 가능 시간 10~18 → 자동응답과 같은 09~23으로 일치화 필요'},
+  {date:'2027-01-01',state:'wait',label:'심사·등록 대기',title:'상품 1(1026087) · 상품 2(1026139) · 포트폴리오 2건 심사 대기 · 3호 사진대지 5초 검수 엔진 등록 대기',
+   detail:'상품 1·2는 12/30 제출 · 영업일 최대 7일 · 신정 휴일이라 심사 진행 없음 · 3호는 PC MS Excel 개봉 확인 후 크몽 등록'},
+  {date:'2027-01-02',state:'plan',label:'등록 제출 예정',title:'3호 사진대지 5초 검수 엔진 · PC MS Excel 개봉 확인 후 크몽 등록',
+   detail:'S 19,000 / M 49,000 / L 99,000 / XL 199,000원 · 실수령 14,883 / 38,382 / 77,547 / 155,877원 · 리뷰 5건 후 정상가 39,000 / 99,000 / 199,000 / 390,000원 전환 · 프로토타입·샘플 .xlsx·등록 원고 완성'},
   {date:'2027-01-03',state:'plan',label:'점검 예정',title:'1~2주차 리뷰 방어 · 사진대지 CS FAQ 점검',
    detail:'악성리뷰 대응 상품의 리뷰 방어 문안과 사진대지 CS FAQ를 예상 문의 흐름 기준으로 미리 점검'},
   {date:'2027-01-04',state:'wait',label:'심사 경과 확인',title:'영업일 기준 심사 경과 3일차 확인',
@@ -742,6 +766,8 @@ const B_EVENTS = [
    detail:'원고·썸네일 로컬 준비 완료 · 다음 발행 차례 대기'},
   {date:'2026-12-31',state:'done',label:'게시 완료',title:'데일리노트 12/29 연금저축·IRP + 12/31 무료 AI 영상 생성기 비교 발행',
    detail:'공개 글 26 → 28건 (12/29·12/31 동시 공개) · 임시저장 5건 그대로 보존'},
+  {date:'2027-01-01',state:'wait',label:'임시저장 완료',title:'데일리노트 1/1 「2027년 국가건강검진 대상자 총정리」 임시저장 완료 · 발행 대기',
+   detail:'생활 · 건강 꿀팁 · 비공개 임시저장 5 → 6건 · 공개 28건 유지 · 공개 발행 확인 대기'},
   {date:'2027-01-01',state:'plan',label:'발행 검토 예정',title:'12/30 겨울철 가습기 초안 발행 검토 (신정 휴일)',
    detail:'원고·썸네일 로컬 준비 완료 · 휴일이라 발행 여부만 검토'},
   {date:'2027-01-02',state:'plan',label:'정기 초안 예정',title:'데일리노트 정기 초안 (월~토 09:00)',
@@ -781,15 +807,25 @@ const KM_PRODUCTS = [
      {name:'매크로 설치 설명서 (초보자용)', tag:'옵션 D 설명서 · 채팅 전달 완료', ok:true}
    ],
    note:'12/30 제출 · 영업일 최대 7일 심사 · 업셀 3종(+2만/+5만/+3만 원) 준비 완료'},
-  {id:'p3',code:'3호 후보 · 제작 완료',title:'10개 공사 전공정 통합 HTML 웹툴 MVP',defaultStage:'제작',
+  {id:'p3',code:'3호 · 사진대지 5초 검수 엔진',title:'사진대지 5초 검수 엔진 (원청 .xlsx 1:1 매핑 + 반려 7대 사유 자동 검수)',defaultStage:'제작',
+   tiers:[['S','19,000원','14,883원'],['M','49,000원','38,382원'],['L','99,000원','77,547원'],['XL','199,000원','155,877원']],
+   checklist:[
+     {name:'사진대지 5초 검수 엔진 (100% 오프라인 단일 HTML · 2.83MB)', tag:'프로토타입 완성 · 채팅 전달 완료', ok:true},
+     {name:'사진대지_검수완료_샘플.xlsx', tag:'샘플 결과물 · 채팅 전달 완료', ok:true},
+     {name:'검수리포트_샘플.html', tag:'샘플 리포트 · 채팅 전달 완료', ok:true},
+     {name:'크몽 등록 원고 · S/M/L/XL 최하가 가격표', tag:'등록 원고 완성 · 리뷰 5건 후 정상가 전환', ok:true},
+     {name:'PC MS Excel 개봉·인쇄 미리보기 확인', tag:'사용자 확인 대기', ok:false}
+   ],
+   note:'원청 .xlsx 1:1 슬롯 매핑 · 기성기간 밖 날짜·중복 사진 해시·전중후 누락 등 반려 7대 사유 5초 검출 · 리뷰 5건 후 정상가 39,000 / 99,000 / 199,000 / 390,000원 전환 · PC MS Excel 개봉 확인 후 크몽 등록 대기'},
+  {id:'p4',code:'웹툴 후보 · 보관',title:'10개 공사 전공정 통합 HTML 웹툴 MVP',defaultStage:'기획',
    tiers:[['STD','90,000원','70,497원'],['DLX','190,000원','148,827원'],['PRM','350,000원','274,155원']],
    preview:{href:'./tools/safety-webtool.html', label:'웹툴 직접 써 보기', hint:'새 창으로 열려 10개 공정·TBM·A4 인쇄 직접 테스트 가능!'},
    checklist:[
      {name:'10개 공사 전공정 HTML 웹툴 (index.html 68KB)', tag:'공개 체험판 · tools/safety-webtool.html', ok:true},
      {name:'사용 안내 1장', tag:'등록 패키지 포함 예정', ok:false},
-     {name:'크몽 등록 원고 · 3단 가격', tag:'완성 · 1/2 등록 제출 예정', ok:false}
+     {name:'크몽 등록 원고 · 3단 가격', tag:'보관 · 3호는 사진대지 5초 검수 엔진으로 전환', ok:false}
    ],
-   note:'index.html 68KB · 위험요인 70개·예방대책 138개·A4 인쇄 · 크몽 등록 패키지 완성 · 브라우저 인쇄 미리보기 검수 후 등록 대기'}
+   note:'3호 웹툴 v2 재제작 중단 · 벤치마크 후 3호는 사진대지 5초 검수 엔진으로 전환 · 체험 링크는 유지'}
 ];
 const KM_STAGES = ['기획','제작','심사 대기','승인 완료','판매 중'];
 
@@ -872,7 +908,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 8;
+const SEED_VERSION = 9;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -1442,7 +1478,7 @@ function renderKmProducts(){
         '<div><div class="prod-id">' + esc(p.code) + '</div><div class="prod-title">' + esc(p.title) + '</div></div>' +
         '<select class="stage-select" data-pid="' + p.id + '" aria-label="' + esc(p.code) + ' 진행 단계">' + opts + '</select>' +
       '</div>' +
-      '<div class="price-grid">' + tiers + '</div>' +
+      '<div class="price-grid' + (p.tiers.length===4?' four':'') + '">' + tiers + '</div>' +
       '<div class="prod-note">' + esc(p.note) + '</div>' +
       action + checklist +
       (p.options ? '<div class="opt-head">추가 옵션 · VBA 매크로 (수수료 21.67% 차감 실수령 기준)</div>' +
