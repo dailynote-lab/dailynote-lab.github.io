@@ -710,7 +710,7 @@ const DEFAULT_POSTS = [
   {id:'b2',date:'2026-12-30',ch:'T',chanLabel:'스레드',handle:'@mini___bin',
    title:'겨울 창문 단열 · 외풍 차단 1만 원대 조합 (26.7초, 9:16)',
    how:'직접 업로드(동일 영상 + 단열 조합 본문)',
-   views:'22회',viewsNote:'12/31 20:46 확인 · 조회한 사람 21명',comments:'미확인',commentsNote:'',status:'게시 완료',
+   views:'22회(개별)',viewsNote:'개별 글 12/31 20:46 확인 · 조회한 사람 21명 / 계정 전체 30일 인사이트 1/1 11:29 확인 · 조회수 31 · 조회한 사람 28명',comments:'미확인',commentsNote:'',status:'게시 완료',
    link:'https://www.threads.net/@mini___bin'},
   {id:'b3',date:'2026-12-30',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
    title:'겨울 창문 단열 · 외풍 차단 1만 원대 조합 (26.7초, 9:16)',
@@ -766,7 +766,12 @@ const DEFAULT_POSTS = [
   {id:'b15',date:'2027-01-01',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
    title:'모니터 받침대 사기 전 하중·깊이 3초 체크 #shorts (19.1초, 9:16)',
    how:'YouTube Studio 공개(1/1 05:09) · AI 사용 예 · 설명란 4종 가격·품번·대가성 문구 · 일반 미니빈 쇼츠 피드(딸망 재생목록 제외) · 대가성 문구 맨 앞 자작 댓글 1건',
-   views:'1회',viewsNote:'1/1 05:10 확인 · 공개 직후',comments:'1개',commentsNote:'대가성 문구 맨 앞 자작 댓글(고정은 고급 기능 인증 필요)',status:'게시 완료',link:'https://youtube.com/shorts/VJoo8Dn7KZM'}
+   views:'1회',viewsNote:'1/1 05:10 확인 · 공개 직후',comments:'1개',commentsNote:'대가성 문구 맨 앞 자작 댓글(고정은 고급 기능 인증 필요)',status:'게시 완료',link:'https://youtube.com/shorts/VJoo8Dn7KZM'},
+  {id:'b16',date:'2027-01-01',ch:'T',chanLabel:'스레드',handle:'@mini___bin',
+   title:'새해 첫날 컵라면 일상글 — 새해 첫날인데 딱히 뭐 한 것도 없이 벌써 점심 다 돼가네 / 떡국 끓여 먹으려다가 설거지 생각나서 그냥 대충 컵라면 때움 / 올해도 그냥 무난하게만 지나갔으면',
+   how:'자동(하루 2회 반말 일상글 · 1/1 11:29 게시)',
+   views:'미확인',viewsNote:'1/1 11:29 게시 직후 · 개별 글 조회수 미표시',comments:'0개',commentsNote:'게시 직후 답글 없음',status:'게시 완료',
+   link:'https://www.threads.com/@mini___bin/post/DhouxkWAAuq'}
 ];
 
 const K_EVENTS = [
@@ -942,7 +947,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 10;
+const SEED_VERSION = 11;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -981,6 +986,12 @@ function loadPosts(){
     if(day1Th && day1Th.views==='미확인'){
       day1Th.views = '22회';
       day1Th.viewsNote = '12/31 20:46 확인 · 조회한 사람 21명';
+    }
+    // v11: 1일차 스레드 조회수 표기를 개별 글·계정 전체 구분으로 보완 — 이전 기본값을 그대로 둔 저장분만 갱신, 직접 수정값은 보존
+    const day1ThV11 = arr.filter(function(x){ return x.id==='b2'; })[0];
+    if(day1ThV11 && day1ThV11.views==='22회' && day1ThV11.viewsNote==='12/31 20:46 확인 · 조회한 사람 21명'){
+      day1ThV11.views = '22회(개별)';
+      day1ThV11.viewsNote = '개별 글 12/31 20:46 확인 · 조회한 사람 21명 / 계정 전체 30일 인사이트 1/1 11:29 확인 · 조회수 31 · 조회한 사람 28명';
     }
     // v8: 4일차 데스크용품 인스타 릴스·유튜브 쇼츠 게시 완료 반영 — 예정 기본값을 그대로 둔 저장분만 갱신, 직접 수정값은 보존
     const day4Ig = arr.filter(function(x){ return x.id==='b6'; })[0];
