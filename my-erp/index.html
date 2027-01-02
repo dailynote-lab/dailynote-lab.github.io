@@ -371,8 +371,8 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
 
     <div class="card">
       <div class="month-bar" role="group" aria-label="월 선택">
-        <button type="button" class="month-btn" data-month="2026-12" aria-pressed="true">2026년 12월</button>
-        <button type="button" class="month-btn" data-month="2027-01" aria-pressed="false">2027년 1월</button>
+        <button type="button" class="month-btn" data-month="2026-12" aria-pressed="false">2026년 12월</button>
+        <button type="button" class="month-btn" data-month="2027-01" aria-pressed="true">2027년 1월</button>
       </div>
       <div class="legend" aria-label="채널 색상·상태 범례">
         <div class="lg-row">
@@ -702,7 +702,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
       <button type="button" class="icon-btn" id="pm-close" aria-label="닫기">✕</button>
     </div>
     <form id="pm-form">
-      <label class="field"><span>날짜 (YYYY-MM-DD, 월 단위는 2027-01)</span><input id="pm-date" type="text" required placeholder="2026-12-31"></label>
+      <label class="field"><span>날짜 (YYYY-MM-DD, 월 단위는 2027-01)</span><input id="pm-date" type="text" required placeholder="2027-01-02"></label>
       <div class="field-row">
         <label class="field"><span>채널</span>
           <select id="pm-channel">
@@ -1151,8 +1151,8 @@ function renderKpis(){
 }
 
 /* ---------- calendar ---------- */
-let activeMonth = '2026-12';
-let selectedKey = '2026-12-30';
+let activeMonth = '2027-01';
+let selectedKey = TODAY;
 
 function channelStatesForDate(ds){
   const res = {I:null, T:null, Y:null, K:null, B:null};
