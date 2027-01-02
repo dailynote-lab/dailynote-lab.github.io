@@ -468,16 +468,16 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
         <div class="row-sub">인스타 50명 + 스레드 50명 상한 · 개인 계정 제외 · 경고·제한 팝업 시 즉시 중단 · 누적 기록으로 중복 방지</div>
       </div>
       <div class="row">
-        <div class="row-top"><div class="row-title">나민테이블 @namin_table · 매일 15:00 음식·맛집 타깃 선팔 (2027-01-02 개설)</div><span class="badge b-run">가동 중</span></div>
-        <div class="row-sub">신규 계정 워밍업: 1~7일차 하루 15~20명 → 8~14일차 30명 → 15일차 후 50명 · @namin_table 계정 전환 시에만 실행 · 경고 시 즉시 중단</div>
+        <div class="row-top"><div class="row-title">나민테이블 @namin_table · 매일 15:00 음식·맛집 타깃 선팔 20명 고정 (2027-01-02 개설)</div><span class="badge b-run">가동 중</span></div>
+        <div class="row-sub">매일 20명 고정 · @namin_table 계정 전환 시에만 실행 · 사람 얼굴 0건 원칙 · 경고 시 즉시 중단</div>
       </div>
     </div>
 
     <div class="card">
       <h2>플랫폼별 업로드 규칙 요약</h2>
       <div class="rule">
-        <div class="rule-t">채널 분리 원칙 (2027-01-01 확정)</div>
-        <div class="rule-d">인스타 @mini___bin = 「딸망」·캐릭터 스토리 전담 · 유튜브 @minibin_kr = 쇼핑·비교 정보형 쇼츠 전담 · 하루 1개 원칙. 음식·여행 릴스는 별도 계정 @namin_table(나민테이블)로 올리고 사람 얼굴은 나오지 않게 합니다.</div>
+        <div class="rule-t">3채널 역할 분리 (2027-01-02 확정)</div>
+        <div class="rule-d">유튜브 @minibin_kr = 쇼핑·비교 정보형 쇼츠 전담(올리브영·설날 선물세트·데스크용품·살림템) · 인스타 @mini___bin = 드라마·스토리 릴스 전담(「딸망」 시리즈 등 · 해시태그 5개 상한 · AI 라벨 ON) · 인스타 @namin_table(나민테이블) = 음식·요식 릴스 전담(발리·국내 맛집 숏츠 · 사람·얼굴 0건 · 매일 15:00 선팔 20명 고정). 채널별 하루 1개 원칙.</div>
       </div>
       <div class="rule">
         <div class="rule-t">공통 세이프존 · y 290~1480px</div>
@@ -652,7 +652,7 @@ table.posts{width:100%;border-collapse:collapse;min-width:820px;font-size:13.5px
       <div class="rt"><div class="rt-time">매일 15:00</div><div class="rt-body"><div class="rt-t">나민테이블 @namin_table 인스타 타깃 선팔</div><div class="rt-d">신규 계정 워밍업 첫 주 15~20명 → 50명 · @namin_table 계정 전환 시에만 실행</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">매일 18:00</div><div class="rt-body"><div class="rt-t">나민로그 발리 연재 준비 (2편~ · 저녁 6시 확인 카드)</div><div class="rt-d">모자이크 사진 위주 + 짧은 느낌 · 네이버 SEO·해시태그 15개 · 발행은 사용자 검토 후</div></div><span class="badge b-done">가동 중</span></div>
       <div class="rt"><div class="rt-time">매일 18:00</div><div class="rt-body"><div class="rt-t">건안기·건안산기 CBT 문제 출제</div><div class="rt-d">2027-01-18 원서접수 알림</div></div><span class="badge b-done">가동 중</span></div>
-      <div class="rt"><div class="rt-time">매일 19:00</div><div class="rt-body"><div class="rt-t">미니빈 쇼핑 제휴 4분야 순환 준비</div><div class="rt-d">채널 분리: 인스타=딸망·캐릭터 / 유튜브=쇼핑·정보형 · 생활용품 → 뷰티 → 여행 → 가전·IT</div></div><span class="badge b-done">가동 중</span></div>
+      <div class="rt"><div class="rt-time">매일 19:00</div><div class="rt-body"><div class="rt-t">미니빈 쇼핑 제휴 4분야 순환 준비</div><div class="rt-d">3채널 분리: 유튜브=정보형 / 인스타=드라마형 / 나민테이블=음식형 · 생활용품 → 뷰티 → 여행 → 가전·IT</div></div><span class="badge b-done">가동 중</span></div>
     </div>
 
     <div class="card">
@@ -767,40 +767,41 @@ const DEFAULT_POSTS = [
    how:'직접 업로드(쇼츠 + 프로필 링크 4종 등록 + 프로필 안내형 댓글 1건, 고급기능 인증 전 고정 불가)',
    views:'255회',viewsNote:'12/31 16:50 확인 · 18시간 12분 · 좋아요 2',comments:'1개',commentsNote:'안내형 자작 댓글',status:'게시 완료',
    link:'https://youtube.com/shorts/5lSZEiu-Tts'},
-  {id:'b4',date:'2027-01-01',ch:'ALL',chanLabel:'3채널 공통 (2일차 · 보관)',handle:'',
-   title:'올리브영 스킨케어 어워즈 겨울 보습 크림 3종 (에스트라 26,400원 / 에스네이처 23,500원 / 일리윤 8,500원)',
-   how:'채널 분리 원칙 확정(1/1)으로 3채널 동시 업로드 보관 · 인스타=딸망·캐릭터 / 유튜브=쇼핑·정보형으로 분리',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'보관',link:''},
-  {id:'b5',date:'2027-01-02',ch:'ALL',chanLabel:'3채널 공통 (3일차 · 보관)',handle:'',
+  {id:'b4',date:'2027-01-02',ch:'Y',chanLabel:'유튜브 쇼츠',handle:'@minibin_kr',
+   title:'올리브영 겨울 보습크림 3종 가격·용량 비교 — 에스트라 33,000원 / 에스네이처 21,500원 / 일리윤 13,500원 (23.1초, 9:16)',
+   how:'YouTube Studio 공개(1/2 15:32) · AI 사용 예 · 재생목록 「미니빈 정보형 비교」 · 설명란 3종 가격·100ml당 단가·확인일(2027-01-02)·대가성 고지 · 대가성 문구 맨 앞 자작 댓글 1건(고정은 고급 기능 인증 전 불가)',
+   views:'미확인',viewsNote:'1/2 15:32 공개 직후 · 조회수 추후 반영',comments:'1개',commentsNote:'대가성 문구 맨 앞 자작 댓글(고정 아님)',status:'게시 완료',
+   link:'https://youtube.com/shorts/UIemFstpb9c'},
+  {id:'b5',date:'2027-01-02',ch:'Y',chanLabel:'유튜브 정보형 · 3일차 보관(대체)',handle:'@minibin_kr',
    title:'NOL 7주차 호캉스 특가 · 미리예약 쿠폰팩 (보코 명동 / 다인오세아노 제주 / 탑스텐 정동진)',
-   how:'채널 분리 원칙 확정(1/1)으로 3채널 동시 업로드 보관 · 유튜브 쇼핑·정보형은 5일차 설날 선물세트로 대체',
+   how:'채널 분리 확정(1/2): 여행·숙박 특가는 유튜브 정보형(@minibin_kr) 전용 → 5일차 설날 선물세트로 대체되어 보관',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'보관',link:''},
   {id:'b6',date:'2026-12-31',ch:'I',chanLabel:'인스타 릴스',handle:'@mini___bin',
    title:'가전 · IT 데스크용품 — 모니터 받침대 4종 하중·깊이 체크 (19.1초, 9:16)',
    how:'직접 업로드(릴스 · 3:4 전용 커버 · AI 생성 콘텐츠 라벨 ON · 해시태그 5개 · 쿠팡 파트너스 대가성 문구·가격 기준 고지)',
    views:'미확인',viewsNote:'',comments:'미확인',commentsNote:'',status:'게시 완료',
    link:'https://www.instagram.com/reel/DhneLavuQdq/'},
-  {id:'b7',date:'2027-01-03',ch:'ALL',chanLabel:'3채널 공통 (설날 2/7 선점 예정)',handle:'',
-   title:'AI 캐릭터 쇼츠 「한라봉 vs 천혜향」 (24초)',
-   how:'게시 예상 · D-1(1/2) 시세 재확인 후 업로드 · 뮤즈 6부작 1화와 택1 · 기획안·대본·5단계 검수표 완성',
+  {id:'b7',date:'2027-01-03',ch:'Y',chanLabel:'유튜브 정보형 (설날 2/7 선점)',handle:'@minibin_kr',
+   title:'「한라봉 vs 천혜향」 가격 비교 (24초) — 설날 선물세트와 택1',
+   how:'1/3 유튜브 정보형 후보 · b20 설날 선물세트 세트와 택1 · 유튜브 @minibin_kr 전용(인스타 드라마형·나민테이블 음식형 제외) · D-1 시세 재확인 후 업로드',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
-  {id:'b8',date:'2027-01',ch:'ALL',chanLabel:'3채널 공통 (6부작 시리즈)',handle:'',
-   title:'1~6화 쇼츠 스토리 시리즈',
-   how:'뮤즈 콘티 회신 대기 → 수신 즉시 9:16 영상·커버 제작',
+  {id:'b8',date:'2027-01',ch:'I',chanLabel:'인스타 드라마형 (6부작 시리즈)',handle:'@mini___bin',
+   title:'1~6화 쇼츠 스토리 시리즈 (딸망 계열)',
+   how:'뮤즈 콘티 회신 대기 → 수신 즉시 9:16 영상·커버 제작 · 인스타 드라마·스토리형(@mini___bin) 전용 · 해시태그 5개 상한 · AI 라벨 ON',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'콘티 대기',link:''},
-  {id:'b9',date:'2027-01-04',ch:'ALL',chanLabel:'3채널 공통 (1분야 · 생활용품 예정)',handle:'',
+  {id:'b9',date:'2027-01-04',ch:'Y',chanLabel:'유튜브 정보형 · 생활용품·살림',handle:'@minibin_kr',
    title:'생활용품 · 살림 꿀템 새 세트 (9:16)',
-   how:'새 세트 제작·게시 예상 · 쿠팡 단축링크 연결 점검 · 세이프존 y 290~1480px',
+   how:'1/4 게시 예정 · 유튜브 정보형 @minibin_kr 전용 · 쿠팡 단축링크 연결 점검 · 세이프존 y 290~1480px',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
-  {id:'b10',date:'2027-01-05',ch:'ALL',chanLabel:'3채널 공통 (2분야 · 뷰티 예정)',handle:'',
-   title:'뷰티 · 올리브영 2분야 소재 또는 뮤즈 6부작 2화 (9:16)',
-   how:'게시 예상 · 뮤즈 콘티 수신 시 6부작 2화로 대체 · 인스타·스레드·유튜브 댓글·조회수 1차 주간 기록 갱신',
+  {id:'b10',date:'2027-01-05',ch:'Y',chanLabel:'유튜브 정보형 · 뷰티·올리브영 후속',handle:'@minibin_kr',
+   title:'뷰티 · 올리브영 후속 편 (겨울 보습크림 다음 편)',
+   how:'1/5 게시 예정 · 유튜브 정보형 @minibin_kr 전용 · 주간 조회수·댓글·팔로워 1차 결산과 함께 진행',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
-  {id:'b11',date:'2027-01-06',ch:'ALL',chanLabel:'3채널 공통 (3분야 · 여행 예정)',handle:'',
+  {id:'b11',date:'2027-01-06',ch:'Y',chanLabel:'유튜브 정보형 · 여행·설 연휴 숙박',handle:'@minibin_kr',
    title:'여행 · 설 연휴 숙박 선점 (9:16)',
-   how:'게시 예상 · 주간 성과표(조회수·댓글·프로필 클릭) 결산',
+   how:'1/6 게시 예정 · 유튜브 정보형 @minibin_kr 전용 · 주간 성과 점검',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
-  {id:'b12',date:'2026-12-31',ch:'I',chanLabel:'인스타 릴스',handle:'@mini___bin',
+  {id:'b12',date:'2026-12-31',ch:'I',chanLabel:'인스타 드라마형 (딸망)',handle:'@mini___bin',
    title:'딸망 1화 v2 「예쁘다고 찍더니 왜 안 사?」 (12초 · 9:16)',
    how:'직접 업로드(릴스 · 3:4 전용 커버 · AI 생성 콘텐츠 라벨 ON · 해시태그 5개 · 고정 댓글 1건)',
    views:'0회',viewsNote:'12/31 16:47 확인',comments:'1개',commentsNote:'고정 댓글(본인)',status:'게시 완료',link:'https://www.instagram.com/mini___bin/reel/DhmuLM0uJL4/'},
@@ -822,7 +823,7 @@ const DEFAULT_POSTS = [
    how:'자동(하루 2회 반말 일상글 · 1/1 11:29 게시)',
    views:'미확인',viewsNote:'계정 30일 인사이트 1/1 11:29 · 조회수 31 · 조회한 사람 28 (개별 글 표시 없음)',comments:'0개',commentsNote:'게시 직후 답글 없음',status:'게시 완료',
    link:'https://www.threads.com/@mini___bin/post/DhouxkWAAuq'},
-  {id:'b17',date:'2027-01-01',ch:'I',chanLabel:'인스타 릴스',handle:'@mini___bin',
+  {id:'b17',date:'2027-01-01',ch:'I',chanLabel:'인스타 드라마형 (딸망)',handle:'@mini___bin',
    title:'딸망 2화 「손이 또 멈췄다」 (20초 · 9:16 · 단일 루프 · 밝은 톤)',
    how:'직접 업로드(릴스 · 3:4 전용 커버 · AI 콘텐츠 라벨 ON · 해시태그 5개 · 잔잔한 카페 BGM) · 채널 분리 원칙으로 인스타에만 게시(유튜브 미업로드)',
    views:'미확인',viewsNote:'1/1 15:46 게시',comments:'미확인',commentsNote:'',status:'게시 완료',
@@ -837,18 +838,70 @@ const DEFAULT_POSTS = [
    how:'자동(하루 2회 반말 일상글 · 1/2 11:30 게시 · 발리 제외·앞으로의 일상)',
    views:'미확인',viewsNote:'계정 30일 인사이트 1/2 11:30 · 조회수 45 · 조회한 사람 34 · 반응 1 · 팔로워 1명',comments:'미확인',commentsNote:'',status:'게시 완료',
    link:'https://www.threads.com/@mini___bin/post/DhrTtnDkvrD'},
-  {id:'b20',date:'2027-01-02',ch:'Y',chanLabel:'유튜브 쇼츠 (5일차 세트)',handle:'@minibin_kr',
+  {id:'b20',date:'2027-01-03',ch:'Y',chanLabel:'유튜브 정보형 · 5일차 선물세트',handle:'@minibin_kr',
    title:'2027 설날(2/7) 선물세트 1~3만 원대 가성비 비교 (5일차 쇼핑 세트)',
-   how:'세트 완성 · 유튜브 쇼츠 1편 제작·업로드 대기 · 인스타(@mini___bin)는 캐릭터 전담으로 제외 · 명절 D-36 선점',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'대기',link:''},
-  {id:'b21',date:'2027-01-02',ch:'I',chanLabel:'인스타 릴스 (@namin_table)',handle:'@namin_table',
+   how:'세트 완성 · 1/3 유튜브 쇼츠 정보형 @minibin_kr 업로드 예정(대안: 한라봉 vs 천혜향 택1) · 인스타 드라마형·나민테이블 음식형 제외 · 명절 D-36 선점',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b21',date:'2027-01-02',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table)',handle:'@namin_table',
    title:'발리 음식 릴스 1호 · 신혼여행에서 진짜 맛있었던 5곳 (21.3초 · 1080×1920)',
    how:'제작 완료 · @namin_table 로그인 후 업로드 대기(유튜브·@mini___bin 미업로드) · 우마 사프나 조식 → 슬럽 더 누드 → 말리니 울루와투 → 악사리 리조트 → 와룽 니아(포크립·사테·Happy Honeymoon 디저트) · 얼굴 0건',
    views:'',viewsNote:'',comments:'',commentsNote:'',status:'대기',link:''},
-  {id:'b22',date:'2027-01-02',ch:'I',chanLabel:'인스타 릴스 (@namin_table)',handle:'@namin_table',
+  {id:'b22',date:'2027-01-02',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table)',handle:'@namin_table',
    title:'인천 석남동 세겹식당 릴스 2호 · 냉삼 8,900원·고사리 한쌈·폭탄 계란찜 (19.8초 · 1080×1920)',
    how:'제작 완료 · 발리 음식 릴스 1호 다음 순서로 업로드 대기 · 얼굴·차량 번호판·화장실 비번 노출 0건 · 한국어 나레이션·BGM',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'대기',link:''}
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'대기',link:''},
+  {id:'b23',date:'2027-01-03',ch:'T',chanLabel:'스레드 일상글 (자동 2건)',handle:'@mini___bin',
+   title:'스레드 반말 일상글 2건 (하루 2회 자동)',
+   how:'매일 자동(하루 2회 반말 일상글 · 발리 제외·앞으로의 일상) · 1/3 게시 예정',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b24',date:'2027-01-03',ch:'I',chanLabel:'타깃 선팔 (@mini___bin 50+50 · @namin_table 20)',handle:'@mini___bin',
+   title:'인스타·스레드 타깃 선팔 50+50 + 나민테이블 20',
+   how:'매일 14:30 @mini___bin 인스타·스레드 각 50명 · 매일 15:00 @namin_table 20명 · 경고·제한 팝업 시 즉시 중단',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b25',date:'2027-01-04',ch:'I',chanLabel:'인스타 드라마형 (딸망 시리즈)',handle:'@mini___bin',
+   title:'딸망 3화 — 드라마·스토리 릴스 (9:16 · 3:4 커버)',
+   how:'1/4 게시 예정 · 인스타 드라마·스토리형 @mini___bin 전용 · 해시태그 5개 상한 · AI 라벨 ON · 유튜브·나민테이블 미업로드',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b26',date:'2027-01-04',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table)',handle:'@namin_table',
+   title:'나민테이블 음식 릴스 — 다음 편 (얼굴 0건)',
+   how:'1/4 게시 예정 · @namin_table 전용 음식·요식 릴스 · 사람 얼굴 노출 0건 · 15:00 선팔 20명 워밍업',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b27',date:'2027-01-05',ch:'Y',chanLabel:'주간 결산 (유튜브·인스타·스레드)',handle:'',
+   title:'주간 조회수·댓글·팔로워 1차 결산',
+   how:'유튜브 @minibin_kr · 인스타 @mini___bin / @namin_table · 스레드 @mini___bin 주간 지표 기록 갱신',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b28',date:'2027-01-06',ch:'Y',chanLabel:'주간 성과 점검',handle:'',
+   title:'주간 성과 점검 (조회수·댓글·프로필 클릭)',
+   how:'유튜브·인스타·스레드 주간 성과표 점검 · 유튜브 정보형 여행·설 연휴 숙박(b11)과 함께 진행',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b29',date:'2027-01-07',ch:'Y',chanLabel:'유튜브 정보형 · 가전·IT 데스크용품',handle:'@minibin_kr',
+   title:'가전·IT 데스크용품 새 세트 (9:16)',
+   how:'1/7 게시 예정 · 유튜브 정보형 @minibin_kr 전용 · 데일리노트 「청년미래적금」 비수도권 소급 마감 D-1 점검(블로그) 병행',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b30',date:'2027-01-09',ch:'Y',chanLabel:'유튜브 정보형 (주말)',handle:'@minibin_kr',
+   title:'주말 유튜브 정보형 쇼츠 (9:16)',
+   how:'1/9(토) 주말 3채널 편성 · 유튜브 정보형 @minibin_kr 전용',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b31',date:'2027-01-09',ch:'I',chanLabel:'인스타 드라마형 (주말)',handle:'@mini___bin',
+   title:'주말 인스타 드라마·스토리 릴스 (딸망 계열)',
+   how:'1/9(토) 주말 3채널 편성 · 인스타 드라마·스토리형 @mini___bin 전용 · 해시태그 5개 상한 · AI 라벨 ON',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b32',date:'2027-01-09',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table, 주말)',handle:'@namin_table',
+   title:'주말 나민테이블 음식 릴스 (얼굴 0건)',
+   how:'1/9(토) 주말 3채널 편성 · @namin_table 음식·요식 전용 · 사람 얼굴 노출 0건',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b33',date:'2027-01-10',ch:'Y',chanLabel:'유튜브 정보형 (주말)',handle:'@minibin_kr',
+   title:'주말 유튜브 정보형 쇼츠 (9:16)',
+   how:'1/10(일) 주말 3채널 편성 · 유튜브 정보형 @minibin_kr 전용',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b34',date:'2027-01-10',ch:'I',chanLabel:'인스타 드라마형 (주말)',handle:'@mini___bin',
+   title:'주말 인스타 드라마·스토리 릴스 (딸망 계열)',
+   how:'1/10(일) 주말 3채널 편성 · 인스타 드라마·스토리형 @mini___bin 전용',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b35',date:'2027-01-10',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table, 주말)',handle:'@namin_table',
+   title:'주말 나민테이블 음식 릴스 (얼굴 0건)',
+   how:'1/10(일) 주말 3채널 편성 · @namin_table 음식·요식 전용 · 사람 얼굴 노출 0건',
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''}
 ];
 
 const K_EVENTS = [
@@ -871,7 +924,9 @@ const K_EVENTS = [
   {date:'2027-01-05',state:'plan',label:'승인 시 대응',title:'심사 승인 시 첫 문의 대응 · 무료 비즈머니 1만 원 테스트 집행 검토',
    detail:'승인 즉시 CS 잠금 문안·업셀 3종 반영 · 무료 비즈머니 1만 원은 테스트 집행 여부만 검토'},
   {date:'2027-01-06',state:'plan',label:'전략 회의',title:'3대 AI 회의에서 1주차 전환·유입 데이터 리뷰 → 2주차 상품·쇼츠 비중 조정',
-   detail:'매일 10:00 Gemini·Claude·ChatGPT 교차 검증 · 1주차 데이터를 기준으로 2주차 상품·쇼츠 비중 조정'}
+   detail:'매일 10:00 Gemini·Claude·ChatGPT 교차 검증 · 1주차 데이터를 기준으로 2주차 상품·쇼츠 비중 조정'},
+  {date:'2027-01-11',state:'wait',label:'마지노선',title:'크몽 1·2호 심사 결과 마지노선 (7영업일)',
+   detail:'12/30 제출 → 1/1 신정·주말 제외 영업일 7일 마지노선 · 미승인 시 보완·재제출 확인'}
 ];
 
 const B_EVENTS = [
@@ -894,7 +949,13 @@ const B_EVENTS = [
   {date:'2027-01-05',state:'plan',label:'정기 초안 예정',title:'데일리노트 정기 초안',
    detail:'월~토 09:00 초안 작성·임시저장 · 발행은 확인 후 진행'},
   {date:'2027-01-06',state:'plan',label:'정기 초안 예정',title:'데일리노트 정기 초안',
-   detail:'월~토 09:00 초안 작성·임시저장 · 발행은 확인 후 진행'}
+   detail:'월~토 09:00 초안 작성·임시저장 · 발행은 확인 후 진행'},
+  {date:'2027-01-07',state:'plan',label:'마감 D-1 점검',title:'데일리노트 「청년미래적금」 비수도권 소급 마감 D-1 점검',
+   detail:'1/8 18:00 1·2차 우대형 비수도권 25% 소급 신청 마감 · 글 내 신청 기간·조건 재확인'},
+  {date:'2027-01-08',state:'wait',label:'신청 마감',title:'청년미래적금 1·2차 우대형 비수도권 25% 소급 신청 마감 (18:00) · 평일 주간 정리',
+   detail:'마감 전 신청 안내 확인 · 데일리노트 정기 초안·시황 메일 루틴 정리'},
+  {date:'2027-01-09',state:'plan',label:'연재 정리',title:'나민로그 발리 연재 정리 (2편~)',
+   detail:'모자이크 사진 + 짧은 느낌 · 네이버 SEO·해시태그 15개 · 주말 3채널(유튜브 정보형 / 인스타 드라마형 / 나민테이블 음식형) 편성과 함께 점검'}
 ];
 
 const KM_PRODUCTS = [
@@ -1036,7 +1097,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 14;
+const SEED_VERSION = 15;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -1116,6 +1177,29 @@ function loadPosts(){
       thAmV14.viewsNote = '계정 30일 인사이트 1/1 11:29 · 조회수 31 · 조회한 사람 28 (개별 글 표시 없음)';
     }
     ['b17','b18','b19','b20','b21','b22'].forEach(function(nid){
+      if(!arr.some(function(x){ return x.id===nid; })){
+        const d = DEFAULT_POSTS.filter(function(x){ return x.id===nid; })[0];
+        if(d) arr.push(JSON.parse(JSON.stringify(d)));
+      }
+    });
+    // v15: 3채널 역할 분리(2027-01-02 확정) + b4 올리브영 쇼츠 게시 완료 + 다음 주(1/3~1/11) 스케줄 반영 — 옛 '3채널 공통' 기본값만 교체, 직접 수정값은 보존
+    ['b4','b5','b7','b8','b9','b10','b11','b20'].forEach(function(nid){
+      const cur = arr.filter(function(x){ return x.id===nid; })[0];
+      const d = DEFAULT_POSTS.filter(function(x){ return x.id===nid; })[0];
+      if(!cur || !d) return;
+      const lbl = String(cur.chanLabel||'');
+      const oldForm = (cur.ch==='ALL') || lbl.indexOf('3채널 공통')===0 || lbl==='유튜브 쇼츠 (5일차 세트)';
+      if(oldForm){ arr[arr.indexOf(cur)] = JSON.parse(JSON.stringify(d)); }
+    });
+    ['b21','b22'].forEach(function(nid){
+      const cur = arr.filter(function(x){ return x.id===nid; })[0];
+      if(cur && cur.chanLabel==='인스타 릴스 (@namin_table)') cur.chanLabel = '나민테이블 음식형 (@namin_table)';
+    });
+    ['b12','b17'].forEach(function(nid){
+      const cur = arr.filter(function(x){ return x.id===nid; })[0];
+      if(cur && cur.chanLabel==='인스타 릴스') cur.chanLabel = '인스타 드라마형 (딸망)';
+    });
+    ['b23','b24','b25','b26','b27','b28','b29','b30','b31','b32','b33','b34','b35'].forEach(function(nid){
       if(!arr.some(function(x){ return x.id===nid; })){
         const d = DEFAULT_POSTS.filter(function(x){ return x.id===nid; })[0];
         if(d) arr.push(JSON.parse(JSON.stringify(d)));
