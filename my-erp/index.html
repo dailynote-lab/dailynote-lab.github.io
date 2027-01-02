@@ -901,7 +901,12 @@ const DEFAULT_POSTS = [
   {id:'b35',date:'2027-01-10',ch:'I',chanLabel:'나민테이블 음식형 (@namin_table, 주말)',handle:'@namin_table',
    title:'주말 나민테이블 음식 릴스 (얼굴 0건)',
    how:'1/10(일) 주말 3채널 편성 · @namin_table 음식·요식 전용 · 사람 얼굴 노출 0건',
-   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''}
+   views:'',viewsNote:'',comments:'',commentsNote:'',status:'예정',link:''},
+  {id:'b36',date:'2027-01-02',ch:'T',chanLabel:'스레드',handle:'@mini___bin',
+   title:'1/2 저녁 일상글 (주말 저녁 배달앱 고민 반말 일상글) — 주말 저녁인데 그냥 나가기 귀찮아서 냉장고 털어 먹을지 시켜 먹을지 30분째 고민 중 / 결국 배달앱만 켰다 껐다 하다 밤 되겠네 / 내일은 일요일이니까 좀 늦게 일어나도 되겠지',
+   how:'자동(하루 2회 반말 일상글 · 1/2 20:50 게시 · 발리 제외·앞으로의 일상)',
+   views:'미확인',viewsNote:'계정 30일 인사이트 1/2 20:50 · 조회수 59 · 조회한 사람 39 · 팔로워 2명',comments:'미확인',commentsNote:'',status:'게시 완료',
+   link:'https://www.threads.com/@mini___bin/post/DhsTxb4kji5'}
 ];
 
 const K_EVENTS = [
@@ -1103,7 +1108,7 @@ function dotPriority(states){
 
 /* ---------- posts store ---------- */
 const SEED_KEY = 'minibin_board_seed_v1';
-const SEED_VERSION = 16;
+const SEED_VERSION = 17;
 let posts = loadPosts();
 function loadPosts(){
   let arr = null;
@@ -1206,6 +1211,13 @@ function loadPosts(){
       if(cur && cur.chanLabel==='인스타 릴스') cur.chanLabel = '인스타 드라마형 (딸망)';
     });
     ['b23','b24','b25','b26','b27','b28','b29','b30','b31','b32','b33','b34','b35'].forEach(function(nid){
+      if(!arr.some(function(x){ return x.id===nid; })){
+        const d = DEFAULT_POSTS.filter(function(x){ return x.id===nid; })[0];
+        if(d) arr.push(JSON.parse(JSON.stringify(d)));
+      }
+    });
+    // v17: 1/2 저녁 스레드 일상글(20:50) 게시 완료 추가 — 1/2 오전 글(b19)도 누락 시 함께 반영 (직접 수정값은 보존)
+    ['b19','b36'].forEach(function(nid){
       if(!arr.some(function(x){ return x.id===nid; })){
         const d = DEFAULT_POSTS.filter(function(x){ return x.id===nid; })[0];
         if(d) arr.push(JSON.parse(JSON.stringify(d)));
